@@ -83,6 +83,28 @@
             <b class="bp-stamp">Patent pending</b>
           </div>`);
       }
+      if (def.id === '06') {
+        /* A wall of official rule signs that people have rewritten: the old rule crossed out in marker,
+           a new one on an orange sticker. The question itself is the biggest sign. All decorative. */
+        const head = S.$(root, '.ch-head');
+        head.classList.add('signwall');
+        const big = document.createElement('div');
+        big.className = 'big-sign';
+        [...head.children].forEach((c) => big.appendChild(c));
+        head.appendChild(big);
+        big.insertAdjacentHTML('beforeend', '<span class="sticker sticker-big" aria-hidden="true">Says who?</span>');
+        const SIGNS = [
+          ['navy', 'Adults teach.<br>Children listen.', 'Children interview the teacher'],
+          ['white', 'Menu:<br>meals only', 'Order a conversation'],
+          ['red', 'Birthday?<br>Collect your presents', 'Give the presents'],
+          ['white', 'Keep off<br>the grass', 'Why?']
+        ];
+        head.insertAdjacentHTML('beforeend', `
+          <div class="rule-wall" aria-hidden="true">
+            ${SIGNS.map(([k, old, neu]) => `<div class="rsign rs-${k}"><span class="rs-old">${old.split('<br>').map((l) => `<span class="rs-line">${l}</span>`).join('')}</span><b class="sticker">${neu}</b></div>`).join('')}
+          </div>
+          <div class="sticker-bomb" aria-hidden="true"><span class="sb sb1">New rules</span><span class="sb sb2">?</span><span class="sb sb3">Rewrite</span><span class="sb sb4">★</span><span class="sb sb5">Up for review</span></div>`);
+      }
       const save = () => store.save();
       const updateSteps = S.bindSteps(root, st, save);
       const showTell = S.$(root, '[data-showtell]');

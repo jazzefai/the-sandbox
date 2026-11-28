@@ -20,6 +20,16 @@
     </g>`;
   }
 
+  // drawing conventions shared by the patent figures
+  const CL = 'fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="14 3 2 3" opacity=".55"';
+  const THIN = 'fill="none" stroke="currentColor" stroke-width=".7" opacity=".6"';
+  const hatch = (id) => `<defs><pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" stroke="currentColor" stroke-width=".9" opacity=".7"/></pattern></defs>`;
+  const tick = (x, y) => `<path d="M${x - 4} ${y + 4}l8 -8" stroke="currentColor" stroke-width="1.4"/>`;
+  const label = (x, y, t) => `<text x="${x}" y="${y}" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1" fill="currentColor" text-anchor="middle">${t}</text>`;
+  const dimH = (y, x1, x2, t) => `<g fill="none"><path d="M${x1} ${y}H${(x1 + x2) / 2 - 10}M${(x1 + x2) / 2 + 10} ${y}H${x2}" stroke="currentColor" stroke-width=".9"/>${tick(x1, y)}${tick(x2, y)}</g>${label((x1 + x2) / 2, y + 4, t)}`;
+  const dimV = (x, y1, y2, t) => `<g fill="none"><path d="M${x} ${y1}V${(y1 + y2) / 2 - 10}M${x} ${(y1 + y2) / 2 + 10}V${y2}" stroke="currentColor" stroke-width=".9"/>${tick(x, y1)}${tick(x, y2)}</g>${label(x, (y1 + y2) / 2 + 4, t)}`;
+  const callout = (x, y, cx, cy, t) => `<path d="M${x} ${y}L${cx} ${cy}" ${THIN}/><circle cx="${x}" cy="${y}" r="1.8" fill="currentColor"/><circle cx="${cx}" cy="${cy}" r="10" fill="none" stroke="currentColor" stroke-width="1"/>${label(cx, cy + 4, t)}`;
+
   S.art = {
     room(light) {
       const warm = light === 'warm';
@@ -88,6 +98,61 @@
         <ellipse cx="160" cy="146" rx="46" ry="5" fill="#C9A45C" opacity=".25"/>
         <rect x="114" y="156" width="92" height="84" fill="#1E1A1B" stroke="#EDE6D6" stroke-opacity=".35"/>
         <rect x="104" y="150" width="112" height="10" fill="#EDE6D6" opacity=".85"/>`);
+    },
+    /* 05's shop objects as patent drawings: white line work in currentColor (so they print in ink),
+       a hatched section, a centre line, a dimension with architect's ticks and lettered callouts. */
+    keyPlan() {
+      const h = 'h' + (++uid);
+      return svg('Technical drawing: an antique key, with a dimension line and labelled parts', '0 0 320 240', `
+        ${hatch(h)}
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="82" cy="124" r="30"/><circle cx="82" cy="124" r="13"/>
+          <path d="M112 118h128v12M112 130h102"/>
+          <path d="M120 112v24M128 112v24" stroke-width="1"/>
+          <path d="M214 130v30h8v-8h8v8h10v-30"/>
+        </g>
+        <path d="M214 130h26v30h-10v-8h-8v8h-8z" fill="url(#${h})"/>
+        <path d="M40 124h220" ${CL}/>
+        <path d="M82 84v-30M236 112V54" ${THIN}/>
+        ${dimH(52, 82, 236, 'L')}
+        ${callout(66, 102, 40, 190, 'A')}${callout(226, 152, 266, 196, 'B')}`);
+    },
+    bottlePlan() {
+      const h = 'h' + (++uid);
+      return svg('Technical drawing: a glass perfume bottle in half section, with a dimension line and labelled parts', '0 0 320 240', `
+        ${hatch(h)}
+        <path d="M160 100h34c16 10 24 32 24 52 0 32-26 50-58 50z" fill="url(#${h})" opacity=".8"/>
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M126 100c-16 10-24 32-24 52 0 32 26 50 58 50s58-18 58-50c0-20-8-42-24-52z"/>
+          <path d="M146 100V78h28v22"/>
+          <path d="M150 78c0-18 20-18 20 0"/>
+          <circle cx="160" cy="44" r="14"/><circle cx="160" cy="44" r="6"/>
+          <path d="M118 140c3-12 9-20 18-25" stroke-width="1"/>
+        </g>
+        <path d="M160 18v196" ${CL}/>
+        <path d="M232 30h18M232 202h18" ${THIN}/>
+        ${dimV(244, 30, 202, 'H')}
+        ${callout(150, 40, 96, 34, 'A')}${callout(120, 168, 70, 196, 'B')}`);
+    },
+    telephonePlan() {
+      const h = 'h' + (++uid);
+      let coil = '';
+      for (let i = 0; i < 9; i++) coil += `<ellipse cx="${160 + Math.sin(i * .6) * 6}" cy="${112 + i * 9}" rx="11" ry="5"/>`;
+      return svg('Technical drawing: a telephone receiver with a coiled cord, with a dimension line and labelled parts', '0 0 320 240', `
+        ${hatch(h)}
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(0 148) scale(1 -1)">
+          <path d="M84 74c0-20 18-30 34-26l8 26c-10 4-12 10-12 14h92c0-4-2-10-12-14l8-26c16-4 34 6 34 26 0 14-10 26-24 26H108c-14 0-24-12-24-26z"/>
+          <path d="M96 70h18M206 70h18" stroke-width="1"/>
+          </g>
+          <g stroke-width="1.2">${coil}</g>
+          <path d="M160 74v34M160 186v20h-40"/>
+        </g>
+        <path d="M98 100a13 9 0 0 1 24 0zM198 100a13 9 0 0 1 24 0z" fill="url(#${h})"/>
+        <path d="M160 26v100" ${CL}/>
+        <path d="M84 74V30M236 74V30" ${THIN}/>
+        ${dimH(36, 84, 236, 'W')}
+        ${callout(108, 54, 56, 128, 'A')}${callout(172, 150, 248, 176, 'B')}`);
     },
     classroom() {
       const person = (x, y, s, body, head) => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-34" r="11" fill="${head}"/><rect x="-14" y="-22" width="28" height="34" rx="12" fill="${body}"/></g>`;

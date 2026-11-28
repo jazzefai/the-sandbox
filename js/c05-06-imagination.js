@@ -10,9 +10,9 @@
         <p>Tomorrow morning, a mysterious shop opens in your neighborhood.</p>
         <p>It sells ordinary objects with extraordinary abilities.</p>
         <div class="vitrines">
-          <figure class="vitrine">${S.art.key()}<figcaption><strong>The Second Chance Key</strong><span>Opens any door you once decided not to walk through.</span></figcaption></figure>
-          <figure class="vitrine">${S.art.bottle()}<figcaption><strong>The Memory Bottle</strong><span>Captures the feeling of a moment so you can experience it again.</span></figcaption></figure>
-          <figure class="vitrine">${S.art.telephone()}<figcaption><strong>The Unspoken Telephone</strong><span>Lets you hear what someone wanted to say but never did.</span></figcaption></figure>
+          <figure class="vitrine">${S.art.keyPlan()}<figcaption><strong>The Second Chance Key</strong><span>Opens any door you once decided not to walk through.</span></figcaption></figure>
+          <figure class="vitrine">${S.art.bottlePlan()}<figcaption><strong>The Memory Bottle</strong><span>Captures the feeling of a moment so you can experience it again.</span></figcaption></figure>
+          <figure class="vitrine">${S.art.telephonePlan()}<figcaption><strong>The Unspoken Telephone</strong><span>Lets you hear what someone wanted to say but never did.</span></figcaption></figure>
         </div>
         <p>The shopkeeper has reserved an empty shelf for you.</p>
         <p class="pull">You can put anything on it, provided it doesn't already exist.</p>
@@ -72,6 +72,19 @@
           ${S.stepTpl(i + 1, m.title, m.html(), { label: m.n, cls: 'movement' })}`).join('')}
         <p class="show-tell" data-showtell>${def.showTell}</p>`;
       root.innerHTML = S.shellTpl(def.id, body);
+      if (def.id === '05') {
+        // A real drawing sheet: drafting tape at the corners and a filled-in title block with a stamp. Decorative.
+        const head = S.$(root, '.ch-head');
+        head.classList.add('bp');
+        head.insertAdjacentHTML('beforeend', `
+          <span class="bp-tape tl" aria-hidden="true"></span><span class="bp-tape tr" aria-hidden="true"></span>
+          <span class="bp-tape bl" aria-hidden="true"></span><span class="bp-tape br" aria-hidden="true"></span>
+          <div class="bp-block" aria-hidden="true">
+            <span><i>Drawing №</i>05</span><span><i>Sheet</i>1 of 1</span>
+            <span><i>Scale</i>None</span><span><i>Drawn by</i>You</span>
+            <b class="bp-stamp">Patent pending</b>
+          </div>`);
+      }
       const save = () => store.save();
       const updateSteps = S.bindSteps(root, st, save);
       const showTell = S.$(root, '[data-showtell]');

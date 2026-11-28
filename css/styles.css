@@ -1207,6 +1207,100 @@ body[data-theme="c05"] .show-tell::before {
   font: 600 .7rem/1 var(--code); letter-spacing: .18em; text-transform: uppercase; color: var(--accent);
 }
 
+/* 05 · a real blueprint (texture image generated for this site; everything here is decorative):
+   mottled blueprint paper with a hand-inked grid, folded into eighths and sun-faded at the edges;
+   the drawing frame taped down at its corners, with a filled-in title block and a Patent pending stamp;
+   the shop's objects as line drawings; a draftsman's overshooting construction lines, a compass arc
+   over the empty shelf, and an erased smudge. */
+body[data-theme="c05"] {
+  background-color: #00225A;
+  background-image:
+    linear-gradient(90deg, transparent calc(50% - 1px), rgba(0, 10, 40, .3) calc(50% - 1px), rgba(0, 10, 40, .08) 50%, transparent calc(50% + 7px)),
+    linear-gradient(transparent calc(25% - 1px), rgba(0, 10, 40, .24) calc(25% - 1px), rgba(0, 10, 40, .06) 25%, transparent calc(25% + 6px)),
+    linear-gradient(transparent calc(50% - 1px), rgba(0, 10, 40, .28) calc(50% - 1px), rgba(0, 10, 40, .08) 50%, transparent calc(50% + 7px)),
+    linear-gradient(transparent calc(75% - 1px), rgba(0, 10, 40, .24) calc(75% - 1px), rgba(0, 10, 40, .06) 75%, transparent calc(75% + 6px)),
+    radial-gradient(130% 110% at 50% 45%, transparent 70%, rgba(118, 206, 225, .025) 100%),
+    linear-gradient(rgba(0, 34, 90, .58), rgba(0, 34, 90, .58)),
+    url("../img/blueprint.jpg?v=1");
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 480px 480px;
+  background-attachment: fixed;
+}
+body[data-theme="c05"] .challenge { overflow-x: clip; }
+body[data-theme="c05"] .ch-head.bp { margin-left: 1rem; margin-right: 1rem; padding-bottom: clamp(5.4rem, 8vw, 5.8rem); }
+body[data-theme="c05"] .ch-head.bp::after { content: none; }
+/* construction lines that overshoot the frame's corners, as a draftsman's do */
+body[data-theme="c05"] .ch-head.bp::before {
+  content: ""; position: absolute; inset: -.9rem; pointer-events: none;
+  --pencil: rgba(214, 232, 244, .26);
+  background:
+    linear-gradient(var(--pencil), var(--pencil)) 0 .9rem / 100% 1px no-repeat,
+    linear-gradient(var(--pencil), var(--pencil)) 0 calc(100% - .9rem) / 100% 1px no-repeat,
+    linear-gradient(var(--pencil), var(--pencil)) .9rem 0 / 1px 100% no-repeat,
+    linear-gradient(var(--pencil), var(--pencil)) calc(100% - .9rem) 0 / 1px 100% no-repeat;
+}
+body[data-theme="c05"] .bp-tape {
+  position: absolute; z-index: 2; width: 4.4rem; height: 1.45rem; pointer-events: none;
+  background: linear-gradient(rgba(255, 255, 255, .1), rgba(0, 0, 0, .05)), rgba(234, 224, 192, .58);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+  clip-path: polygon(3% 0, 97% 0, 100% 22%, 96% 42%, 100% 62%, 97% 82%, 100% 100%, 3% 100%, 0 80%, 4% 60%, 0 40%, 3% 20%);
+}
+body[data-theme="c05"] .bp-tape.tl { left: -1.5rem; top: -.3rem; transform: rotate(-36deg); }
+body[data-theme="c05"] .bp-tape.tr { right: -1.5rem; top: -.3rem; transform: rotate(36deg); }
+body[data-theme="c05"] .bp-tape.bl { left: -1.5rem; bottom: -.3rem; transform: rotate(36deg); }
+body[data-theme="c05"] .bp-tape.br { right: -1.5rem; bottom: -.3rem; transform: rotate(-36deg); }
+body[data-theme="c05"] .bp-block {
+  position: absolute; right: -1.5px; bottom: -1.5px; display: grid; grid-template-columns: auto auto;
+  border: 1.5px solid var(--ink); background: rgba(0, 34, 90, .55);
+}
+body[data-theme="c05"] .bp-block span {
+  display: block; padding: .35rem .75rem .4rem; border-left: 1px solid rgba(255, 255, 255, .45); border-top: 1px solid rgba(255, 255, 255, .45);
+  font: italic 400 .95rem/1.1 var(--serif); color: #fff; min-width: 6.5rem;
+}
+body[data-theme="c05"] .bp-block span:nth-child(odd) { border-left: 0; }
+body[data-theme="c05"] .bp-block span:nth-child(-n + 2) { border-top: 0; }
+body[data-theme="c05"] .bp-block i {
+  display: block; margin-bottom: .2rem; font: normal 600 .58rem/1 var(--code); letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+}
+body[data-theme="c05"] .bp-stamp {
+  position: absolute; right: .8rem; bottom: calc(100% + .7rem); white-space: nowrap;
+  font: 700 .8rem/1 var(--code); letter-spacing: .2em; text-transform: uppercase; color: #EF322D;
+  border: 3px double #EF322D; padding: .4rem .55rem; transform: rotate(-8deg); opacity: .9;
+  -webkit-mask: url("../img/stamp-ink.png?v=1") 0 0 / 160px 80px; mask: url("../img/stamp-ink.png?v=1") 0 0 / 160px 80px;
+}
+/* the objects as line drawings on the sheet */
+body[data-theme="c05"] .vitrine .art { color: #EAF6FA; border: 1px solid rgba(255, 255, 255, .4); background: rgba(0, 20, 60, .3); }
+/* an erased smudge above the figures */
+body[data-theme="c05"] .vitrines { position: relative; }
+body[data-theme="c05"] .vitrines::after {
+  content: ""; position: absolute; right: 6%; top: -2.2rem; width: 10rem; height: 1.8rem; pointer-events: none;
+  background: linear-gradient(rgba(214, 232, 244, .1), rgba(214, 232, 244, .1)) 12% 55% / 70% 1px no-repeat,
+              radial-gradient(closest-side, rgba(200, 225, 240, .1), transparent);
+  transform: rotate(-3deg);
+}
+/* a compass arc over the empty shelf, with the compass point's mark */
+body[data-theme="c05"] .empty-shelf::before {
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 13rem; height: 13rem; pointer-events: none;
+  transform: translate(-50%, 50%); border-radius: 50%; border: 1px solid rgba(214, 232, 244, .24);
+  clip-path: inset(0 0 50% 0);
+}
+body[data-theme="c05"] .empty-shelf::after {
+  content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; transform: translateX(-50%); pointer-events: none;
+  background: linear-gradient(rgba(214, 232, 244, .5), rgba(214, 232, 244, .5)) center / 100% 1px no-repeat,
+              linear-gradient(rgba(214, 232, 244, .5), rgba(214, 232, 244, .5)) center / 1px 100% no-repeat;
+}
+@media (max-width: 560px) {
+  body[data-theme="c05"] .ch-head.bp { margin-left: .6rem; margin-right: .6rem; }
+  body[data-theme="c05"] .bp-block span { min-width: 0; padding: .3rem .55rem; font-size: .85rem; }
+  body[data-theme="c05"] .bp-stamp { right: calc(100% + .5rem); bottom: 1rem; font-size: .68rem; letter-spacing: .14em; }
+}
+@media print {
+  body[data-theme="c05"] .bp-tape, body[data-theme="c05"] .bp-stamp, body[data-theme="c05"] .ch-head.bp::before,
+  body[data-theme="c05"] .vitrines::after, body[data-theme="c05"] .empty-shelf::before, body[data-theme="c05"] .empty-shelf::after { display: none !important; }
+  body[data-theme="c05"] .bp-block { background: #fff; }
+  body[data-theme="c05"] .bp-block span { color: #080808; }
+  body[data-theme="c05"] .vitrine .art { background: none; color: #080808; }
+}
+
 /* ---------- 06 as public notices: enamel signs on a tiled wall ---------- */
 body[data-theme="c06"] {
   background-image: linear-gradient(rgba(0, 0, 0, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 0, 0, .055) 1px, transparent 1px);

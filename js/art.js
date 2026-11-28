@@ -28,7 +28,7 @@
   const label = (x, y, t) => `<text x="${x}" y="${y}" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1" fill="currentColor" text-anchor="middle">${t}</text>`;
   const dimH = (y, x1, x2, t) => `<g fill="none"><path d="M${x1} ${y}H${(x1 + x2) / 2 - 10}M${(x1 + x2) / 2 + 10} ${y}H${x2}" stroke="currentColor" stroke-width=".9"/>${tick(x1, y)}${tick(x2, y)}</g>${label((x1 + x2) / 2, y + 4, t)}`;
   const dimV = (x, y1, y2, t) => `<g fill="none"><path d="M${x} ${y1}V${(y1 + y2) / 2 - 10}M${x} ${(y1 + y2) / 2 + 10}V${y2}" stroke="currentColor" stroke-width=".9"/>${tick(x, y1)}${tick(x, y2)}</g>${label(x, (y1 + y2) / 2 + 4, t)}`;
-  const callout = (x, y, cx, cy, t) => `<path d="M${x} ${y}L${cx} ${cy}" ${THIN}/><circle cx="${x}" cy="${y}" r="1.8" fill="currentColor"/><circle cx="${cx}" cy="${cy}" r="10" fill="none" stroke="currentColor" stroke-width="1"/>${label(cx, cy + 4, t)}`;
+  const callout = (x, y, cx, cy, t) => `<path d="M${x} ${y}Q${(x + cx) / 2 + 8} ${(y + cy) / 2 - 8} ${cx} ${cy}" fill="none" stroke="currentColor" stroke-width=".9"/><text x="${cx + (cx < x ? -4 : 4)}" y="${cy + 5}" font-family="Sandbox Circular, Avenir Next, Segoe UI, sans-serif" font-size="15" font-style="italic" font-weight="700" fill="currentColor" text-anchor="${cx < x ? 'end' : 'start'}">${t}</text>`;
 
   S.art = {
     room(light) {
@@ -100,7 +100,7 @@
         <rect x="104" y="150" width="112" height="10" fill="#EDE6D6" opacity=".85"/>`);
     },
     /* 05's shop objects as patent drawings: white line work in currentColor (so they print in ink),
-       a hatched section, a centre line, a dimension with architect's ticks and lettered callouts. */
+       a hatched section, a centre line, a dimension with architect's ticks and numbered callouts, as in a patent. */
     keyPlan() {
       const h = 'h' + (++uid);
       return svg('Technical drawing: an antique key, with a dimension line and labelled parts', '0 0 320 240', `
@@ -115,7 +115,7 @@
         <path d="M40 124h220" ${CL}/>
         <path d="M82 84v-30M236 112V54" ${THIN}/>
         ${dimH(52, 82, 236, 'L')}
-        ${callout(66, 102, 40, 190, 'A')}${callout(226, 152, 266, 196, 'B')}`);
+        ${callout(66, 102, 40, 190, '10')}${callout(226, 152, 266, 196, '12')}`);
     },
     bottlePlan() {
       const h = 'h' + (++uid);
@@ -132,7 +132,7 @@
         <path d="M160 18v196" ${CL}/>
         <path d="M232 30h18M232 202h18" ${THIN}/>
         ${dimV(244, 30, 202, 'H')}
-        ${callout(150, 40, 96, 34, 'A')}${callout(120, 168, 70, 196, 'B')}`);
+        ${callout(150, 40, 96, 34, '20')}${callout(120, 168, 70, 196, '22')}`);
     },
     telephonePlan() {
       const h = 'h' + (++uid);
@@ -152,7 +152,7 @@
         <path d="M160 26v100" ${CL}/>
         <path d="M84 74V30M236 74V30" ${THIN}/>
         ${dimH(36, 84, 236, 'W')}
-        ${callout(108, 54, 56, 128, 'A')}${callout(172, 150, 248, 176, 'B')}`);
+        ${callout(108, 54, 56, 128, '30')}${callout(172, 150, 248, 176, '32')}`);
     },
     classroom() {
       const person = (x, y, s, body, head) => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-34" r="11" fill="${head}"/><rect x="-14" y="-22" width="28" height="34" rx="12" fill="${body}"/></g>`;

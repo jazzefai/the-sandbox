@@ -73,12 +73,10 @@
         <p class="show-tell" data-showtell>${def.showTell}</p>`;
       root.innerHTML = S.shellTpl(def.id, body);
       if (def.id === '05') {
-        // A real drawing sheet: drafting tape at the corners and a filled-in title block with a stamp. Decorative.
+        // The drawing sheet's filled-in title block and Patent pending stamp. Decorative.
         const head = S.$(root, '.ch-head');
         head.classList.add('bp');
         head.insertAdjacentHTML('beforeend', `
-          <span class="bp-tape tl" aria-hidden="true"></span><span class="bp-tape tr" aria-hidden="true"></span>
-          <span class="bp-tape bl" aria-hidden="true"></span><span class="bp-tape br" aria-hidden="true"></span>
           <div class="bp-block" aria-hidden="true">
             <span><i>Drawing №</i>05</span><span><i>Sheet</i>1 of 1</span>
             <span><i>Scale</i>None</span><span><i>Drawn by</i>You</span>

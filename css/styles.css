@@ -32,7 +32,7 @@ body[data-theme="c01"] { --bg:#F3F3F2; --ink:#080808; --muted:#424039; --rule:#D
 body[data-theme="c02"] { --bg:#F3F3F2; --ink:#080808; --muted:#424039; --rule:#D1D0CE; --accent:#00225A; --accent-ink:#FFFFFF; --panel:#FFFFFF; --focus:#00225A; }
 body[data-theme="c03"] { --bg:#F4EEDC; --ink:#1B1A17; --muted:#5A554A; --rule:#CFC4A6; --accent:#B3261E; --accent-ink:#fff; --panel:#FBF7EA; --focus:#7A1913; --display: var(--serif); }
 body[data-theme="c04"] { --bg:#080808; --ink:#FFFFFF; --muted:#BDBCB8; --rule:#424039; --accent:#EE7C2D; --accent-ink:#080808; --panel:#1C1B19; --focus:#EE7C2D; --display: var(--sans); }
-body[data-theme="c05"] { --bg:#00225A; --ink:#FFFFFF; --muted:#76CEE1; --rule:#3A5689; --accent:#EE7C2D; --accent-ink:#080808; --panel:#0A2A62; --focus:#EE7C2D; }
+body[data-theme="c05"] { --bg:#141311; --ink:#FFFFFF; --muted:#BDBCB8; --rule:#424039; --accent:#EE7C2D; --accent-ink:#080808; --panel:#1C1B19; --focus:#EE7C2D; }
 body[data-theme="c06"] { --bg:#E8E8E7; --ink:#080808; --muted:#424039; --rule:#D1D0CE; --accent:#00225A; --accent-ink:#FFFFFF; --panel:#FFFFFF; --focus:#00225A; }
 body[data-theme="exchange"] { --bg:#FAFAF6; --ink:#121212; --muted:#55524C; --rule:#D6D2C8; --accent:#121212; --accent-ink:#FAFAF6; --panel:#fff; }
 body[data-theme="facilitator"] { --bg:#FFFFFF; --ink:#080808; --muted:#424039; --rule:#D1D0CE; --accent:#080808; --accent-ink:#FFFFFF; --panel:#F3F3F2; --display: var(--sans); }
@@ -1162,143 +1162,127 @@ body[data-theme="c04"] .doors:not(.doors-mini) .door-caption {
   body[data-theme="c04"] .doors:not(.doors-mini) .door-caption { font-size: .58rem; letter-spacing: .02em; padding: .25rem .35rem; max-width: 100%; }
 }
 
-/* ---------- 05 as a patent drawing: blueprint sheet, figures, a specification ---------- */
-body[data-theme="c05"] {
-  background-image: linear-gradient(rgba(255, 255, 255, .11) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .11) 1px, transparent 1px),
-                    linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
-  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-attachment: fixed;
+/* ---------- 05 as patent sheets: bold black ink on bright white sheets, laid slightly askew on a dark desk ----------
+   The opening is the drawing sheet with its title block; each movement is a numbered sheet with a huge FIG. number;
+   the shop's objects are line drawings with numbered callouts; the show-and-tell is the specification sheet.
+   Sheet headers, FIG. labels, title block and stamp are decorative (hidden from screen readers). */
+body[data-theme="c05"] { background: radial-gradient(120% 80% at 50% 0%, #24221E 0%, #0E0D0B 70%) fixed; }
+body[data-theme="c05"] .ch-head,
+body[data-theme="c05"] .step.movement,
+body[data-theme="c05"] .show-tell {
+  --ink: #080808; --muted: #424039; --rule: #BDBCB8; --accent: #080808; --panel: #FFFFFF; --focus: #080808;
+  position: relative; color: var(--ink); border: 0;
+  background: linear-gradient(rgba(255, 255, 255, .6), rgba(255, 255, 255, .6)), url("../img/paper.jpg?v=1") 0 0 / 512px 512px, #FFFFFF;
+  padding: clamp(3rem, 5vw, 4.2rem) clamp(1.2rem, 5vw, 4rem) clamp(1.8rem, 4vw, 3rem);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .45), 0 34px 50px -30px rgba(0, 0, 0, .95),
+              7px 9px 0 -3px #ECEAE4, 7px 9px 0 -2px #A9A7A1, 14px 17px 0 -6px #DEDBD3, 14px 17px 0 -5px #8B8A86;
 }
-body[data-theme="c05"] .ch-head {
-  position: relative; margin-top: clamp(2.5rem, 6vw, 4.5rem);
-  border: 1.5px solid var(--ink); padding: clamp(1.4rem, 4vw, 3rem); padding-bottom: clamp(2.6rem, 5vw, 3.4rem);
+body[data-theme="c05"] .ch-head { margin-top: clamp(2.5rem, 6vw, 4.5rem); transform: rotate(-.5deg); padding-bottom: clamp(6rem, 9vw, 6.6rem); }
+body[data-theme="c05"] .ch-body { counter-reset: sheet; }
+body[data-theme="c05"] .step.movement { counter-increment: sheet; margin: 3.4rem 0 2.2rem; transform: rotate(.45deg); max-width: 60rem; }
+body[data-theme="c05"] .step.movement:nth-of-type(even) { transform: rotate(-.35deg); }
+body[data-theme="c05"] .show-tell { transform: rotate(.3deg); padding-top: clamp(3rem, 5vw, 4rem); max-width: 46rem; }
+
+/* sheet headers, as on a real patent drawing sheet */
+body[data-theme="c05"] .ch-head::before,
+body[data-theme="c05"] .step.movement::before,
+body[data-theme="c05"] .show-tell::before {
+  position: absolute; left: clamp(1.2rem, 5vw, 4rem); right: clamp(1.2rem, 5vw, 4rem); top: 1rem; padding: 0 0 .45rem; border: 0;
+  border-bottom: 1.5px solid #080808; text-align: left; background: none;
+  font: 600 .64rem/1 var(--code); letter-spacing: .16em; text-transform: uppercase; color: #424039;
 }
-body[data-theme="c05"] .ch-head::after {
-  content: "Drawing № 05" / ""; position: absolute; right: -1.5px; bottom: -1.5px;
-  border: 1.5px solid var(--ink); padding: .5rem .8rem; background: var(--bg);
-  font: 600 .72rem/1 var(--code); letter-spacing: .18em; text-transform: uppercase;
+body[data-theme="c05"] .ch-head::before { content: "Patent application · The Sandbox" / ""; }
+body[data-theme="c05"] .step.movement::before { content: "Patent application · Drawing № 05" / ""; }
+body[data-theme="c05"] .show-tell::before { content: "Specification" / ""; }
+body[data-theme="c05"] .ch-head::after,
+body[data-theme="c05"] .step.movement::after {
+  position: absolute; right: clamp(1.2rem, 5vw, 4rem); top: 1rem; border: 0; padding: 0; background: none;
+  font: 600 .64rem/1 var(--code); letter-spacing: .16em; text-transform: uppercase; color: #424039;
 }
+body[data-theme="c05"] .ch-head::after { content: "Nov. 2026" / ""; }
+body[data-theme="c05"] .step.movement::after { content: "Sheet " counter(sheet) " of 3" / ""; }
+
+/* the drawing sheet's own type */
 body[data-theme="c05"] .ch-meta, body[data-theme="c05"] .ch-title { font-family: var(--code); }
-body[data-theme="c05"] .ch-question { font-style: normal; font-weight: 400; letter-spacing: -.03em; }
-body[data-theme="c05"] .step { border-top: 1px dashed var(--rule); }
+body[data-theme="c05"] .ch-num { color: #080808; border-color: #080808; }
+body[data-theme="c05"] .ch-question { font-style: normal; font-weight: 700; letter-spacing: -.045em; }
+body[data-theme="c05"] .ch-tagline { color: #424039; }
+
+/* huge FIG. numbers */
 body[data-theme="c05"] .step.movement .step-num {
-  display: inline-block; font: 600 .78rem/1 var(--code); letter-spacing: .18em; color: var(--accent);
-  border: 1.5px solid var(--accent); padding: .45rem .65rem;
+  display: block; margin: .9rem 0 .2rem; padding: 0; border: 0;
+  font: italic 700 clamp(3rem, 8vw, 5.6rem)/.9 var(--serif); letter-spacing: -.04em; color: #080808; text-transform: uppercase;
 }
 body[data-theme="c05"] .step.movement .step-num::before { content: "Fig. " / ""; }
-body[data-theme="c05"] .vitrines { counter-reset: fig; }
-body[data-theme="c05"] .vitrine { counter-increment: fig; color: rgba(255, 255, 255, .55); }
+body[data-theme="c05"] .step.movement h2 { font-weight: 700; letter-spacing: -.02em; }
+body[data-theme="c05"] .movement .pull { font-weight: 700; font-style: italic; }
+
+/* the shop's objects: line drawings, no frames, each with a bold FIG. label */
+body[data-theme="c05"] .vitrines { counter-reset: fig; position: relative; }
+body[data-theme="c05"] .vitrine { counter-increment: fig; color: rgba(8, 8, 8, .45); }
 body[data-theme="c05"] .vitrine::before {
   content: ""; display: block; height: 11px; margin-bottom: .55rem;
   border-left: 1px solid currentColor; border-right: 1px solid currentColor;
   background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
 }
-body[data-theme="c05"] .vitrine .art { border: 1px solid rgba(255, 255, 255, .6); box-shadow: none; }
+body[data-theme="c05"] .vitrine .art { color: #080808; border: 0; box-shadow: none; background: none; }
 body[data-theme="c05"] .vitrine figcaption::before {
-  content: "Fig. " counter(fig) / ""; display: block; margin-bottom: .45rem;
-  font: 600 .7rem/1 var(--code); letter-spacing: .16em; color: var(--muted);
+  content: "Fig. " counter(fig) / ""; display: block; margin-bottom: .35rem;
+  font: italic 700 1.7rem/1 var(--serif); letter-spacing: -.03em; text-transform: uppercase; color: #080808;
 }
-body[data-theme="c05"] .empty-shelf { border-bottom: 2px solid var(--ink); }
-body[data-theme="c05"] .empty-shelf span { border: 1.5px dashed var(--accent); }
-body[data-theme="c05"] .screen-free { border: 1px dashed var(--muted); background: var(--panel); }
-body[data-theme="c05"] .show-tell { position: relative; border: 1.5px solid var(--ink); background: var(--panel); padding-top: 2.8rem; }
-body[data-theme="c05"] .show-tell::before {
-  content: "Specification" / ""; position: absolute; left: 0; top: 0; padding: .45rem .7rem;
-  border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink);
-  font: 600 .7rem/1 var(--code); letter-spacing: .18em; text-transform: uppercase; color: var(--accent);
+body[data-theme="c05"] .vitrine strong { color: #080808; font-weight: 700; }
+body[data-theme="c05"] .vitrine figcaption span { color: #424039; }
+/* an erased smudge above the figures */
+body[data-theme="c05"] .vitrines::after {
+  content: ""; position: absolute; right: 6%; top: -2rem; width: 10rem; height: 1.8rem; pointer-events: none;
+  background: linear-gradient(rgba(8, 8, 8, .08), rgba(8, 8, 8, .08)) 12% 55% / 70% 1px no-repeat, radial-gradient(closest-side, rgba(8, 8, 8, .05), transparent);
+  transform: rotate(-3deg);
 }
 
-/* 05 · a real blueprint (texture image generated for this site; everything here is decorative):
-   mottled blueprint paper with a hand-inked grid, folded into eighths and sun-faded at the edges;
-   the drawing frame taped down at its corners, with a filled-in title block and a Patent pending stamp;
-   the shop's objects as line drawings; a draftsman's overshooting construction lines, a compass arc
-   over the empty shelf, and an erased smudge. */
-body[data-theme="c05"] {
-  background-color: #00225A;
-  background-image:
-    linear-gradient(90deg, transparent calc(50% - 1px), rgba(0, 10, 40, .3) calc(50% - 1px), rgba(0, 10, 40, .08) 50%, transparent calc(50% + 7px)),
-    linear-gradient(transparent calc(25% - 1px), rgba(0, 10, 40, .24) calc(25% - 1px), rgba(0, 10, 40, .06) 25%, transparent calc(25% + 6px)),
-    linear-gradient(transparent calc(50% - 1px), rgba(0, 10, 40, .28) calc(50% - 1px), rgba(0, 10, 40, .08) 50%, transparent calc(50% + 7px)),
-    linear-gradient(transparent calc(75% - 1px), rgba(0, 10, 40, .24) calc(75% - 1px), rgba(0, 10, 40, .06) 75%, transparent calc(75% + 6px)),
-    radial-gradient(130% 110% at 50% 45%, transparent 70%, rgba(118, 206, 225, .025) 100%),
-    linear-gradient(rgba(0, 34, 90, .58), rgba(0, 34, 90, .58)),
-    url("../img/blueprint.jpg?v=1");
-  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 480px 480px;
-  background-attachment: fixed;
+/* the empty shelf: solid lines; the object that doesn't exist yet in phantom (dashed) lines, under a compass arc */
+body[data-theme="c05"] .empty-shelf { border-bottom: 3px solid #080808; }
+body[data-theme="c05"] .empty-shelf span { border: 1.5px dashed #080808; }
+body[data-theme="c05"] .empty-shelf::before {
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 13rem; height: 13rem; pointer-events: none;
+  transform: translate(-50%, 50%); border-radius: 50%; border: 1px solid rgba(8, 8, 8, .22); clip-path: inset(0 0 50% 0);
 }
-body[data-theme="c05"] .challenge { overflow-x: clip; }
-body[data-theme="c05"] .ch-head.bp { margin-left: 1rem; margin-right: 1rem; padding-bottom: clamp(5.4rem, 8vw, 5.8rem); }
-body[data-theme="c05"] .ch-head.bp::after { content: none; }
-/* construction lines that overshoot the frame's corners, as a draftsman's do */
-body[data-theme="c05"] .ch-head.bp::before {
-  content: ""; position: absolute; inset: -.9rem; pointer-events: none;
-  --pencil: rgba(214, 232, 244, .26);
-  background:
-    linear-gradient(var(--pencil), var(--pencil)) 0 .9rem / 100% 1px no-repeat,
-    linear-gradient(var(--pencil), var(--pencil)) 0 calc(100% - .9rem) / 100% 1px no-repeat,
-    linear-gradient(var(--pencil), var(--pencil)) .9rem 0 / 1px 100% no-repeat,
-    linear-gradient(var(--pencil), var(--pencil)) calc(100% - .9rem) 0 / 1px 100% no-repeat;
+body[data-theme="c05"] .empty-shelf::after {
+  content: ""; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px; transform: translateX(-50%); pointer-events: none;
+  background: linear-gradient(#080808, #080808) center / 100% 1px no-repeat, linear-gradient(#080808, #080808) center / 1px 100% no-repeat;
 }
-body[data-theme="c05"] .bp-tape {
-  position: absolute; z-index: 2; width: 4.4rem; height: 1.45rem; pointer-events: none;
-  background: linear-gradient(rgba(255, 255, 255, .1), rgba(0, 0, 0, .05)), rgba(234, 224, 192, .58);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
-  clip-path: polygon(3% 0, 97% 0, 100% 22%, 96% 42%, 100% 62%, 97% 82%, 100% 100%, 3% 100%, 0 80%, 4% 60%, 0 40%, 3% 20%);
-}
-body[data-theme="c05"] .bp-tape.tl { left: -1.5rem; top: -.3rem; transform: rotate(-36deg); }
-body[data-theme="c05"] .bp-tape.tr { right: -1.5rem; top: -.3rem; transform: rotate(36deg); }
-body[data-theme="c05"] .bp-tape.bl { left: -1.5rem; bottom: -.3rem; transform: rotate(36deg); }
-body[data-theme="c05"] .bp-tape.br { right: -1.5rem; bottom: -.3rem; transform: rotate(-36deg); }
+
+/* the title block and stamp on the drawing sheet */
 body[data-theme="c05"] .bp-block {
-  position: absolute; right: -1.5px; bottom: -1.5px; display: grid; grid-template-columns: auto auto;
-  border: 1.5px solid var(--ink); background: rgba(0, 34, 90, .55);
+  position: absolute; right: clamp(1.2rem, 5vw, 4rem); bottom: clamp(1.2rem, 3vw, 1.8rem); display: grid; grid-template-columns: auto auto;
+  border: 1.5px solid #080808; background: #FFFFFF;
 }
 body[data-theme="c05"] .bp-block span {
-  display: block; padding: .35rem .75rem .4rem; border-left: 1px solid rgba(255, 255, 255, .45); border-top: 1px solid rgba(255, 255, 255, .45);
-  font: italic 400 .95rem/1.1 var(--serif); color: #fff; min-width: 6.5rem;
+  display: block; padding: .35rem .75rem .4rem; border-left: 1px solid #080808; border-top: 1px solid #080808;
+  font: italic 400 .95rem/1.1 var(--serif); color: #080808; min-width: 6.5rem;
 }
 body[data-theme="c05"] .bp-block span:nth-child(odd) { border-left: 0; }
 body[data-theme="c05"] .bp-block span:nth-child(-n + 2) { border-top: 0; }
-body[data-theme="c05"] .bp-block i {
-  display: block; margin-bottom: .2rem; font: normal 600 .58rem/1 var(--code); letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
-}
+body[data-theme="c05"] .bp-block i { display: block; margin-bottom: .2rem; font: normal 600 .58rem/1 var(--code); letter-spacing: .16em; text-transform: uppercase; color: #424039; }
 body[data-theme="c05"] .bp-stamp {
   position: absolute; right: .8rem; bottom: calc(100% + .7rem); white-space: nowrap;
-  font: 700 .8rem/1 var(--code); letter-spacing: .2em; text-transform: uppercase; color: #EF322D;
+  font: 700 .85rem/1 var(--code); letter-spacing: .2em; text-transform: uppercase; color: #EF322D;
   border: 3px double #EF322D; padding: .4rem .55rem; transform: rotate(-8deg); opacity: .9;
   -webkit-mask: url("../img/stamp-ink.png?v=1") 0 0 / 160px 80px; mask: url("../img/stamp-ink.png?v=1") 0 0 / 160px 80px;
 }
-/* the objects as line drawings on the sheet */
-body[data-theme="c05"] .vitrine .art { color: #EAF6FA; border: 1px solid rgba(255, 255, 255, .4); background: rgba(0, 20, 60, .3); }
-/* an erased smudge above the figures */
-body[data-theme="c05"] .vitrines { position: relative; }
-body[data-theme="c05"] .vitrines::after {
-  content: ""; position: absolute; right: 6%; top: -2.2rem; width: 10rem; height: 1.8rem; pointer-events: none;
-  background: linear-gradient(rgba(214, 232, 244, .1), rgba(214, 232, 244, .1)) 12% 55% / 70% 1px no-repeat,
-              radial-gradient(closest-side, rgba(200, 225, 240, .1), transparent);
-  transform: rotate(-3deg);
-}
-/* a compass arc over the empty shelf, with the compass point's mark */
-body[data-theme="c05"] .empty-shelf::before {
-  content: ""; position: absolute; left: 50%; bottom: 0; width: 13rem; height: 13rem; pointer-events: none;
-  transform: translate(-50%, 50%); border-radius: 50%; border: 1px solid rgba(214, 232, 244, .24);
-  clip-path: inset(0 0 50% 0);
-}
-body[data-theme="c05"] .empty-shelf::after {
-  content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; transform: translateX(-50%); pointer-events: none;
-  background: linear-gradient(rgba(214, 232, 244, .5), rgba(214, 232, 244, .5)) center / 100% 1px no-repeat,
-              linear-gradient(rgba(214, 232, 244, .5), rgba(214, 232, 244, .5)) center / 1px 100% no-repeat;
-}
+
+/* on the desk */
+body[data-theme="c05"] .screen-free { border: 1px dashed #8B8A86; background: #1C1B19; }
+body[data-theme="c05"] .challenge { overflow-x: clip; }
+
 @media (max-width: 560px) {
-  body[data-theme="c05"] .ch-head.bp { margin-left: .6rem; margin-right: .6rem; }
+  body[data-theme="c05"] .ch-head::after { content: none; }
   body[data-theme="c05"] .bp-block span { min-width: 0; padding: .3rem .55rem; font-size: .85rem; }
   body[data-theme="c05"] .bp-stamp { right: calc(100% + .5rem); bottom: 1rem; font-size: .68rem; letter-spacing: .14em; }
+  body[data-theme="c05"] .step.movement::before { content: "Drawing № 05" / ""; }
 }
 @media print {
-  body[data-theme="c05"] .bp-tape, body[data-theme="c05"] .bp-stamp, body[data-theme="c05"] .ch-head.bp::before,
-  body[data-theme="c05"] .vitrines::after, body[data-theme="c05"] .empty-shelf::before, body[data-theme="c05"] .empty-shelf::after { display: none !important; }
-  body[data-theme="c05"] .bp-block { background: #fff; }
-  body[data-theme="c05"] .bp-block span { color: #080808; }
-  body[data-theme="c05"] .vitrine .art { background: none; color: #080808; }
+  body[data-theme="c05"] .ch-head, body[data-theme="c05"] .step.movement, body[data-theme="c05"] .show-tell { transform: none; box-shadow: none; background: #fff; }
+  body[data-theme="c05"] .bp-stamp, body[data-theme="c05"] .vitrines::after, body[data-theme="c05"] .empty-shelf::before, body[data-theme="c05"] .empty-shelf::after { display: none !important; }
 }
 
 /* ---------- 06 as public notices: enamel signs on a tiled wall ---------- */

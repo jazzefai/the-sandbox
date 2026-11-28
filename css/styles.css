@@ -908,6 +908,82 @@ body[data-theme="c03"] .red-string.is-drawing circle { opacity: 0; animation: c0
 }
 @media print { body[data-theme="c03"] .red-string { display: none !important; } }
 
+/* 03 · material realism (texture images generated for this site, all decorative): manila card grain
+   with worn corners and a coffee ring on the folder; paper fibre and a fold crease on each sheet;
+   felt-marker redactions; steel paperclips; twisted red string with brass push-pins; patchy stamp ink. */
+body[data-theme="c03"] .challenge {
+  background-image:
+    radial-gradient(circle at 0 100%, rgba(255, 248, 225, .55), transparent 2.6rem),
+    radial-gradient(circle at 100% 100%, rgba(255, 248, 225, .5), transparent 2.2rem),
+    radial-gradient(circle at 100% 0, rgba(255, 248, 225, .45), transparent 2rem),
+    url("../img/coffee.png?v=1"),
+    url("../img/manila.jpg?v=1");
+  background-size: auto, auto, auto, 12rem 12rem, 512px 512px;
+  background-position: 0 0, 0 0, 0 0, right -4.5rem top 26rem, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+}
+body[data-theme="c03"] .challenge::before { background: url("../img/manila.jpg?v=1") 0 0 / 512px 512px, #E7D6A6; }
+body[data-theme="c03"] .step, body[data-theme="c03"] .ch-head.dossier {
+  background-image:
+    linear-gradient(transparent calc(38% - 1px), rgba(90, 70, 30, .09) calc(38% - 1px), rgba(255, 255, 255, .85) 38%, rgba(90, 70, 30, .035) calc(38% + 2px), transparent calc(38% + 16px)),
+    linear-gradient(rgba(80, 60, 20, 0), rgba(80, 60, 20, .03) 38%, rgba(80, 60, 20, 0) 38%),
+    linear-gradient(rgba(255, 253, 246, .45), rgba(255, 253, 246, .45)),
+    url("../img/paper.jpg?v=1");
+  background-size: 100% 100%, 100% 100%, 100% 100%, 512px 512px;
+}
+body[data-theme="c03"] .briefing, body[data-theme="c03"] .reveal { background: linear-gradient(rgba(255, 253, 246, .45), rgba(255, 253, 246, .45)), url("../img/paper.jpg?v=1") 0 0 / 512px 512px, #FFFDF6; }
+body[data-theme="c03"] .discover {
+  background-image: repeating-linear-gradient(transparent 0 1.9rem, rgba(168, 35, 28, .12) 1.9rem calc(1.9rem + 1px)), linear-gradient(rgba(255, 253, 246, .45), rgba(255, 253, 246, .45)), url("../img/paper.jpg?v=1");
+  background-size: auto, auto, 512px 512px;
+}
+
+/* Redactions in felt marker */
+body[data-theme="c03"] .dossier-lines .rx { background: url("../img/marker.svg?v=1") 0 0 / 100% 100% no-repeat; height: 1.05em; }
+body[data-theme="c03"] .dossier-lines .rx:nth-child(3n) { transform: rotate(-.7deg); }
+body[data-theme="c03"] .dossier-lines .rx:nth-child(4n + 1) { height: 1.15em; transform: rotate(.5deg); }
+body[data-theme="c03"] .dossier .ch-title, body[data-theme="c03"] .dossier .ch-question {
+  background: url("../img/marker.svg?v=1") right / 100% 100% no-repeat;
+}
+body[data-theme="c03"] .evidence tbody td::after { background: url("../img/marker.svg?v=1") 0 0 / 100% 100% no-repeat; }
+/* a stretched SVG still paints a 1px sliver at zero width, so the marker image is dropped once it has lifted */
+body[data-theme="c03"] .dossier .ch-title, body[data-theme="c03"] .dossier .ch-question { animation-name: c03-lift-marker; }
+body[data-theme="c03"] .evidence tbody td::after { animation-name: c03-unredact-marker; }
+@keyframes c03-lift-marker { from { background-size: 100% 100%; } 98% { background-size: 0% 100%; } to { background-size: 0% 100%; background-image: none; } }
+@keyframes c03-unredact-marker { from { transform: scaleX(1); } 98% { transform: scaleX(0); } to { transform: scaleX(0); visibility: hidden; } }
+
+/* Steel paperclips */
+body[data-theme="c03"] .briefing::before {
+  width: 16px; height: 42px; background: url("../img/paperclip.svg?v=1") center / contain no-repeat;
+  filter: drop-shadow(1px 2px 1.2px rgba(40, 30, 10, .35));
+}
+
+/* Patchy stamp ink */
+body[data-theme="c03"] .ch-head::after,
+body[data-theme="c03"] .techniques .check:has(input:checked)::after,
+body[data-theme="c03"] .reveal .stamp {
+  -webkit-mask: url("../img/stamp-ink.png?v=1") 0 0 / 160px 80px;
+  mask: url("../img/stamp-ink.png?v=1") 0 0 / 160px 80px;
+}
+body[data-theme="c03"] .reveal .stamp { background: transparent; }
+
+/* Red string: twisted thread with a soft shadow, pinned with brass push-pins */
+body[data-theme="c03"] .red-string { filter: drop-shadow(1.5px 2.5px 1.2px rgba(40, 20, 0, .35)); }
+body[data-theme="c03"] .red-string path { stroke: #A8231C; stroke-width: 2.2; opacity: 1; }
+body[data-theme="c03"] .red-string path.twist { stroke: #E2786C; stroke-width: 1; stroke-dasharray: 2 3.2; stroke-linecap: butt; stroke-opacity: .75; }
+body[data-theme="c03"] .red-string circle { fill: url(#c03-brass); stroke: #5E430F; stroke-width: .6; }
+body[data-theme="c03"] .red-string.is-drawing path.twist { stroke-dasharray: 2 3.2; stroke-dashoffset: 0; opacity: 0; animation: c03-pin .3s ease-out 2.4s forwards; }
+@media (prefers-reduced-motion: reduce) {
+  body[data-theme="c03"] .red-string.is-drawing path.twist { animation: none; opacity: 1; }
+  body[data-theme="c03"] .dossier .ch-title, body[data-theme="c03"] .dossier .ch-question { animation: none; background: none; }
+}
+@media print {
+  body[data-theme="c03"] .step, body[data-theme="c03"] .ch-head.dossier, body[data-theme="c03"] .briefing,
+  body[data-theme="c03"] .reveal, body[data-theme="c03"] .discover { background: #fff !important; }
+  body[data-theme="c03"] .challenge { background: #fff !important; }
+  body[data-theme="c03"] .reveal .stamp { -webkit-mask: none; mask: none; }
+  body[data-theme="c03"] .dossier .ch-title, body[data-theme="c03"] .dossier .ch-question { animation: none; background: none; }
+}
+
 /* ---------- 04 as a game show: curtain, spotlights, marquee bulbs ---------- */
 body[data-theme="c04"] {
   background-image: radial-gradient(50% 45% at 12% 0%, rgba(238, 124, 45, .16), transparent 70%),

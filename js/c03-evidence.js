@@ -252,7 +252,8 @@ I want to see whether you can make me reconsider my position.`;
       strings.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
       const rel = (r) => ({ l: r.left - box.left, r: r.right - box.left, t: r.top - box.top, b: r.bottom - box.top, h: r.height });
       const table = rel(S.$(revealed, '.evidence').getBoundingClientRect());
-      let out = '';
+      const SAG = 10; // the string hangs a little between its pins
+      let out = '<defs><radialGradient id="c03-brass" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#FFF4C9"/><stop offset=".38" stop-color="#DDB45A"/><stop offset="1" stop-color="#7C5A17"/></radialGradient></defs>';
       briefs.forEach((card, side) => {
         const c = rel(card.getBoundingClientRect());
         LINKS[side].forEach((rowIdx, k) => {
@@ -262,12 +263,13 @@ I want to see whether you can make me reconsider my position.`;
           let d, x0, x1;
           if (side === 0) { // left edge of A, down the left margin, into the row's left end
             x0 = c.l; x1 = table.l; const bend = Math.max(8, Math.min(x0, x1) - 22 - k * 5);
-            d = `M${x0},${y0} C${bend},${y0} ${bend},${y1} ${x1},${y1}`;
+            d = `M${x0},${y0} C${bend},${y0 + SAG} ${bend},${y1 + SAG} ${x1},${y1}`;
           } else {          // right edge of B, down the right margin, back across to the row's right end
             x0 = c.r; x1 = table.r; const bend = Math.min(box.width - 8, Math.max(x0, x1) + 22 + k * 5);
-            d = `M${x0},${y0} C${bend},${y0} ${bend},${y1} ${x1},${y1}`;
+            d = `M${x0},${y0} C${bend},${y0 + SAG} ${bend},${y1 + SAG} ${x1},${y1}`;
           }
-          out += `<path d="${d}" pathLength="1"/><circle cx="${x0}" cy="${y0}" r="4.5"/><circle cx="${x1}" cy="${y1}" r="4.5"/>`;
+          // the thread, then a dashed lighter line along it so it reads as twisted cotton, then brass pins
+          out += `<path d="${d}" pathLength="1"/><path class="twist" d="${d}"/><circle cx="${x0}" cy="${y0}" r="5.5"/><circle cx="${x1}" cy="${y1}" r="5.5"/>`;
         });
       });
       strings.innerHTML = out;

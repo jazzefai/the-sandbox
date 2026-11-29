@@ -159,17 +159,17 @@
        Each picture carries its own defs (ids made unique) so it also works on the printable page. */
     classroom() {
       const k = shadowKit();
-      return k.stage('Illustration of a shadow-puppet show inside a cardboard box: a child with beaded locs sits behind a big desk with a clipboard and asks a question, while a bearded young man with a fade sits in the interview chair holding out his papers; under a sign that says Interviews, a woman in a hijab with an apple and a bearded man in a turban with a briefcase wait their turn', `
+      return k.stage('Illustration of a shadow-puppet show inside a cardboard box: a small child with two puffs of hair stands on a stack of books with a clipboard and asks a question, while a bearded young man with a fade sits in the interview chair holding out his papers; under a sign that says Interviews, a woman in a hijab with an apple and a bearded man in a turban with a briefcase wait their turn', `
         <path d="M70 24v6M152 24v6" stroke="${SIL}" stroke-width="1.6"/><path d="M60 28h104v22h-104z"/>
         ${k.fig(60, 226, 0.6, 1, { hair: 'turban', beard: true, arms: [[2, 42, 4, 72]], extra: `<path d="M-8 72h26v20h-26z"/><path d="M0 72v-5h10v5" fill="none" stroke="${SIL}" stroke-width="2.6"/>` })}
         ${k.fig(112, 226, 0.6, 1, { hair: 'hijab', dress: true, earring: false, arms: [[16, 38, 32, 32]], extra: '<circle cx="38" cy="27" r="6.5"/><path d="M38 21q1-5 4-6" stroke="#120806" stroke-width="1.6"/><path d="M39 19q5-3 8 0q-4 3-8 0z"/>' })}
         ${k.fig(186, 226, 0.66, 1, { sit: true, hair: 'fade', beard: true, arms: [[18, 36, 38, 30]], extra: '<path d="M36 12l14-2 4 24-14 2z"/>', holes: '<path d="M40 16l8-1M40.6 21l8-1M41.2 26l6-.8" stroke="#000" stroke-width="1"/>' })}
-        <path d="M262 156h98v6h-98zM268 162h86v64h-86z"/>
-        ${k.fig(320, 202, 0.66, -1, { child: true, hair: 'locs', rod: false, arms: [[14, 24, 26, 14], [12, 30, 22, 32]], extra: `<path d="M24 -4l14 3-4 26-14-3z"/><path d="M22 32l9-12" stroke="${SIL}" stroke-width="2.4" stroke-linecap="round"/>` })}
-        <path d="M300 50q0-14-14-14h-50q-14 0-14 14v14q0 14 14 14h38l18 16-6-16h0q14 0 14-14z"/>`,
+        <path d="M280 208h46v18h-46zM284 196h40v12h-40zM278 186h44v10h-44z"/>
+        ${k.fig(302, 186, 0.6, -1, { child: true, hair: 'puffs', rod: false, arms: [[14, 20, 26, 12], [12, 26, 24, 26]], extra: `<path d="M24 -8l14 3-4 26-14-3z"/><path d="M24 26l9-12" stroke="${SIL}" stroke-width="2.4" stroke-linecap="round"/>`, holes: '<path d="M27 -2l8 1.6M26.4 3l8 1.6M25.8 8l6 1.2" stroke="#000" stroke-width="1"/>' })}
+        <path transform="translate(-30 -4)" d="M300 50q0-14-14-14h-50q-14 0-14 14v14q0 14 14 14h38l18 16-6-16h0q14 0 14-14z"/>`,
         '',
         `<text x="112" y="43.5" text-anchor="middle" font-family="Sandbox Circular, CircularXX, Avenir Next, Segoe UI, sans-serif" font-weight="800" font-size="12" letter-spacing="1.4">INTERVIEWS</text>
-        <path d="M250 50q0-11 11-11t11 10q0 6-7 10q-4 2-4 8" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round"/><circle cx="261" cy="74" r="3"/><path d="M278 186h60v2h-60zM278 204h60v2h-60z"/>`);
+        <g transform="translate(-30 -4)"><path d="M250 50q0-11 11-11t11 10q0 6-7 10q-4 2-4 8" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round"/><circle cx="261" cy="74" r="3"/></g><path d="M284 216h38v1.4h-38zM288 201h32v1.4h-32zM282 190h36v1.4h-36z"/>`);
     },
     restaurant() {
       const k = shadowKit();
@@ -190,7 +190,7 @@
       const gift = (x, y, w, h) => `<path d="M${x} ${y}h${w}v${h}h${-w}z"/><path d="M${x + w / 2} ${y}q-10-12-12-2q4 4 12 2q10-12 12-2q-4 4-12 2z"/>`;
       const u = (x) => ((x - 34) % 166) / 166, by = (x) => 30 + 72 * u(x) * (1 - u(x));
       const xs = [52, 84, 116, 148, 180, 212, 244, 276, 308, 340];
-      return k.stage('Illustration of a shadow-puppet show inside a cardboard box: under bunting, a curly-haired child in a party hat, beside a cake with lit candles, holds out a present to a stooped old man with a long beard and a walking stick, while a woman in a sari behind him already holds one', `
+      return k.stage('Illustration of a shadow-puppet show inside a cardboard box: under bunting, a curly-haired child in a party hat, beside a cake with lit candles, holds out a present to a stooped old man with a long beard and a walking stick, while a woman in a sari, its end draped over her shoulder, already holds one', `
         <path d="M34 30q83 36 166 0q83 36 166 0" fill="none" stroke="${SIL}" stroke-width="1.6"/>${xs.map((x) => `<path d="M${x - 11} ${by(x).toFixed(1)}h22l-11 20z"/>`).join('')}
         <path d="M50 184h64v4h-64zM56 188h4v38h-4zM104 188h4v38h-4z"/>
         <path d="M64 162h36v22h-36zM70 146h24v16h-24z"/><path d="M75 146v-12M82 146v-14M89 146v-12" stroke="${SIL}" stroke-width="3"/>
@@ -215,7 +215,7 @@
        punched through so the light shows it. Local units: neck at 0, head above, feet at 200 (112 for a child,
        132 seated). (x, y) is where the feet meet the floor; s scales; dir 1 faces right, -1 left. */
     const fig = (x, y, s, dir, o) => {
-      const c = !!o.child, feet = o.sit ? 132 : c ? 112 : 200;
+      const c = !!o.child, feet = o.sit ? 132 : c ? 96 : 200;
       const oy = y - feet * s;
       const t = `translate(${x} ${oy.toFixed(1)}) scale(${(dir * s).toFixed(3)} ${s.toFixed(3)})`;
       const line = (d, w = 0.9) => `<path d="${d}" fill="none" stroke="#000" stroke-width="${w}" stroke-linecap="round"/>`;
@@ -256,6 +256,10 @@
           back = '<path d="M-15 -25C-19 -40 -4 -49 9 -44L11.5 -31C4 -35 -6 -32 -15 -25z"/><path d="M-10 -42C-26 -58 -10 -76 4 -68C14 -62 13 -50 8 -44z"/>';
           holes += line('M-12 -31C-4 -38 4 -40 11 -37M-8 -46L-18 -58M-4 -48L-10 -66M0 -48L1 -68M4 -46L9 -62', 1);
           break;
+        case 'puffs': // two big puffs, tied up
+          back = '<path d="M-13 -24C-15 -38 -4 -44 4 -41C9 -39 11 -36 11 -32C5 -35 -4 -34 -13 -26z"/><circle cx="-15" cy="-36" r="8.5"/><circle cx="-3" cy="-47" r="7.5"/>';
+          holes += line('M-10 -31l-3 -2M-3 -38l0 -3') + line('M-18 -38a2 2 0 1 1 2.6 2M-5 -49a2 2 0 1 1 2.6 2M-14 -32a1.6 1.6 0 1 1 2 1.6', 0.8);
+          break;
         case 'bun':
           back = '<path d="M-13 -24C-17 -38 -6 -44 4 -41C9 -39 11 -36 11 -32C5 -36 -6 -34 -13 -24z"/><circle cx="-16" cy="-34" r="7"/>';
           holes += line('M10 -33Q3 -37 -6 -36') + line('M-20 -33a4 4 0 0 1 7 -4', 0.8);
@@ -275,23 +279,29 @@
       if (o.earring) holes += '<circle cx="-5" cy="-10" r="3" fill="none" stroke="#000" stroke-width="1.1"/>';
       if (o.glasses) { front += '<path d="M7 -26.6h9v1.6h-9z"/>'; holes += '<path d="M7.6 -25.6h4v-2.6h-4z" transform="translate(0 3.2)"/>'; }
       // the body: a three-quarter torso, arms on paper-fastener joints, legs
-      const torso = c ? 'M-5 2Q-12 3-13 10L-12 48H12L13 10Q12 3 6 2z'
+      const torso = o.sari ? 'M-6 2Q-15 4-16 14L-14 50H15L16 14Q15 4 7 2zM-14 48L-15 120L-19 196H24Q22 186 22 176L17 120L15 48z'
+        : c ? 'M-5 2Q-12 3-13 10L-12 48H12L13 10Q12 3 6 2z'
         : o.dress ? 'M-6 2Q-15 4-16 14L-14 64L-26 128H26L14 64L16 14Q15 4 7 2z'
           : 'M-6 2Q-15 4-16 14L-14 74H14L16 14Q15 4 7 2z';
       const hip = c ? 48 : 72;
-      if (o.dress) bh += [-20, -12, -4, 4, 12, 20].map((a) => `<circle cx="${a}" cy="120" r="2"/>`).join('');
+      if (o.dress && !o.sari) bh += [-20, -12, -4, 4, 12, 20].map((a) => `<circle cx="${a}" cy="120" r="2"/>`).join('');
       else if (!c) bh += '<circle cx="9" cy="22" r="1.4"/><circle cx="9.5" cy="34" r="1.4"/><circle cx="10" cy="46" r="1.4"/>';
-      if (o.sari) { bf += '<path d="M10 4Q-6 26-18 72L-30 128H-20Q-14 60 -2 6z"/>'; bh += line('M8 8Q-6 30 -16 72L-26 124', 1); bh += line('M5 6Q-9 30-19 72', 0.7).replace('stroke-width', 'stroke-dasharray="2 3" stroke-width'); }
+      if (o.sari) {
+        bf += '<path d="M9 4Q0 10-11 7Q-20 34-24 96L-30 168Q-24 172-18 168L-14 100Q-11 50-4 10z"/>';
+        bh += line('M7 7Q-1 12-9 10Q-17 36-21 96L-26 164', 1) + line('M5 10Q-3 14-7 13Q-14 38-18 96L-23 162', 0.7).replace('stroke-width', 'stroke-dasharray="2 3" stroke-width');
+        bh += line('M12 112L15 190M8 114L10 190M16 110L20 188', 0.8) + line('M-17 182L23 182', 1.2) + [-14, -8, -2, 4, 10, 16].map((a) => `<path d="M${a} 186l3 4 3-4z"/>`).join('');
+      }
       const limb = ([ex, ey, hx, hy], i) => `<path d="M${i ? 4 : -2} 12L${ex} ${ey}" fill="none" stroke="${SIL}" stroke-width="${c ? 7.5 : 9}" stroke-linecap="round"/><path d="M${ex} ${ey}L${hx} ${hy}" fill="none" stroke="${SIL}" stroke-width="${c ? 6.2 : 7.2}" stroke-linecap="round"/><ellipse cx="${hx}" cy="${hy}" rx="${c ? 4.4 : 5.2}" ry="${c ? 3.8 : 4.4}"/>`;
       const shoes = (fx, w) => `<path d="M${fx - 3} ${feet - 6}h${w}q6 0 6 6h-${w + 6}z"/>`;
       const legs = o.sit
         ? `<path d="M-14 64H36Q42 64 42 72L40 128H30L29 80H-14z"/>${shoes(30, 14)}
            <path d="M-22 80h48v5h-48zM-20 85h5l-3 47h-4zM18 85h5l3 47h-4z"/><path d="M-20 81Q-26 40-18 14" fill="none" stroke="${SIL}" stroke-width="4.4" stroke-linecap="round"/>`
         : c ? `<path d="M-12 ${hip}H12L10 ${feet - 5}H3L0 ${hip + 18}L-3 ${feet - 5}H-10z"/>${shoes(-9, 11)}${shoes(2, 12)}`
+          : o.sari ? `${shoes(-12, 10)}${shoes(4, 12)}`
           : o.dress ? `<path d="M-9 126h6l-1 ${feet - 131}h-5zM3 126h6l1 ${feet - 131}h-5z"/>${shoes(-11, 10)}${shoes(2, 11)}`
             : `<path d="M-14 ${hip}H14L11 ${feet - 5}H3L0 ${hip + 26}L-3 ${feet - 5}H-11z"/>${shoes(-12, 12)}${shoes(2, 13)}`;
       const lean = o.hunch ? `rotate(12 0 ${hip})` : '';
-      const hs = c ? 1.3 : 1.14;
+      const hs = c ? 1.42 : 1.14;
       const upper = `<path d="M-7 -6L-8 6H6L4 -6z"/><path d="${torso}"/>${bf}<g transform="scale(${hs})">${back}<path d="${head}"/>${front}</g>${(o.arms || []).map(limb).join('')}${o.extra || ''}`;
       holesAll.push(`<g transform="${t}"><g transform="${lean}">${bh}<g transform="scale(${hs})">${holes}</g>${o.holes || ''}</g></g>`);
       const rod = o.rod === false ? '' : `<path d="M${x} ${(oy + (c ? 30 : 46) * s).toFixed(1)}L${x + (o.rod || 4) * dir} ${SY + SH + 4}" stroke="${SIL}" stroke-width="1.8"/>`;

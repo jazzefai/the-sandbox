@@ -161,13 +161,13 @@
       const k = shadowKit();
       // a question mark held close to the lamp, so its shadow is big and soft
       const qm = `<g transform="translate(214 74)"><path d="M-17 -10q0-24 21-24t20 20q0 12-14 19q-7 4-7 15" fill="none" stroke="${SIL}" stroke-width="10" stroke-linecap="round"/><circle cx="3" cy="40" r="6.5"/><path d="M3 47V170" stroke="${SIL}" stroke-width="2.6"/></g>`;
-      return k.stage('Illustration of a shadow-puppet show inside a cardboard box: three grown-ups queue up, one holding his hat, one with a briefcase and one offering an apple, before a child who sits behind a high desk with a clipboard and a raised pencil; a large question mark hangs between them', `
-        ${k.person(86, 226, 110, 1, { hair: 'bun', glasses: true, dress: true, arms: [[10, -64, 20, -62], [4, -54, 8, -48]], extra: '<circle cx="25" cy="-66" r="6.5"/><path d="M25 -72q1-5 4-6M26 -73q5-3 8 0q-4 3-8 0z" stroke="#120806" stroke-width="1.6"/>', holes: '<circle cx="23" cy="-68" r="1.3"/>' })}
-        ${k.person(146, 226, 126, 1, { hair: 'short', arms: [[2, -56, 3, -36], [6, -58, 6, -38]], extra: '<path d="M-6 -36h24v18h-24z"/><path d="M1 -36v-4h10v4" fill="none" stroke="#120806" stroke-width="2.4"/>' })}
-        ${k.person(198, 226, 118, 1, { hair: 'short', arms: [[10, -60, 14, -52], [12, -58, 16, -50]], extra: '<path d="M10 -50h18v-3h-4v-9h-10v9h-4z"/>' })}
+      return k.stage('Illustration of a shadow-puppet show inside a cardboard box: three grown-ups queue up: a man with an afro holding his hat, a bearded man in a turban with a briefcase, and a woman in a hijab offering an apple, before a child with puffs of hair who sits behind a high desk with a clipboard and a raised pencil; a large question mark hangs between them', `
+        ${k.person(86, 226, 110, 1, { hair: 'hijab', dress: true, arms: [[10, -64, 20, -62], [4, -54, 8, -48]], extra: '<circle cx="25" cy="-66" r="6.5"/><path d="M25 -72q1-5 4-6M26 -73q5-3 8 0q-4 3-8 0z" stroke="#120806" stroke-width="1.6"/>', holes: '<circle cx="23" cy="-68" r="1.3"/>' })}
+        ${k.person(146, 226, 126, 1, { hair: 'turban', beard: true, arms: [[2, -56, 3, -36], [6, -58, 6, -38]], extra: '<path d="M-6 -36h24v18h-24z"/><path d="M1 -36v-4h10v4" fill="none" stroke="#120806" stroke-width="2.4"/>' })}
+        ${k.person(198, 226, 118, 1, { hair: 'afro', arms: [[10, -60, 14, -52], [12, -58, 16, -50]], extra: '<path d="M10 -50h18v-3h-4v-9h-10v9h-4z"/>' })}
         <path d="M266 172h72v54h-72z"/><path d="M262 168h80v6h-80z"/>
         <path d="M272 158l26 3-2 9-26-3z"/>
-        ${k.person(310, 204, 90, -1, { child: true, hair: 'tuft', arms: [[16, -56, 24, -48], [12, -74, 16, -86]], extra: '<path d="M15 -84l4-18 2 1-3 18z"/>' })}
+        ${k.person(310, 204, 90, -1, { child: true, hair: 'puffs', arms: [[16, -56, 24, -48], [12, -74, 16, -86]], extra: '<path d="M15 -84l4-18 2 1-3 18z"/>' })}
         ${k.rods([86, 146, 198, 300], [2, 6, 10, -4])}`,
         `<g filter="url(#${k.id}-near)" opacity=".82" fill="${SIL}">${qm}</g>`,
         '<path d="M280 186h44v2h-44zM280 206h44v2h-44z"/>');
@@ -176,13 +176,13 @@
       const k = shadowKit();
       const bubble = (x, y, w, tail) => `<path d="M${x - w} ${y - 14}q0-12 12-12h${2 * w - 24}q12 0 12 12v12q0 12-12 12h${tail > 0 ? -(w - 18) : -(w + 2)}l${-8 * tail} 13 1-13h${tail > 0 ? -(w - 3) : -(w - 17)}q-12 0-12-12z"/>`;
       const steam = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}q-8 ${(y2 - y1) / 3} 0 ${(y2 - y1) * 2 / 3}t0 ${(y2 - y1) / 3}" transform="translate(${x2 - x1} 0)" fill="none" stroke="${SIL}" stroke-width="1.6"/>`;
-      return k.stage('Illustration of a shadow-puppet show inside a cardboard box: two diners face each other across a small table under a hanging lamp; instead of steam, speech bubbles rise from their plates, one with three dots punched through it', `
+      return k.stage('Illustration of a shadow-puppet show inside a cardboard box: two diners, one with long braids and one in a tall head wrap, face each other across a small table under a hanging lamp; instead of steam, speech bubbles rise from their plates, one with three dots punched through it', `
         <path d="M200 24v34" stroke="${SIL}" stroke-width="2"/><path d="M184 72l6-14h20l6 14z"/>
         <path d="M152 168h96v5h-96z"/><path d="M154 172h92v18${'q-3 4-6.6 0t-6.6 0'.repeat(7)}z"/><path d="M197 188h6v34h-6zM182 222h36v4h-36z"/>
         <ellipse cx="178" cy="166" rx="13" ry="2.6"/><ellipse cx="236" cy="166" rx="13" ry="2.6"/>
         <path d="M148 168v-12h6v12zM246 168v-12h6v12z"/><path d="M146 150h10l-3 7h-4zM244 150h10l-3 7h-4z"/>
-        ${k.person(124, 226, 112, 1, { sit: true, hair: 'pony', arms: [[16, -60, 30, -56], [10, -62, 22, -70]] })}
-        ${k.person(276, 226, 120, -1, { sit: true, hair: 'short', glasses: true, arms: [[16, -60, 30, -58], [14, -58, 26, -56]] })}
+        ${k.person(124, 226, 112, 1, { sit: true, hair: 'braids', arms: [[16, -60, 30, -56], [10, -62, 22, -70]] })}
+        ${k.person(276, 226, 120, -1, { sit: true, hair: 'gele', arms: [[16, -60, 30, -58], [14, -58, 26, -56]] })}
         ${bubble(170, 118, 26, 1)}${bubble(234, 92, 30, -1)}
         <path d="M178 167V134M236 167V108" stroke="${SIL}" stroke-width="1.6"/>
         ${k.rods([124, 276], [-6, 6])}`,
@@ -194,13 +194,13 @@
       const gift = (x, y, w, h) => `<path d="M${x} ${y}h${w}v${h}h${-w}z"/><path d="M${x + w / 2} ${y}q-10-12-12-2q4 4 12 2q10-12 12-2q-4 4-12 2z"/>`;
       const flags = [52, 84, 116, 148, 180, 212, 244, 276, 308, 340].map((x) => { const u = ((x - 34) % 166) / 166, y = 30 + 72 * u * (1 - u); return `<path d="M${x - 11} ${y.toFixed(1)}h22l-11 20z"/>`; }).join('');
       const dots = [52, 84, 116, 148, 180, 212, 244, 276, 308, 340].map((x) => { const u = ((x - 34) % 166) / 166, y = 30 + 72 * u * (1 - u); return `<circle cx="${x}" cy="${(y + 7).toFixed(1)}" r="2.2"/>`; }).join('');
-      return k.stage('Illustration of a shadow-puppet show inside a cardboard box: under bunting, a child in a party hat, beside a cake with lit candles, holds out a present to an old man with a walking stick, while a grown-up behind him already holds one', `
+      return k.stage('Illustration of a shadow-puppet show inside a cardboard box: under bunting, a child in a party hat, beside a cake with lit candles, holds out a present to a bearded old man with a walking stick, while a woman in a sari behind him already holds one', `
         <path d="M34 30q83 36 166 0q83 36 166 0" fill="none" stroke="${SIL}" stroke-width="1.6"/>${flags}
         <path d="M54 184h60v4h-60zM60 188h4v38h-4zM104 188h4v38h-4z"/>
         <path d="M66 162h36v22h-36zM72 146h24v16h-24z"/><path d="M77 146v-12M84 146v-14M91 146v-12" stroke="${SIL}" stroke-width="3"/>
         ${k.person(150, 226, 86, 1, { child: true, hair: 'party', arms: [[14, -60, 28, -58], [16, -56, 30, -54]], extra: gift(22, -66, 26, 22) })}
-        ${k.person(246, 226, 112, -1, { hair: 'bald', glasses: true, hunch: true, arms: [[14, -60, 24, -62], [-6, -54, -16, -40]], extra: '<path d="M-17 -40l4 40" stroke="#120806" stroke-width="3" stroke-linecap="round"/><path d="M-17 -40q-1-6 6-7" fill="none" stroke="#120806" stroke-width="3" stroke-linecap="round"/>' })}
-        ${k.person(320, 226, 128, -1, { hair: 'bun', dress: true, arms: [[6, -54, 14, -44], [4, -58, 12, -50]], extra: gift(4, -52, 20, 16) })}
+        ${k.person(246, 226, 112, -1, { hair: 'bald', beard: 'long', glasses: true, hunch: true, arms: [[14, -60, 24, -62], [-6, -54, -16, -40]], extra: '<path d="M-17 -40l4 40" stroke="#120806" stroke-width="3" stroke-linecap="round"/><path d="M-17 -40q-1-6 6-7" fill="none" stroke="#120806" stroke-width="3" stroke-linecap="round"/>' })}
+        ${k.person(320, 226, 128, -1, { hair: 'bun', dress: true, sari: true, arms: [[6, -54, 14, -44], [4, -58, 12, -50]], extra: gift(4, -52, 20, 16) })}
         ${k.rods([84, 150, 246, 320], [0, -6, 6, 4])}`,
         '', `${dots}${[72, 78, 84, 90, 96].map((x) => `<circle cx="${x}" cy="174" r="1.6"/>`).join('')}<path d="M76 152h16v2h-16z"/>`,
         '<path d="M77 134c-3-5 0-8 0-10 0 2 3 5 0 10zM84 132c-3-5 0-8 0-10 0 2 3 5 0 10zM91 134c-3-5 0-8 0-10 0 2 3 5 0 10z" fill="#FFF6DF"/>');
@@ -231,13 +231,21 @@
         short: `<path d="M-9 ${hy - 1}q-1-11 10-11q8 0 10 5q-9-2-13 2q-4 2-7 4z"/>`,
         tuft: `<path d="M-2 ${hy - 8 * k}q1-9 10-9q-5 3-5 10z"/>`,
         party: `<path d="M-8 ${hy - 8 * k}l10-27 9 25z"/><circle cx="2" cy="${hy - 8 * k - 28}" r="3.5"/>`,
+        afro: `<circle cx="-5" cy="${hy - 6}" r="10.5"/>${[0, 40, 80, 120, 160, 200, 240, 280].map((a) => `<circle cx="${(-5 + 10 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(hy - 6 + 10 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="3.4"/>`).join('')}<path d="M-12 ${hy - 2}Q-2 ${hy - 20} 8 ${hy - 8}L6 ${hy - 6}Q-2 ${hy - 11} -8 ${hy + 2}z"/>`,
+        puffs: `<path d="M-8 ${hy - 4 * k}q-1-9 9-10q-6 3-8 10z"/><circle cx="-8" cy="${hy - 13 * k}" r="6.5"/><circle cx="4" cy="${hy - 15 * k}" r="6"/>`,
+        braids: `<path d="M-9 ${hy}q0-12 12-12q-8 3-10 12z"/>${[0, 1, 2, 3, 4, 5].map((i) => `<circle cx="${-9 - i * 0.6}" cy="${hy + 2 + i * 5.2}" r="${3.2 - i * 0.2}"/>`).join('')}`,
+        hijab: `<path d="M7 ${hy - 8}Q3 ${hy - 15} -4 ${hy - 15}Q-15 ${hy - 14} -15 ${hy + 2}Q-15 ${sh - 4} -13 ${sh + 13}Q0 ${sh + 17} 11 ${sh + 10}Q9 ${sh - 2} 4 ${hy + 11}Q8 ${hy + 9} 7 ${hy + 1}Q3 ${hy - 4} 7 ${hy - 8}z"/>`,
+        turban: `<path d="M-10 ${hy - 2}Q-13 ${hy - 17} 0 ${hy - 18}Q11 ${hy - 18} 10 ${hy - 7}L8 ${hy - 4}Q0 ${hy - 8} -10 ${hy - 2}z"/>`,
+        gele: `<path d="M-10 ${hy - 1}Q-13 ${hy - 14} -4 ${hy - 20}Q7 ${hy - 25} 10 ${hy - 11}L8 ${hy - 5}Q0 ${hy - 9} -10 ${hy - 1}z"/><path d="M-9 ${hy - 13}Q-20 ${hy - 28} -6 ${hy - 33}Q8 ${hy - 34} 7 ${hy - 17}Q-1 ${hy - 22} -9 ${hy - 13}z"/>`,
         bald: ''
       }[o.hair || 'bald'];
+      const beard = o.beard ? `<path d="M8 ${hy + 3}Q10 ${hy + (o.beard === 'long' ? 24 : 15)} 2 ${hy + (o.beard === 'long' ? 27 : 17)}Q-7 ${hy + 15} -7 ${hy + 2}L-2 ${hy + 4}z"/>` : '';
+      const sari = o.sari ? `<path d="M7 ${sh + 1}Q-6 ${sh + 8} -13 ${hip + 2}L-21 ${hip + 18}H-15Q-12 ${sh + 14} -5 ${sh}z"/>` : '';
       const body = o.dress
         ? `M-5 ${sh}Q-11 ${sh} -11 ${sh + 7}Q-11 ${sh + 16} -8 ${hip - 6}L-18 ${hip + 16}H18L9 ${hip - 6}Q12 ${sh + 14} 11 ${sh + 7}Q11 ${sh} 5 ${sh}z`
         : `M-5 ${sh}Q-12 ${sh} -12 ${sh + 7}Q-12.5 ${sh + 20} -10 ${hip + 2}H10.5Q13 ${sh + 18} 12 ${sh + 7}Q12 ${sh} 5 ${sh}z`;
       const upper = `<path d="${head}"/>${hair}
-        ${o.glasses ? `<path d="M${(6 * k).toFixed(1)} ${hy - 3.2}h7v1.6h-7z"/>` : ''}
+        ${beard}${sari}${o.glasses ? `<path d="M${(6 * k).toFixed(1)} ${hy - 3.2}h7v1.6h-7z"/>` : ''}
         <path d="M-2.4 ${hy + 7 * k}h5v${sh - hy - 7 * k + 2}h-5z"/><path d="${body}"/>
         ${(o.arms || []).map(limb).join('')}${o.extra || ''}`;
       const lean = o.hunch ? `rotate(14 0 ${hip})` : '';
@@ -248,7 +256,7 @@
         : o.dress
           ? `<path d="M-6 -31h4l-1 27h-3zM2 -31h4l1 27h-3z"/>${shoes}`
           : `<path d="M-10.5 ${hip}H10.5L8 -4H1.5L0 ${hip + 10}L-2 -4H-8.5z"/>${shoes}`;
-      holes.push(`<g transform="${t}"><g transform="${lean}">${o.dress ? [-12, -6, 0, 6, 12].map((dx) => `<circle cx="${dx}" cy="${hip + 10}" r="1.5"/>`).join('') : `<circle cx="5" cy="${sh + 9}" r="1.1"/><circle cx="5" cy="${sh + 16}" r="1.1"/>`}${o.holes || ''}${o.hair === 'party' ? `<circle cx="0" cy="${hy - 8 * k - 8}" r="1.6"/><circle cx="3" cy="${hy - 8 * k - 15}" r="1.4"/><circle cx="5" cy="${hy - 8 * k - 3}" r="1.5"/>` : ''}</g></g>`);
+      holes.push(`<g transform="${t}"><g transform="${lean}">${o.dress ? [-12, -6, 0, 6, 12].map((dx) => `<circle cx="${dx}" cy="${hip + 10}" r="1.5"/>`).join('') : `<circle cx="5" cy="${sh + 9}" r="1.1"/><circle cx="5" cy="${sh + 16}" r="1.1"/>`}${o.holes || ''}${o.beard ? `<path d="M4 ${hy + 9}q1 6-1 ${o.beard === 'long' ? 14 : 7}M0 ${hy + 9}q0 5-2 ${o.beard === 'long' ? 12 : 6}" fill="none" stroke="#000" stroke-width="1"/>` : ''}${o.hair === 'turban' ? `<path d="M-8 ${hy - 6}Q0 ${hy - 13} 9 ${hy - 10}" fill="none" stroke="#000" stroke-width="1.3"/>` : ''}${o.hair === 'gele' ? `<path d="M-8 ${hy - 6}Q0 ${hy - 14} 8 ${hy - 13}M-8 ${hy - 16}L-12 ${hy - 27}M-4 ${hy - 18}L-5 ${hy - 30}M0 ${hy - 19}L2 ${hy - 29}" fill="none" stroke="#000" stroke-width="1.2"/>` : ''}${o.sari ? `<path d="M5 ${sh + 3}Q-6 ${sh + 10} -11 ${hip}" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="2 2.5"/>` : ''}${o.hair === 'party' ? `<circle cx="0" cy="${hy - 8 * k - 8}" r="1.6"/><circle cx="3" cy="${hy - 8 * k - 15}" r="1.4"/><circle cx="5" cy="${hy - 8 * k - 3}" r="1.5"/>` : ''}</g></g>`);
       return `<g transform="${t}"><g transform="${lean}">${upper}</g>${legs}</g>`;
     };
     // the sticks the puppeteer holds, from each puppet's middle down past the bottom of the screen

@@ -114,13 +114,48 @@
         h1.replaceWith(front);
         S.$(front, '.club-inside').appendChild(h1);
         if (tagline) S.$(front, '.club-inside').appendChild(tagline);
-        // inside: each board gets one painted shape in a corner, in the doors' colours
-        const ACCENTS = [`<path d="M200 0v200A200 200 0 0 1 0 0z" fill="${NAVY}"/>`, `<path d="M200 200H0A200 200 0 0 1 200 0z" fill="${RED}"/>`, `<path d="M0 200V0a200 200 0 0 1 200 200z" fill="${ORANGE}"/>`];
-        S.$$(root, '.step.movement').forEach((st, i) => st.insertAdjacentHTML('afterbegin', `<svg class="club-accent" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g filter="url(#c06-paint)">${ACCENTS[i % 3]}</g></svg>`));
-        // the show-and-tell happens on the clubhouse's little stage (curtains, backdrop and star are decorative)
+        /* Inside, each movement is one corner of the clubhouse: its words are rearranged onto paper in the
+           scene (wrappers only; reading order is unchanged) over a decorative full-width backdrop. */
+        const KRAFT = '<pattern id="c06-kraft" patternUnits="userSpaceOnUse" width="384" height="384"><image href="img/cardboard.jpg?v=1" width="384" height="384"/></pattern>';
+        const models = `<svg class="scene-models" viewBox="0 0 600 150" aria-hidden="true" focusable="false"><defs>${KRAFT}</defs>
+          <g fill="url(#c06-kraft)" stroke="rgba(60,30,5,.45)" stroke-width="1.2">
+            <path d="M40 150V92l42-38 42 38v58z"/><path d="M124 92l20 10v48h-20z"/>
+            <path d="M196 150V44l16-26 16 26v106z"/>
+            <path d="M286 150V102a42 42 0 0 1 84 0v48h-20v-44a22 22 0 0 0-44 0v44z"/>
+            <path d="M424 150v-26h26v-25h26V74h26v76z"/>
+          </g>
+          <g fill="rgba(30,14,2,.3)"><path d="M124 92l20 10v48h-20z"/><path d="M212 18l16 26v106h-16z"/><path d="M476 74h26v76h-26z"/></g>
+          <path d="M82 54l42 38M82 54L40 92" stroke="${RED}" stroke-width="5" fill="none"/>
+          <circle cx="328" cy="118" r="6" fill="${ORANGE}"/>
+          <g><rect x="540" y="96" width="38" height="54" fill="url(#c06-kraft)" stroke="rgba(60,30,5,.45)"/><path d="M548 96l-4-30M558 96l2-36M568 96l6-28" stroke-width="5" stroke-linecap="round" fill="none" stroke="${NAVY}"/><path d="M558 96l2-36" stroke="${RED}" stroke-width="5" stroke-linecap="round"/><path d="M568 96l6-28" stroke="${ORANGE}" stroke-width="5" stroke-linecap="round"/></g>
+        </svg>`;
+        const cup = `<svg class="scene-obj obj-cup" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs>${KRAFT.replace('c06-kraft', 'c06-kraft2')}</defs><circle cx="50" cy="50" r="44" fill="url(#c06-kraft2)" stroke="rgba(60,30,5,.5)" stroke-width="2"/><circle cx="50" cy="50" r="36" fill="#5A3A1C"/><circle cx="38" cy="42" r="8" fill="${RED}"/><circle cx="58" cy="36" r="8" fill="${NAVY}"/><circle cx="60" cy="58" r="8" fill="${ORANGE}"/><circle cx="40" cy="62" r="8" fill="#F2E8D5"/><circle cx="38" cy="42" r="2.5" fill="#222"/><circle cx="58" cy="36" r="2.5" fill="#222"/><circle cx="60" cy="58" r="2.5" fill="#222"/><circle cx="40" cy="62" r="2.5" fill="#222"/></svg>`;
+        const tape = `<svg class="scene-obj obj-tape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M50 4a46 46 0 1 1 0 92a46 46 0 1 1 0-92zm0 24a22 22 0 1 0 0 44a22 22 0 1 0 0-44z" fill="#E9DDBF" stroke="rgba(120,90,40,.5)"/><circle cx="50" cy="50" r="24" fill="none" stroke="#B98A58" stroke-width="5"/></svg>`;
+        const scissors = `<svg class="scene-obj obj-scissors" viewBox="0 0 160 70" aria-hidden="true" focusable="false"><path d="M62 30L158 22L66 40z" fill="#B9BEC4" stroke="#7D8288"/><path d="M62 40L158 48L66 30z" fill="#D4D8DC" stroke="#7D8288"/><circle cx="64" cy="35" r="3" fill="#555"/><ellipse cx="30" cy="20" rx="24" ry="15" fill="none" stroke="${ORANGE}" stroke-width="9"/><ellipse cx="30" cy="51" rx="24" ry="15" fill="none" stroke="${ORANGE}" stroke-width="9"/></svg>`;
+        const wrap = (nodes, cls) => { if (!nodes.length) return null; const w = document.createElement('div'); w.className = cls; nodes[0].before(w); nodes.forEach((n) => w.appendChild(n)); return w; };
+        const scenes = S.$$(root, '.step.movement');
+        const BG = [`<div class="scene-shelf">${models}</div>`, `<div class="scene-table"></div>${cup}${tape}${scissors}`, '<div class="scene-door"></div><div class="scene-beam"></div>'];
+        scenes.forEach((st, i) => {
+          const kids = [...st.children];
+          if (i === 0) {
+            const d = kids.findIndex((k) => k.classList.contains('decrees'));
+            wrap(kids.slice(0, d), 'scene-sign'); wrap(kids.slice(d + 1), 'scene-note');
+          } else if (i === 1) {
+            wrap(kids, 'scene-paper');
+          } else {
+            const q = kids.findIndex((k) => k.tagName === 'BLOCKQUOTE');
+            wrap(kids.slice(0, q), 'scene-card'); wrap(kids.slice(q + 1), 'scene-paper');
+          }
+          st.classList.add('scene', `scene-${i + 1}`);
+          st.insertAdjacentHTML('afterbegin', `<div class="scene-bg scene-bg-${i + 1}" aria-hidden="true">${BG[i] || ''}</div>`);
+        });
+        // the show-and-tell happens on the clubhouse's little stage; its curtains part as you arrive
         const tell = S.$(root, '[data-showtell]');
         tell.insertAdjacentHTML('beforebegin', '<div class="club-stage"><span class="club-curtain" aria-hidden="true"></span><div class="club-backdrop"><span class="club-star" aria-hidden="true"></span></div><span class="club-curtain" aria-hidden="true"></span></div>');
-        S.$(root, '.club-backdrop').appendChild(tell);
+        const stage = S.$(root, '.club-stage');
+        S.$(stage, '.club-backdrop').appendChild(tell);
+        if (S.reducedMotion() || !window.IntersectionObserver) stage.classList.add('is-open');
+        else new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { setTimeout(() => stage.classList.add('is-open'), 300); io.disconnect(); } }), { threshold: 0.45 }).observe(stage);
         const L = S.$(front, '.club-door-l'), R = S.$(front, '.club-door-r');
         const inside = S.$(front, '.club-inside');
         const set = (p) => { const a = (14 + 94 * p).toFixed(1); L.style.transform = `rotateY(${-a}deg)`; R.style.transform = `rotateY(${a}deg)`; inside.style.setProperty('--reveal', Math.min(1, Math.max(0, (p - .12) * 2.2)).toFixed(3)); }; // the lettering inside comes up as the doors open

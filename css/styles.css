@@ -1300,7 +1300,8 @@ body[data-theme="c06"] {
     url("../img/concrete.jpg?v=1") 0 0 / 480px 480px, #CFC9BE;
   background-attachment: fixed;
 }
-body[data-theme="c06"] .challenge { overflow-x: clip; }
+body[data-theme="c06"] { overflow-x: clip; }
+body[data-theme="c06"] .ch-head.club { overflow-x: clip; overflow-y: visible; }
 body[data-theme="c06"] .ch-head.club { border-bottom: 0; padding: clamp(1.4rem, 4vw, 2.6rem) 0 clamp(2rem, 5vw, 3.4rem); }
 body[data-theme="c06"] .club-defs { position: absolute; width: 0; height: 0; }
 body[data-theme="c06"] .club-front { position: relative; max-width: 64rem; margin: 1rem auto 0; }
@@ -1392,31 +1393,6 @@ body[data-theme="c06"] .club-handle {
 body[data-theme="c06"] .club-door-l .club-handle { right: 8%; }
 body[data-theme="c06"] .club-door-r .club-handle { left: 8%; }
 
-/* the movements: cream boards taped up on the concrete */
-body[data-theme="c06"] .step.movement, body[data-theme="c06"] .show-tell {
-  --ink: #080808; --muted: #424039; --rule: #D8CFBE; --accent: #00225A; --panel: #FBF6EC; --focus: #00225A;
-  position: relative; color: var(--ink); background: #FBF6EC; border: 0; border-radius: 4px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .15), 0 26px 40px -26px rgba(40, 20, 0, .55);
-}
-body[data-theme="c06"] .step.movement { padding: clamp(2rem, 4vw, 3rem) clamp(1.4rem, 4vw, 3.2rem) clamp(1.2rem, 3vw, 2.2rem); margin: 2.6rem 0 1.4rem; }
-body[data-theme="c06"] .step.movement::before, body[data-theme="c06"] .step.movement::after {
-  content: ""; position: absolute; top: -.7rem; width: 5rem; height: 1.3rem; background: rgba(236, 224, 194, .85); box-shadow: 0 1px 2px rgba(0, 0, 0, .2);
-  clip-path: polygon(3% 0, 97% 0, 100% 30%, 96% 60%, 100% 100%, 3% 100%, 0 70%, 4% 40%);
-}
-body[data-theme="c06"] .step.movement::before { left: 1.4rem; transform: rotate(-4deg); }
-body[data-theme="c06"] .step.movement::after { right: 1.4rem; transform: rotate(5deg); }
-body[data-theme="c06"] .step.movement .step-num {
-  width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; padding: 0; border: 0;
-  background: #00225A; color: #FFFFFF; font: 700 1.05rem/1 var(--brand); letter-spacing: 0;
-}
-body[data-theme="c06"] .step.movement h2 { font-weight: 800; text-transform: uppercase; letter-spacing: 0; font-size: clamp(1.45rem, 3.2vw, 2.3rem); }
-body[data-theme="c06"] .movement .pull { display: inline-block; background: #00225A; color: #FFFFFF; padding: .55rem 1rem; font-style: normal; font-weight: 700; }
-body[data-theme="c06"] .movement blockquote.pull { display: block; border-left: 0; background: #EE7C2D; color: #080808; padding: .8rem 1.1rem; border-radius: 6px; }
-body[data-theme="c06"] .decree { background: #FFFFFF; border: 1px solid var(--rule); padding: .8rem .8rem .3rem; }
-body[data-theme="c06"] .show-tell { background: #EE7C2D; padding: 1.5rem 1.6rem; }
-body[data-theme="c06"] .screen-free { background: #FBF6EC; border: 2px solid #00225A; border-radius: 6px; }
-body[data-theme="c06"] .btn-next { border: 2px solid #00225A; border-radius: 999px; background: #FBF6EC; color: #00225A; font-weight: 700; }
-
 @media (max-width: 560px) {
   body[data-theme="c06"] .club-doorway { height: clamp(22rem, 70vh, 30rem); }
   body[data-theme="c06"] .club-inside { padding: 2.6rem 1rem 1.4rem; }
@@ -1433,55 +1409,79 @@ body[data-theme="c06"] .btn-next { border: 2px solid #00225A; border-radius: 999
   body[data-theme="c06"] .step.movement, body[data-theme="c06"] .show-tell { box-shadow: none; }
 }
 
-/* ---------- 06 · inside the clubhouse ----------
-   Below the doors, the page is the room inside: a warm plywood wall with a pegboard, lit by the lamp. The three
-   movements are cream-painted cardboard boards hung on hooks, each with one painted shape in a corner and a
-   brush-lettered heading; the three peculiar worlds are cards hung on rings; the show-and-tell happens on the
-   clubhouse's little stage. */
-body[data-theme="c06"] .ch-body { position: relative; z-index: 0; max-width: none; padding: clamp(2.4rem, 5vw, 3.6rem) 0 clamp(2rem, 4vw, 3rem); }
-body[data-theme="c06"] .ch-body > * { max-width: 58rem; }
+/* ---------- 06 · inside the clubhouse: one corner of the room per movement ----------
+   01 the pegboard wall under the lamp, with a shelf of cardboard models; 02 the round work table seen from
+   above, the movement on a sheet of paper that slides into place; 03 the floor by the door, where a note has
+   been slipped under in a beam of outside light; then the little stage, whose curtains part as you arrive.
+   Each scene's backdrop is decorative (aria-hidden) and runs edge to edge; every word stays real text on paper. */
+body[data-theme="c06"] .ch-body { position: relative; z-index: 0; max-width: none; padding: 0; }
+body[data-theme="c06"] .ch-body > * { max-width: 58rem; margin-left: auto; margin-right: auto; }
 body[data-theme="c06"] .ch-body::before {
-  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
-  background:
-    linear-gradient(rgba(40, 22, 8, .55), transparent 2.4rem),
-    radial-gradient(70% 40% at 50% 0%, rgba(255, 214, 150, .3), transparent 70%),
-    radial-gradient(circle, rgba(52, 30, 10, .4) 0 2.6px, rgba(255, 235, 200, .12) 3px, transparent 3.6px) 14px 14px / 30px 30px,
-    linear-gradient(rgba(120, 75, 30, .18), rgba(70, 40, 12, .32)),
-    url("../img/plywood.jpg?v=1") 0 0 / 512px 256px, #C79F6C;
-  box-shadow: inset 0 -14px 20px -12px rgba(40, 20, 0, .45);
+  content: ""; position: absolute; z-index: -2; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
+  background: linear-gradient(rgba(30, 16, 4, .78), rgba(30, 16, 4, .86)), url("../img/plywood.jpg?v=1") 0 0 / 512px 256px, #3A2412;
 }
-/* the boards */
-body[data-theme="c06"] .step.movement, body[data-theme="c06"] .show-tell { border-radius: 3px; }
-body[data-theme="c06"] .step.movement {
-  overflow: visible; isolation: isolate;
-  background: linear-gradient(rgba(246, 238, 222, .93), rgba(246, 238, 222, .93)), url("../img/cardboard.jpg?v=1") 0 0 / 384px 384px, #F6EEDE;
-  box-shadow: 0 1px 0 rgba(90, 60, 20, .4), 0 24px 34px -22px rgba(30, 15, 0, .7);
-  transform: rotate(-.4deg);
+body[data-theme="c06"] .ch-body > .screen-free { margin-top: clamp(2rem, 4vw, 3rem); margin-bottom: 0; background: #FFFDF8; border: 0; border-radius: 2px; box-shadow: 0 14px 20px -14px rgba(0, 0, 0, .7); }
+body[data-theme="c06"] .ch-body > .next-wrap { margin-top: 1.4rem; margin-bottom: 1.4rem; text-align: center; }
+body[data-theme="c06"] .btn-next {
+  border: 0; border-radius: 0; background: #F6EEDE; color: #00225A; font-weight: 800; padding: .8rem 1.3rem;
+  clip-path: polygon(0 10%, 8% 0, 50% 6%, 92% 0, 100% 12%, 99% 88%, 92% 100%, 50% 94%, 8% 100%, 1% 90%);
 }
-body[data-theme="c06"] .step.movement:nth-of-type(even) { transform: rotate(.35deg); }
-/* pegboard hooks instead of tape */
-body[data-theme="c06"] .step.movement::before, body[data-theme="c06"] .step.movement::after {
-  top: -.85rem; width: .7rem; height: 1.6rem; background: none; box-shadow: none; clip-path: none; border-radius: 0 0 .5rem .5rem;
-  border: 3px solid #3A3A3A; border-top: 0; transform: none;
+body[data-theme="c06"] .btn-next:hover { background: #FFFFFF; }
+
+/* a scene: transparent section over its own full-width backdrop */
+body[data-theme="c06"] .step.scene {
+  --ink: #080808; --muted: #424039; --rule: #D8CFBE; --accent: #00225A; --panel: #FFFDF8; --focus: #00225A;
+  position: relative; isolation: isolate; max-width: none; margin: 0; border: 0; background: none; box-shadow: none; border-radius: 0; transform: none;
+  padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(3rem, 7vw, 5rem); color: var(--ink);
 }
-body[data-theme="c06"] .step.movement::before { left: 2.2rem; }
-body[data-theme="c06"] .step.movement::after { right: 2.2rem; }
-body[data-theme="c06"] .club-accent { position: absolute; z-index: -1; width: clamp(7rem, 16vw, 11rem); height: clamp(7rem, 16vw, 11rem); pointer-events: none; }
-body[data-theme="c06"] .step.movement:nth-of-type(1) .club-accent { right: 0; top: 0; }
-body[data-theme="c06"] .step.movement:nth-of-type(2) .club-accent { right: 0; bottom: 0; }
-body[data-theme="c06"] .step.movement:nth-of-type(3) .club-accent { left: 0; bottom: 0; }
-body[data-theme="c06"] .step.movement h2 { font-weight: 800; filter: url(#c06-brush); }
-body[data-theme="c06"] .step.movement .step-num { background: #00225A; color: #F6EEDE; filter: url(#c06-brush); }
-body[data-theme="c06"] .movement .pull {
-  background: #00225A; color: #FFFFFF; padding: .6rem 1.2rem .65rem;
+body[data-theme="c06"] .step.scene > :not(.scene-bg) { position: relative; max-width: 58rem; margin-left: auto; margin-right: auto; }
+body[data-theme="c06"] .scene-bg { position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); overflow: hidden; pointer-events: none; }
+body[data-theme="c06"] .step.scene .step-num {
+  width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; padding: 0; border: 0; margin-bottom: .7rem;
+  background: #00225A; color: #F6EEDE; font: 700 1.05rem/1 var(--brand); letter-spacing: 0; filter: url(#c06-brush);
+}
+body[data-theme="c06"] .step.scene h2 { font-weight: 800; text-transform: uppercase; letter-spacing: 0; font-size: clamp(1.45rem, 3.2vw, 2.3rem); filter: url(#c06-brush); }
+body[data-theme="c06"] .step.scene .pull {
+  display: inline-block; background: #00225A; color: #FFFFFF; padding: .6rem 1.2rem .65rem; font-style: normal; font-weight: 700;
   clip-path: polygon(0 8%, 6% 0, 40% 5%, 74% 0, 100% 6%, 99% 50%, 100% 94%, 70% 100%, 34% 95%, 3% 100%, 1% 52%);
 }
-body[data-theme="c06"] .movement blockquote.pull { background: #EE7C2D; color: #080808; border-radius: 0; }
-/* the three peculiar worlds: cards hung on rings */
-body[data-theme="c06"] .decrees { gap: clamp(1rem, 2.4vw, 1.8rem); }
+/* paper, as used in every scene */
+body[data-theme="c06"] .scene-sign, body[data-theme="c06"] .scene-note, body[data-theme="c06"] .scene-paper, body[data-theme="c06"] .scene-card {
+  background: linear-gradient(rgba(255, 253, 248, .95), rgba(255, 253, 248, .95)), url("../img/cardboard.jpg?v=1") 0 0 / 384px 384px, #FFFDF8;
+  box-shadow: 0 1px 0 rgba(90, 60, 20, .35), 0 22px 30px -20px rgba(20, 10, 0, .75);
+}
+
+/* 01 · the pegboard wall under the lamp, a shelf of cardboard models along the bottom */
+body[data-theme="c06"] .scene-bg-1 {
+  background:
+    radial-gradient(55% 45% at 50% 0%, rgba(255, 218, 160, .5), transparent 75%),
+    radial-gradient(120% 100% at 50% 30%, transparent 45%, rgba(30, 14, 2, .6)),
+    radial-gradient(circle, rgba(52, 30, 10, .5) 0 2.6px, rgba(255, 235, 200, .14) 3px, transparent 3.6px) 14px 14px / 30px 30px,
+    url("../img/plywood.jpg?v=1") 0 0 / 512px 256px, #C79F6C;
+}
+body[data-theme="c06"] .scene-1 { padding-bottom: clamp(9rem, 18vw, 12rem); }
+body[data-theme="c06"] .scene-shelf {
+  position: absolute; left: 0; right: 0; bottom: 0; height: clamp(7rem, 14vw, 9.5rem);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+body[data-theme="c06"] .scene-shelf::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(1.6rem, 3vw, 2.2rem);
+  background: linear-gradient(rgba(255, 220, 160, .35), rgba(60, 30, 5, .25) 30%, rgba(30, 14, 2, .55)), url("../img/plywood.jpg?v=1") 0 0 / 512px 256px, #C9A06A;
+  box-shadow: 0 -14px 18px -10px rgba(20, 8, 0, .5);
+}
+body[data-theme="c06"] .scene-models { position: relative; z-index: 1; width: min(92%, 46rem); height: auto; margin-bottom: clamp(1.5rem, 2.9vw, 2.1rem); filter: drop-shadow(6px -2px 6px rgba(20, 8, 0, .35)); }
+body[data-theme="c06"] .scene-sign {
+  max-width: 40rem !important; margin-left: 0 !important; padding: clamp(1.4rem, 3vw, 2rem) clamp(1.2rem, 3vw, 2rem) .6rem; transform: rotate(-.6deg);
+}
+body[data-theme="c06"] .scene-sign::before, body[data-theme="c06"] .scene-sign::after {
+  content: ""; position: absolute; top: -.85rem; width: .7rem; height: 1.6rem; border: 3px solid #3A3A3A; border-top: 0; border-radius: 0 0 .5rem .5rem;
+}
+body[data-theme="c06"] .scene-sign::before { left: 2rem; }
+body[data-theme="c06"] .scene-sign::after { right: 2rem; }
+body[data-theme="c06"] .scene-1 .decrees { margin: clamp(2.2rem, 5vw, 3.4rem) auto clamp(1.6rem, 4vw, 2.6rem); gap: clamp(1rem, 2.4vw, 1.8rem); }
 body[data-theme="c06"] .decree {
   position: relative; background: #FFFDF8; border: 0; padding: 1.4rem .8rem .5rem; border-radius: 2px;
-  box-shadow: 0 1px 0 rgba(90, 60, 20, .3), 0 14px 20px -14px rgba(30, 15, 0, .6); transform-origin: 50% -.8rem;
+  box-shadow: 0 1px 0 rgba(90, 60, 20, .3), 0 16px 22px -14px rgba(20, 10, 0, .7); transform-origin: 50% -.8rem;
 }
 body[data-theme="c06"] .decree:nth-child(1) { transform: rotate(-1.6deg); }
 body[data-theme="c06"] .decree:nth-child(2) { transform: rotate(1deg); }
@@ -1491,59 +1491,134 @@ body[data-theme="c06"] .decree::before {
   background: radial-gradient(circle at 10% 60%, transparent 0 .32rem, #6E6E6E .34rem .48rem, transparent .5rem),
               radial-gradient(circle at 90% 60%, transparent 0 .32rem, #6E6E6E .34rem .48rem, transparent .5rem);
 }
-body[data-theme="c06"] .step:not([hidden]) .decree { animation: c06-swing 1.6s cubic-bezier(.3, 1.6, .5, 1) both; }
-body[data-theme="c06"] .step:not([hidden]) .decree:nth-child(2) { animation-delay: .12s; }
-body[data-theme="c06"] .step:not([hidden]) .decree:nth-child(3) { animation-delay: .24s; }
+body[data-theme="c06"] .scene:not([hidden]) .decree { animation: c06-swing 1.6s cubic-bezier(.3, 1.6, .5, 1) both; }
+body[data-theme="c06"] .scene:not([hidden]) .decree:nth-child(2) { animation-delay: .12s; }
+body[data-theme="c06"] .scene:not([hidden]) .decree:nth-child(3) { animation-delay: .24s; }
 @keyframes c06-swing { from { rotate: 7deg; } to { rotate: 0deg; } }
-/* the stage, for the show-and-tell: a red valance and curtains, a navy backdrop with a painted star, a plywood floor */
+body[data-theme="c06"] .scene-note { max-width: 34rem !important; margin-right: 0 !important; padding: 1.1rem 1.3rem .4rem; transform: rotate(.8deg); }
+
+/* 02 · the work table seen from above, on a plank floor */
+body[data-theme="c06"] .scene-bg-2 {
+  background:
+    radial-gradient(70% 60% at 50% 45%, rgba(255, 214, 150, .28), transparent 75%),
+    repeating-linear-gradient(90deg, transparent 0 calc(11rem - 2px), rgba(30, 14, 2, .55) calc(11rem - 2px) 11rem),
+    linear-gradient(rgba(70, 40, 12, .35), rgba(40, 20, 4, .5)),
+    url("../img/plywood.jpg?v=1") 0 0 / 512px 256px, #A9814F;
+}
+body[data-theme="c06"] .scene-table {
+  position: absolute; left: 50%; top: 50%; width: max(46rem, min(118vw, 74rem)); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255, 225, 170, .25), transparent 80%), url("../img/cardboard.jpg?v=1") 0 0 / 384px 384px, #B98A58;
+  box-shadow: inset 0 0 0 10px rgba(80, 45, 12, .35), inset 0 0 0 12px rgba(255, 230, 190, .25), 0 30px 60px rgba(20, 8, 0, .55);
+}
+body[data-theme="c06"] .scene-obj { position: absolute; top: 50%; left: 50%; filter: drop-shadow(5px 8px 6px rgba(20, 8, 0, .45)); }
+body[data-theme="c06"] .obj-cup { width: clamp(4.6rem, 8vw, 6rem); transform: translate(calc(-50% - min(31rem, 44vw)), -120%); }
+body[data-theme="c06"] .obj-tape { width: clamp(4rem, 7vw, 5.4rem); transform: translate(calc(-50% + min(30rem, 42vw)), -140%); }
+body[data-theme="c06"] .obj-scissors { width: clamp(7rem, 12vw, 9.5rem); transform: translate(calc(-50% + min(28rem, 40vw)), 90%) rotate(-24deg); }
+body[data-theme="c06"] .scene-2 .scene-paper {
+  max-width: 40rem !important; padding: clamp(1.6rem, 4vw, 2.6rem) clamp(1.3rem, 4vw, 2.6rem) clamp(1rem, 3vw, 1.8rem); transform: rotate(-1.4deg);
+  background: #FFFFFF; box-shadow: 0 1px 1px rgba(0, 0, 0, .15), 0 26px 34px -20px rgba(20, 8, 0, .8);
+}
+body[data-theme="c06"] .scene:not([hidden]) .scene-paper { animation: c06-slide .9s cubic-bezier(.2, .9, .25, 1) both; }
+@keyframes c06-slide { from { opacity: 0; translate: -18% 10%; rotate: -9deg; } to { opacity: 1; translate: 0 0; rotate: 0deg; } }
+
+/* 03 · the floor by the door: a note slipped under it, in a beam of outside light */
+body[data-theme="c06"] .scene-bg-3 {
+  background:
+    repeating-linear-gradient(transparent 0 calc(6.5rem - 2px), rgba(30, 14, 2, .6) calc(6.5rem - 2px) 6.5rem),
+    linear-gradient(rgba(60, 32, 8, .45), rgba(30, 14, 2, .62)),
+    url("../img/plywood.jpg?v=1") 0 0 / 512px 256px, #A9814F;
+}
+body[data-theme="c06"] .scene-3 { padding-top: clamp(8rem, 15vw, 11rem); }
+body[data-theme="c06"] .scene-door {
+  position: absolute; left: 0; right: 0; top: 0; height: clamp(5rem, 10vw, 7rem);
+  background:
+    linear-gradient(90deg, transparent calc(50% - 4px), rgba(40, 20, 4, .7) calc(50% - 4px) calc(50% + 4px), transparent calc(50% + 4px)),
+    linear-gradient(90deg, #F2E8D5 0 18%, #C8332B 18% 50%, #EE7C2D 50% 74%, #00225A 74% 100%);
+  box-shadow: inset 0 -10px 14px -8px rgba(0, 0, 0, .45);
+}
+body[data-theme="c06"] .scene-door::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 6px;
+  background: linear-gradient(90deg, rgba(255, 226, 170, .4), #FFE7B8 30% 70%, rgba(255, 226, 170, .4)); box-shadow: 0 0 18px 4px rgba(255, 214, 150, .55);
+}
+body[data-theme="c06"] .scene-beam {
+  position: absolute; top: clamp(5rem, 10vw, 7rem); left: 50%; width: min(140vw, 90rem); height: 62%; transform: translateX(-50%);
+  background: linear-gradient(rgba(255, 222, 165, .5), rgba(255, 222, 165, 0));
+  clip-path: polygon(32% 0, 68% 0, 88% 100%, 12% 100%);
+}
+body[data-theme="c06"] .scene-card { max-width: 40rem !important; padding: clamp(1.2rem, 3vw, 1.8rem) clamp(1.2rem, 3vw, 2rem) .4rem; transform: rotate(-.5deg); }
+body[data-theme="c06"] .step.scene-3 blockquote.pull {
+  display: block; max-width: 26rem !important; margin: clamp(1.8rem, 4vw, 2.6rem) auto; padding: 1.3rem 1.5rem 1.2rem; clip-path: none;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .05), transparent 3% 49.6%, rgba(0, 0, 0, .07) 50%, transparent 52%), #FFFDF8; color: #080808; border-left: 0;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, .15), 0 18px 24px -14px rgba(20, 8, 0, .75); transform: rotate(4deg);
+}
+body[data-theme="c06"] .step.scene-3 blockquote.pull p { font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 700; }
+body[data-theme="c06"] .scene:not([hidden]) blockquote.pull { animation: c06-under 1.1s cubic-bezier(.2, .9, .25, 1) .2s both; }
+@keyframes c06-under { from { opacity: 0; translate: 0 -9rem; } to { opacity: 1; translate: 0 0; } }
+body[data-theme="c06"] .scene-3 .scene-paper { max-width: 40rem !important; padding: clamp(1.2rem, 3vw, 1.8rem) clamp(1.2rem, 3vw, 2rem) clamp(1rem, 3vw, 1.6rem); transform: rotate(.6deg); }
+
+/* the stage, for the show-and-tell: a red valance, curtains that part as you arrive, a navy backdrop with a star, a plywood floor */
 body[data-theme="c06"] .club-stage:has(> .club-backdrop > .show-tell[hidden]) { display: none; }
 body[data-theme="c06"] .club-stage {
-  position: relative; display: grid; grid-template-columns: clamp(2.4rem, 11%, 6rem) 1fr clamp(2.4rem, 11%, 6rem);
-  margin: 3.4rem 0 1.6rem; padding-top: clamp(1.4rem, 3vw, 2rem);
-  box-shadow: 0 40px 60px -26px rgba(30, 15, 0, .7);
+  position: relative; overflow: hidden; max-width: 64rem !important; margin-top: 2.6rem !important; margin-bottom: 3rem !important; padding-top: clamp(1.6rem, 3vw, 2.2rem);
+  box-shadow: 0 40px 60px -26px rgba(0, 0, 0, .8);
 }
 body[data-theme="c06"] .club-stage::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: clamp(1.4rem, 3vw, 2rem); z-index: 2;
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: clamp(1.6rem, 3vw, 2.2rem); z-index: 3;
   background: linear-gradient(rgba(0, 0, 0, .25), transparent 40%, rgba(0, 0, 0, .35)), url("../img/curtain.jpg?v=1") center top / 520px auto repeat-x, #8A1A16;
-  box-shadow: 0 6px 8px rgba(0, 0, 0, .4);
+  box-shadow: 0 6px 8px rgba(0, 0, 0, .45);
 }
 body[data-theme="c06"] .club-stage::after {
-  content: ""; grid-column: 1 / -1; height: clamp(.9rem, 2vw, 1.3rem);
-  background: linear-gradient(rgba(255, 220, 160, .25), rgba(40, 20, 0, .35)), url("../img/plywood.jpg?v=1") 0 0 / 512px 256px, #D6B07C;
+  content: ""; display: block; height: clamp(1rem, 2vw, 1.4rem);
+  background: linear-gradient(rgba(255, 220, 160, .3), rgba(40, 20, 0, .35)), url("../img/plywood.jpg?v=1") 0 0 / 512px 256px, #D6B07C;
 }
-body[data-theme="c06"] .club-curtain { background: linear-gradient(90deg, rgba(0, 0, 0, .35), transparent 40%, rgba(0, 0, 0, .3)), url("../img/curtain.jpg?v=1") center / auto 100%, #8A1A16; }
+body[data-theme="c06"] .club-curtain {
+  position: absolute; z-index: 2; top: clamp(1.6rem, 3vw, 2.2rem); bottom: clamp(1rem, 2vw, 1.4rem); width: 50%;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .3), transparent 40%, rgba(0, 0, 0, .3)), url("../img/curtain.jpg?v=1") center / auto 100%, #8A1A16;
+  transition: transform 1.6s cubic-bezier(.6, 0, .2, 1);
+}
+body[data-theme="c06"] .club-curtain:first-child { left: 0; transform-origin: left center; }
+body[data-theme="c06"] .club-curtain:last-child { right: 0; transform-origin: right center; }
+body[data-theme="c06"] .club-stage.is-open .club-curtain { transform: scaleX(.16); }
 body[data-theme="c06"] .club-backdrop {
-  position: relative; display: grid; place-items: center;
-  padding: clamp(2.4rem, 6vw, 4rem) clamp(1rem, 4vw, 2.6rem) clamp(2rem, 5vw, 3rem);
-  background: radial-gradient(60% 70% at 50% 30%, rgba(255, 214, 150, .22), transparent 70%), #00225A;
+  position: relative; display: grid; place-items: center; min-height: clamp(16rem, 34vw, 22rem);
+  padding: clamp(2.4rem, 6vw, 4rem) clamp(3.4rem, 12vw, 8rem) clamp(2rem, 5vw, 3rem);
+  background: radial-gradient(60% 70% at 50% 25%, rgba(255, 214, 150, .26), transparent 70%), #00225A;
 }
 body[data-theme="c06"] .club-star {
-  position: absolute; top: clamp(.6rem, 2vw, 1.2rem); right: clamp(.8rem, 3vw, 2rem); width: clamp(2.2rem, 5vw, 3.6rem); height: clamp(2.2rem, 5vw, 3.6rem);
+  position: absolute; top: clamp(.8rem, 2vw, 1.4rem); right: clamp(4rem, 14vw, 9rem); width: clamp(2.2rem, 5vw, 3.6rem); height: clamp(2.2rem, 5vw, 3.6rem);
   background: #EE7C2D; clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
 }
 body[data-theme="c06"] .club-backdrop .show-tell {
-  position: relative; margin: 0; max-width: 36rem; color: #080808; background: #FFFDF8; border-radius: 2px;
+  position: relative; margin: 0; max-width: 34rem; color: #080808; background: #FFFDF8; border: 0; border-radius: 2px;
   padding: clamp(1.2rem, 3vw, 1.8rem); box-shadow: 0 18px 26px -16px rgba(0, 0, 0, .7); transform: rotate(-.6deg);
 }
-body[data-theme="c06"] .screen-free { background: #FFFDF8; border: 0; border-radius: 2px; box-shadow: 0 14px 20px -14px rgba(30, 15, 0, .6); }
-body[data-theme="c06"] .btn-next {
-  border: 0; border-radius: 0; background: #F6EEDE; color: #00225A; font-weight: 800; padding: .8rem 1.3rem;
-  clip-path: polygon(0 10%, 8% 0, 50% 6%, 92% 0, 100% 12%, 99% 88%, 92% 100%, 50% 94%, 8% 100%, 1% 90%);
+
+@media (max-width: 700px) {
+  body[data-theme="c06"] .obj-cup, body[data-theme="c06"] .obj-tape { display: none; }
+  body[data-theme="c06"] .obj-scissors { transform: translate(calc(-50% + 34vw), 170%) rotate(-24deg); }
+  body[data-theme="c06"] .scene-sign, body[data-theme="c06"] .scene-note { margin-left: auto !important; margin-right: auto !important; }
+  body[data-theme="c06"] .scene-1 { padding-bottom: 11.5rem; }
 }
-body[data-theme="c06"] .btn-next:hover { background: #FFFFFF; }
 @media (prefers-reduced-motion: reduce) {
-  body[data-theme="c06"] .step:not([hidden]) .decree { animation: none; }
+  body[data-theme="c06"] .scene:not([hidden]) .decree, body[data-theme="c06"] .scene:not([hidden]) .scene-paper,
+  body[data-theme="c06"] .scene:not([hidden]) blockquote.pull { animation: none; }
+  body[data-theme="c06"] .club-curtain { transition: none; }
 }
 @media print {
-  body[data-theme="c06"] .ch-body::before, body[data-theme="c06"] .club-accent, body[data-theme="c06"] .decree::before,
+  body[data-theme="c06"] .ch-body::before, body[data-theme="c06"] .scene-bg, body[data-theme="c06"] .decree::before,
+  body[data-theme="c06"] .scene-sign::before, body[data-theme="c06"] .scene-sign::after,
   body[data-theme="c06"] .club-curtain, body[data-theme="c06"] .club-star, body[data-theme="c06"] .club-stage::before, body[data-theme="c06"] .club-stage::after { display: none !important; }
-  body[data-theme="c06"] .club-stage { display: block; padding: 0; box-shadow: none; }
-  body[data-theme="c06"] .club-backdrop { display: block; padding: 0; background: none; }
-  body[data-theme="c06"] .club-backdrop .show-tell { transform: none; max-width: none; }
-  body[data-theme="c06"] .step.movement, body[data-theme="c06"] .decree { transform: none !important; background: #fff; animation: none !important; rotate: none !important; box-shadow: none; }
-  body[data-theme="c06"] .step.movement h2, body[data-theme="c06"] .step.movement .step-num { filter: none; }
-  body[data-theme="c06"] .show-tell { box-shadow: none; margin: 2rem 0; border: 2px solid #080808; }
-  body[data-theme="c06"] .movement .pull { clip-path: none; }
+  body[data-theme="c06"] .step.scene { padding: 1.5rem 0; }
+  body[data-theme="c06"] .decree { transform: none !important; animation: none !important; rotate: none !important; box-shadow: none; max-width: 24rem; }
+  body[data-theme="c06"] .scene-sign, body[data-theme="c06"] .scene-note, body[data-theme="c06"] .scene-paper, body[data-theme="c06"] .scene-card,
+  body[data-theme="c06"] .step.scene-3 blockquote.pull {
+    transform: none !important; animation: none !important; rotate: none !important; translate: none !important; box-shadow: none; background: #fff; max-width: none !important; margin-left: 0 !important; padding: 0;
+  }
+  body[data-theme="c06"] .step.scene h2, body[data-theme="c06"] .step.scene .step-num { filter: none; }
+  body[data-theme="c06"] .step.scene .pull { clip-path: none; }
+  body[data-theme="c06"] .club-stage { box-shadow: none; padding: 0; overflow: visible; }
+  body[data-theme="c06"] .club-backdrop { display: block; padding: 0; min-height: 0; background: none; }
+  body[data-theme="c06"] .club-backdrop .show-tell { transform: none; max-width: none; border: 2px solid #080808; box-shadow: none; }
 }
 
 /* ---------- Discovery Exchange as a pinboard: cork, pinned cards ---------- */

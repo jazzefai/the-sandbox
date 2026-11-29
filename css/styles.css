@@ -1986,46 +1986,35 @@ body[data-theme="exchange"] .ex-card { position: relative; border: 0; box-shadow
   body.print-card .ex-card { box-shadow: none; border: 2px solid #080808; }
 }
 
-/* ---------- Home · trial entrance: a clubhouse of wooden blocks (?entrance=blocks, js/blocks.js) ---------- */
-.blockhouse { margin: 0 0 2.6rem; max-width: 46rem; }
-.bh-stage { position: relative; }
-.bh-svg { display: block; width: 100%; height: auto; cursor: pointer; }
-.bh-blk { opacity: 0; transform-box: view-box; }
-.bh-blk.on { opacity: 1; }
-.bh-blk.drop { animation: bh-drop .5s cubic-bezier(.45, 0, .7, 1) both; }
-@keyframes bh-drop {
-  0% { transform: translateY(-150px); opacity: 0; }
-  12% { opacity: 1; }
-  62% { transform: translateY(0); }
-  78% { transform: translateY(-5px); }
-  100% { transform: translateY(0); opacity: 1; }
-}
-.bh-blk.fall { opacity: 0; animation: bh-fall .75s cubic-bezier(.4, 0, .9, .6) var(--fd) both; transform-box: fill-box; transform-origin: 50% 100%; }
-@keyframes bh-fall {
-  0% { transform: none; opacity: 1; }
-  70% { opacity: 1; }
-  100% { transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); opacity: 0; }
-}
-.bh-ghost path { animation: bh-ghost 1.4s ease-in-out infinite; }
-@keyframes bh-ghost { 50% { stroke-opacity: .25; } }
-.bh-acr { fill: var(--c); fill-opacity: .62; stroke: rgba(0, 0, 0, .35); stroke-width: 1; transition: fill-opacity .6s, filter .6s; }
-.bh-glint { fill: none; stroke: #FFFFFF; stroke-opacity: .35; stroke-width: 1.6; stroke-linecap: round; }
-.bh-lamp, .bh-pools { opacity: 0; transition: opacity 1.2s ease .2s; }
-.bh-pools { mix-blend-mode: screen; }
-.lit .bh-lamp { opacity: 1; }
-.lit .bh-pools { opacity: .6; }
-.lit .bh-acr { fill-opacity: .58; }
-.bh-wglow { opacity: 0; transition: opacity .9s ease .3s; }
-.lit .bh-wglow { opacity: 1; }
-.lit .bh-win:hover .bh-acr { fill-opacity: .4; }
-.bh-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .6rem; font: .8rem/1.4 var(--mono); }
+/* ---------- Home · trial entrance: build a clubhouse from wooden blocks (?entrance=blocks, js/blocks.js) ---------- */
+.blockhouse { margin: 0 0 2.6rem; max-width: 52rem; }
+.bh-hint, .bh-keys { font: 400 .88rem/1.5 var(--mono); color: var(--index-gray); max-width: 62ch; margin: 0 0 .8rem; }
+.bh-hint { color: #FFFFFF; }
+.bh-keys { font-size: .74rem; margin: .7rem 0 0; }
+.bh-svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+.bk { cursor: grab; touch-action: none; transform-box: view-box; transform-origin: 0 0; outline: none; }
+.bk[aria-pressed="true"] { cursor: grabbing; filter: drop-shadow(0 14px 10px rgba(0, 0, 0, .55)); }
+.bk:focus-visible { filter: drop-shadow(0 0 0 #EE7C2D) drop-shadow(0 0 2.5px #EE7C2D) drop-shadow(0 0 2.5px #EE7C2D); }
+.bk-acr { fill: var(--c); fill-opacity: .62; stroke: rgba(0, 0, 0, .35); stroke-width: 1; transition: fill-opacity .5s; }
+.bk-glint { fill: none; stroke: #FFFFFF; stroke-opacity: .35; stroke-width: 1.6; stroke-linecap: round; }
+.bk-glow { opacity: 0; transition: opacity .6s ease .1s; }
+.bk-win.on .bk-glow { opacity: 1; }
+.bk-win.on .bk-acr { fill-opacity: .55; }
+.bk-ghost { pointer-events: none; animation: bk-ghost 1.4s ease-in-out infinite; }
+@keyframes bk-ghost { 50% { stroke-opacity: .25; } }
+.bh-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .7rem; }
 .bh-btn { font: 500 .78rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: #FFFFFF; background: none; border: 1px solid #424039; padding: .55rem .8rem; cursor: pointer; }
 .bh-btn:hover { border-color: #FFFFFF; }
-.bh-btn:focus-visible { outline: 2px solid #EE7C2D; outline-offset: 2px; }
-.bh-quiet { border-color: transparent; color: var(--index-gray); text-decoration: underline; text-underline-offset: .2em; }
-.bh-count { color: var(--index-gray); text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; }
+.bh-btn:focus-visible, .bh-chip:focus-visible { outline: 2px solid #EE7C2D; outline-offset: 2px; }
+.bh-chips { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: 0 0 0 auto; padding: 0; }
+.bh-chip { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .5rem; font: 500 .74rem/1 var(--mono); color: #5E5C57; border: 1px solid #2A2925; text-decoration: none; }
+.bh-chip i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--c); opacity: .25; }
+.bh-chip.on { color: #FFFFFF; border-color: var(--c); }
+.bh-chip.on i { opacity: 1; box-shadow: 0 0 8px var(--c); }
+.bh-chip.on:hover { background: var(--c); color: #080808; }
+@media (max-width: 600px) { .bh-chips { margin-left: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .bh-blk.drop, .bh-blk.fall, .bh-ghost path { animation: none; }
-  .bh-lamp, .bh-pools, .bh-acr, .bh-wglow { transition: none; }
+  .bk-ghost { animation: none; }
+  .bk-acr, .bk-glow { transition: none; }
 }
 @media print { .blockhouse { display: none; } }

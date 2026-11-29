@@ -2013,8 +2013,31 @@ body[data-theme="exchange"] .ex-card { position: relative; border: 0; box-shadow
 .bh-chip.on i { opacity: 1; box-shadow: 0 0 8px var(--c); }
 .bh-chip.on:hover { background: var(--c); color: #080808; }
 @media (max-width: 600px) { .bh-chips { margin-left: 0; } }
+/* when all six windows are in the light, the blocks become a painted cardboard clubhouse, one block after another */
+.bk-club { opacity: 0; pointer-events: none; transition: opacity .7s ease calc(var(--i) * 110ms); }
+.bk-slice { transition: fill .7s ease calc(var(--i) * 110ms); }
+.bk-goldwall { opacity: 0; transition: opacity 1.6s ease .3s; }
+.club .in-club .bk-club { opacity: 1; }
+.bk-frame { opacity: 0; transition: opacity .7s ease calc(var(--i) * 110ms + .3s); }
+.club .in-club .bk-frame { opacity: .95; }
+.club .in-club .bk-slice { fill: #8A6236; }
+.club .bk-goldwall { opacity: .75; }
+.club .bk-shaderect { opacity: .6; }
+.club .bk { cursor: default; pointer-events: none; }
+.club-now .bk-club, .club-now .bk-slice, .club-now .bk-frame, .club-now .bk-goldwall, .club-now .bk-sign { transition: none !important; animation: none !important; }
+.bk-sign text { font: 800 18px/1 var(--brand); letter-spacing: .02em; fill: #B3261E; }
+.bk-sign { animation: bk-sign .7s cubic-bezier(.3, 1.4, .6, 1) 1.3s both; }
+@keyframes bk-sign { from { opacity: 0; translate: 0 -24px; } to { opacity: 1; translate: 0 0; } }
+.bk-wlink { cursor: pointer; outline: none; }
+.bk-wlink circle { fill: transparent; stroke: #FFFFFF; stroke-opacity: 0; stroke-width: 2; transition: stroke-opacity .2s; }
+.bk-wlink:hover circle, .bk-wlink:focus-visible circle { stroke-opacity: .9; }
+.bk-wlink:focus-visible circle { stroke: #EE7C2D; }
+.bh-stage { position: relative; }
+.bh-caption { min-height: 1.4em; margin: .4rem 0 0; font: 400 .9rem/1.4 var(--mono); color: #FFFFFF; }
+.bh-caption b { font-weight: 700; margin-right: .4rem; }
 @media (prefers-reduced-motion: reduce) {
   .bk-ghost { animation: none; }
-  .bk-acr, .bk-glow { transition: none; }
+  .bk-acr, .bk-glow, .bk-club, .bk-slice, .bk-goldwall, .bk-frame { transition: none; }
+  .bk-sign { animation: none; }
 }
 @media print { .blockhouse { display: none; } }

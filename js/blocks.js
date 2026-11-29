@@ -6,7 +6,11 @@
    light opens its challenge. "Show me one way" builds a sample the way a friend might, then the blocks are yours again.
    Your build is saved in this browser. Keyboard: Tab to a block, Enter to pick it up, arrows to move, R to turn,
    Enter to set it down, Escape to put it back. Motion off: everything still works, it just happens instantly.
-   The six challenges stay in the list below at all times; building never blocks the way in. */
+   When all six windows stand in the light, the blocks become a clubhouse in the shape you built, painted like the
+   cardboard clubhouse at the door of 06 (cream card, big red, orange and navy half-circles, a hand-lettered sign),
+   and its windows are the way into the challenges. "Back to the blocks" turns it back. A saved build that is
+   already a clubhouse opens as one. The six challenges stay in the list below at all times; building never
+   blocks the way in. */
 (function (S) {
   'use strict';
   const GROUND = 380, WORLD = 700, TOP = 96, LIGHT = [215, 485];
@@ -14,20 +18,34 @@
   const ring = (cx, cy, r) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
   const COL = { '01': '#EF322D', '02': '#76E2CD', '03': '#EE7C2D', '04': '#76CEE1', '05': '#F6B93B', '06': '#9B5DE5' };
   const withHoles = (d, win) => d + win.map(([, x, y, r]) => ring(x, y, r)).join('');
+  // the clubhouse paint for each kind of block, in its own units: big half-circles and arcs in three colours on cream
+  const RED = '#C8332B', ORANGE = '#EE7C2D', NAVY = '#00225A', CREAM = '#F2E8D5';
+  const PAINT = {
+    plank: `<rect width="144" height="18" fill="${CREAM}"/>${[0, 36, 72, 108].map((x, k) => `<path d="M${x} 18a18 18 0 0 1 36 0z" fill="${k % 2 ? NAVY : RED}"/>`).join('')}`,
+    tower: `<rect width="40" height="100" fill="${CREAM}"/><path d="M0 22a20 20 0 0 1 40 0z" fill="${ORANGE}"/><path d="M0 100V58a42 42 0 0 1 40 42z" fill="${RED}"/><path d="M40 100V82a18 18 0 0 0-18 18z" fill="${NAVY}"/>`,
+    cube: `<rect width="32" height="48" fill="${ORANGE}"/><circle cx="16" cy="30" r="11" fill="${CREAM}"/><path d="M0 0h14a14 14 0 0 1-14 14z" fill="${NAVY}"/>`,
+    door: `<rect width="96" height="48" fill="${RED}"/><path d="M96 0v26a26 26 0 0 1-26-26z" fill="${ORANGE}"/><path d="M0 0h22a22 22 0 0 1-22 22z" fill="${CREAM}"/>`,
+    arch: `<rect width="132" height="40" fill="${CREAM}"/><rect width="132" height="6" fill="${NAVY}"/><path d="M0 40V18a22 22 0 0 1 20 22z" fill="${RED}"/><path d="M132 40V18a22 22 0 0 0-20 22z" fill="${RED}"/>`,
+    roof: `<rect width="132" height="66" fill="${RED}"/><path d="M22 66a44 44 0 0 1 88 0z" fill="${CREAM}"/><path d="M54 0h24v10H54z" fill="${NAVY}"/>`,
+    post: `<rect width="20" height="44" fill="${NAVY}"/><path d="M0 44V30a14 14 0 0 1 14 14z" fill="${ORANGE}"/>`,
+    cloud: `<rect width="92" height="46" fill="${CREAM}"/><circle cx="20" cy="36" r="5" fill="${ORANGE}"/><circle cx="74" cy="36" r="5" fill="${ORANGE}"/><path d="M30 46a16 16 0 0 1 32 0z" fill="${RED}"/>`
+  };
+  // in the doorway block's arch, a painted door
+  const DOOR = `<path d="M31 48V30a17 17 0 0 1 34 0V48z" fill="${NAVY}"/><path d="M48 31v17" stroke="${CREAM}" stroke-opacity=".35" stroke-width="1.2"/><circle cx="58" cy="40" r="1.8" fill="${ORANGE}"/>`;
 
   // shapes in their own units (top-left at 0 0); solids are the rectangles that touch and hold things up
-  const plank = (name) => ({ name, w: 144, h: 18, d: 'M0 0h144v18H0z', solids: [[0, 0, 144, 18]], win: [] });
-  const tower = (name, a, b) => ({ name, w: 40, h: 100, v: 1, d: 'M0 100V20a20 20 0 0 1 40 0V100z', solids: [[0, 20, 40, 80], [7, 5, 26, 15]], win: [[a, 20, 36, 10], [b, 20, 70, 10]] });
-  const cube = (name) => ({ name, w: 32, h: 48, v: 1, d: 'M0 0h32v48H0z', solids: [[0, 0, 32, 48]], win: [] });
+  const plank = (name) => ({ name, paint: 'plank', w: 144, h: 18, d: 'M0 0h144v18H0z', solids: [[0, 0, 144, 18]], win: [] });
+  const tower = (name, a, b) => ({ name, paint: 'tower', w: 40, h: 100, v: 1, d: 'M0 100V20a20 20 0 0 1 40 0V100z', solids: [[0, 20, 40, 80], [7, 5, 26, 15]], win: [[a, 20, 36, 10], [b, 20, 70, 10]] });
+  const cube = (name) => ({ name, paint: 'cube', w: 32, h: 48, v: 1, d: 'M0 0h32v48H0z', solids: [[0, 0, 32, 48]], win: [] });
   const BLOCKS = [
     plank('long plank'), plank('second long plank'),
     tower('tower with windows 01 and 02', '01', '02'), tower('tower with windows 03 and 04', '03', '04'),
     cube('small block'), cube('second small block'),
-    { name: 'doorway block', w: 96, h: 48, d: 'M0 48V0H96V48H66V30a18 18 0 0 0-36 0V48z', solids: [[0, 0, 96, 12], [0, 12, 30, 36], [66, 12, 30, 36]], win: [] },
-    { name: 'arch', w: 132, h: 40, d: 'M0 40V0H132V40H112a46 26 0 0 0-92 0z', solids: [[0, 0, 132, 14], [0, 14, 20, 26], [112, 14, 20, 26]], win: [] },
-    { name: 'roof with window 05', w: 132, h: 66, d: 'M0 66L54 0H78L132 66z', solids: [[0, 44, 132, 22], [18, 22, 96, 22], [50, 0, 32, 22]], win: [['05', 66, 42, 12]] },
-    { name: 'post', w: 20, h: 44, v: 1, d: 'M0 0h20v44H0z', solids: [[0, 0, 20, 44]], win: [] },
-    { name: 'cloud with window 06', w: 92, h: 46, d: 'M14 46a14 14 0 0 1 0-26a17 17 0 0 1 24-12a19 19 0 0 1 32 4a15 15 0 0 1 16 22a12 12 0 0 1-4 12z', solids: [[2, 12, 86, 34]], win: [['06', 46, 29, 10]] }
+    { name: 'doorway block', paint: 'door', door: 1, w: 96, h: 48, d: 'M0 48V0H96V48H66V30a18 18 0 0 0-36 0V48z', solids: [[0, 0, 96, 12], [0, 12, 30, 36], [66, 12, 30, 36]], win: [] },
+    { name: 'arch', paint: 'arch', w: 132, h: 40, d: 'M0 40V0H132V40H112a46 26 0 0 0-92 0z', solids: [[0, 0, 132, 14], [0, 14, 20, 26], [112, 14, 20, 26]], win: [] },
+    { name: 'roof with window 05', paint: 'roof', w: 132, h: 66, d: 'M0 66L54 0H78L132 66z', solids: [[0, 44, 132, 22], [18, 22, 96, 22], [50, 0, 32, 22]], win: [['05', 66, 42, 12]] },
+    { name: 'post', paint: 'post', w: 20, h: 44, v: 1, d: 'M0 0h20v44H0z', solids: [[0, 0, 20, 44]], win: [] },
+    { name: 'cloud with window 06', paint: 'cloud', w: 92, h: 46, d: 'M14 46a14 14 0 0 1 0-26a17 17 0 0 1 24-12a19 19 0 0 1 32 4a15 15 0 0 1 16 22a12 12 0 0 1-4 12z', solids: [[2, 12, 86, 34]], win: [['06', 46, 29, 10]] }
   ];
   // two loose piles in the shadows, dropped in this order: [block, x, turn]
   const PILE = [[0, 12, 0], [4, 170, 0], [2, 30, 90], [8, 18, 0], [9, 164, 90], [7, 500, 0], [5, 652, 0], [1, 490, 0], [6, 512, 0], [3, 522, 90], [10, 526, 0]];
@@ -47,17 +65,20 @@
     const id = `bk-s${i}`;
     const slices = Array.from({ length: N }, (_, k) => {
       const t = 1 - k / N, shade = Math.round(92 + 34 * (1 - t));
-      return `<use href="#${id}" x="${(D[0] * t).toFixed(1)}" y="${(D[1] * t).toFixed(1)}" fill="rgb(${shade + 52},${shade + 14},${Math.round(shade * .55)})"/>`;
+      return `<use class="bk-slice" href="#${id}" x="${(D[0] * t).toFixed(1)}" y="${(D[1] * t).toFixed(1)}" fill="rgb(${shade + 52},${shade + 14},${Math.round(shade * .55)})"/>`;
     }).join('');
     const wins = b.win.map(([cid, x, y, r]) => `<g class="bk-win" data-win="${cid}" style="--c:${COL[cid]}">
         <circle cx="${x}" cy="${y}" r="${r + 1}" fill="#1A0F06"/><circle cx="${x}" cy="${y}" r="${r + 1}" class="bk-glow" fill="url(#bk-wg)"/><circle cx="${x}" cy="${y}" r="${r + 1}" class="bk-acr"/>
-        <path d="M${x - r * .62} ${y - r * .2}a${r * .66} ${r * .66} 0 0 1 ${r * .5} ${-r * .48}" class="bk-glint"/></g>`).join('');
-    return `<g class="bk" data-i="${i}" tabindex="0" role="button">
-      <defs><path id="${id}" d="${withHoles(b.d, b.win)}" fill-rule="evenodd"/></defs>
+        <path d="M${x - r * .62} ${y - r * .2}a${r * .66} ${r * .66} 0 0 1 ${r * .5} ${-r * .48}" class="bk-glint"/>
+        <path class="bk-frame" d="M${x - r} ${y}h${2 * r}M${x} ${y - r}v${2 * r}" stroke="${CREAM}" stroke-width="1.8"/><circle class="bk-frame" cx="${x}" cy="${y}" r="${r + .5}" fill="none" stroke="${CREAM}" stroke-width="2.6"/></g>`).join('');
+    return `<g class="bk" data-i="${i}" tabindex="0" role="button" style="--i:${i}">
+      <defs><path id="${id}" d="${withHoles(b.d, b.win)}" fill-rule="evenodd"/><clipPath id="bk-c${i}"><path d="${withHoles(b.d, b.win)}" clip-rule="evenodd"/></clipPath></defs>
       ${slices}<g transform="translate(${D[0] / 2} ${D[1] / 2})"><g class="bk-turn">${wins}</g></g>
       <use href="#${id}" fill="url(#bk-grain${b.v ? 'v' : ''})"/>
       <use href="#${id}" fill="#4A2A0C" opacity="${[.04, .1, .12, .02, 0, .08, .06, 0, .09, .05, .03][i]}"/>
-      <use href="#${id}" fill="none" stroke="rgba(70,40,10,.55)" stroke-width="1"/></g>`;
+      <use href="#${id}" fill="none" stroke="rgba(70,40,10,.55)" stroke-width="1"/>
+      <g class="bk-club"><g clip-path="url(#bk-c${i})"><g filter="url(#bk-paint)">${PAINT[b.paint]}</g><rect x="-10" y="-10" width="${b.w + 20}" height="${b.h + 20}" fill="url(#bk-kraft)" opacity=".4" style="mix-blend-mode:multiply"/></g>
+        ${b.door ? DOOR : ''}<path d="${withHoles(b.d, b.win)}" fill="none" stroke="#6E4B26" stroke-width="1.6" stroke-linejoin="round"/></g></g>`;
   };
 
   const sceneSVG = () => `
@@ -65,6 +86,10 @@
       <defs>
         <pattern id="bk-grain" patternUnits="userSpaceOnUse" width="340" height="340" patternTransform="translate(17 9)"><image href="img/maple.jpg?v=2" width="340" height="340"/></pattern>
         <pattern id="bk-grainv" patternUnits="userSpaceOnUse" width="340" height="340" patternTransform="rotate(90) translate(40 0)"><image href="img/maple.jpg?v=2" width="340" height="340"/></pattern>
+        <pattern id="bk-kraft" patternUnits="userSpaceOnUse" width="192" height="192"><image href="img/cardboard.jpg?v=1" width="192" height="192"/></pattern>
+        <filter id="bk-paint" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.4 0.03" numOctaves="2" seed="2" result="b"/><feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.45 1.25" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+        <filter id="bk-brush" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.1" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter>
+        <radialGradient id="bk-gold" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#E0A35C"/><stop offset=".45" stop-color="#7A4A22"/><stop offset="1" stop-color="#080808"/></radialGradient>
         <radialGradient id="bk-wg" cx="45%" cy="45%" r="60%"><stop offset="0" stop-color="#FFFBEF"/><stop offset=".55" stop-color="#FFE3A8"/><stop offset="1" stop-color="#E9A24E"/></radialGradient>
         <radialGradient id="bk-wall" cx="50%" cy="62%" r="42%"><stop offset="0" stop-color="#4A3018"/><stop offset=".6" stop-color="#1E140B"/><stop offset="1" stop-color="#080808"/></radialGradient>
         <radialGradient id="bk-pool" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD69A" stop-opacity=".55"/><stop offset="1" stop-color="#FFB45C" stop-opacity="0"/></radialGradient>
@@ -74,31 +99,35 @@
           <stop offset="${((LIGHT[1] + 30) / WORLD).toFixed(3)}" stop-color="#080808" stop-opacity=".5"/><stop offset="1" stop-color="#080808" stop-opacity=".72"/></linearGradient>
         <linearGradient id="bk-floorfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080808" stop-opacity=".15"/><stop offset="1" stop-color="#080808" stop-opacity=".9"/></linearGradient>
       </defs>
-      <rect x="0" y="${TOP}" width="${WORLD}" height="${GROUND - TOP}" fill="url(#bk-wall)"/>
+      <rect x="0" y="${TOP}" width="${WORLD}" height="${GROUND - TOP}" fill="url(#bk-wall)"/><rect class="bk-goldwall" x="0" y="${TOP}" width="${WORLD}" height="${GROUND - TOP}" fill="url(#bk-gold)"/>
       <rect x="0" y="${GROUND}" width="${WORLD}" height="40" fill="url(#bk-grain)" opacity=".5"/><rect x="0" y="${GROUND}" width="${WORLD}" height="40" fill="url(#bk-floorfade)"/>
       <path d="M0 ${GROUND + 1}h${WORLD}M0 ${GROUND + 20}h${WORLD}" stroke="#080808" stroke-opacity=".55" stroke-width="1.2"/>
       <ellipse cx="${(LIGHT[0] + LIGHT[1]) / 2}" cy="${GROUND + 6}" rx="${(LIGHT[1] - LIGHT[0]) / 2 + 20}" ry="22" fill="url(#bk-pool)"/>
       <path class="bk-ghost" d="" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.3" stroke-dasharray="4 4"/>
       <g class="bk-layer">${BLOCKS.map(blockSVG).join('')}</g>
-      <rect x="0" y="${TOP}" width="${WORLD}" height="${420 - TOP}" fill="url(#bk-shade)" pointer-events="none"/>
+      <rect class="bk-shaderect" x="0" y="${TOP}" width="${WORLD}" height="${420 - TOP}" fill="url(#bk-shade)" pointer-events="none"/>
+      <g class="bk-over"></g>
     </svg>`;
 
   S.blockHouse = function (host) {
     const store = S.store('blocks', { pos: null });
     host.innerHTML = `
       <p class="bh-hint">Drag the blocks into the light and build a clubhouse, any way you like. Double-tap a block to turn it. Each coloured window that stands in the light opens a challenge.</p>
-      <div class="bh-stage">${sceneSVG()}</div>
+      <div class="bh-stage">${sceneSVG()}<p class="bh-caption" aria-hidden="true"></p></div>
       <div class="bh-controls">
         <button type="button" class="bh-btn" data-bh="sample">Show me one way</button>
         <button type="button" class="bh-btn" data-bh="knock">Knock it down</button>
+        <button type="button" class="bh-btn" data-bh="back" hidden>Back to the blocks</button>
         <ol class="bh-chips" aria-label="Windows in the light"></ol>
       </div>
       <p class="bh-keys">With a keyboard: Tab to a block, Enter to pick it up, arrow keys to move it, R to turn it, Enter to set it down.</p>`;
     const svg = S.$(host, '.bh-svg'), layer = S.$(host, '.bk-layer'), ghost = S.$(host, '.bk-ghost'), chips = S.$(host, '.bh-chips');
     const els = S.$$(host, '.bk'), turns = els.map((g) => S.$(g, '.bk-turn')), paths = els.map((g) => S.$(g, 'defs path'));
+    const clubs = els.map((g) => S.$(g, '.bk-club')), over = S.$(host, '.bk-over'), caption = S.$(host, '.bh-caption'), hint = S.$(host, '.bh-hint');
+    const btn = (k) => S.$(host, `[data-bh="${k}"]`), keys = S.$(host, '.bh-keys');
     const still = () => S.reducedMotion();
     const st = BLOCKS.map(() => ({ x: 0, y: -999, r: 0 }));
-    let held = -1, busy = false, again = false, lastLit = '';
+    let held = -1, busy = false, again = false, lastLit = '', club = false, clubTimer = 0, armed = true;
     const wedged = new Map(); // blocks off balance but held in place by a neighbour: how far they lean
 
     /* ---------- geometry ---------- */
@@ -144,7 +173,7 @@
     const tf = (s) => `translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px)`;
     const put = (i) => {
       const m = mat(BLOCKS[i], st[i].r), w = wedged.get(i);
-      paths[i].setAttribute('transform', m); turns[i].setAttribute('transform', m);
+      paths[i].setAttribute('transform', m); turns[i].setAttribute('transform', m); clubs[i].setAttribute('transform', m);
       els[i].style.transform = w ? `translate(${w.px}px, ${w.py}px) rotate(${w.a.toFixed(1)}deg) translate(${(st[i].x - w.px).toFixed(1)}px, ${(st[i].y - w.py).toFixed(1)}px)` : tf(st[i]);
     };
     const unwedge = () => { const was = [...wedged.keys()]; wedged.clear(); was.forEach(put); };
@@ -207,13 +236,16 @@
         S.$(els[i], `[data-win="${wn[0]}"]`).classList.toggle('on', on);
       }));
       svg.classList.toggle('all-lit', lit.size === 6);
+      clearTimeout(clubTimer);
+      if (lit.size < 6) armed = true; // after "Back to the blocks", it waits until a window leaves the light and comes back
+      if (lit.size === 6 && announce && armed && !club && held < 0) clubTimer = setTimeout(() => { if (!busy && held < 0) becomeClub(true); }, still() ? 0 : 900);
       const key = [...lit].sort().join(' ');
       chips.innerHTML = S.CHALLENGES.map((c) => (lit.has(c.id)
         ? `<li><a href="#/${c.id}" class="bh-chip on" style="--c:${COL[c.id]}" aria-label="Open ${c.id}: ${S.esc(c.question)}"><i aria-hidden="true"></i>${c.id}</a></li>`
         : `<li><span class="bh-chip" style="--c:${COL[c.id]}" aria-label="Window ${c.id} is in the shadow"><i aria-hidden="true"></i>${c.id}</span></li>`)).join('');
       if (announce && key !== lastLit) {
         const was = lastLit.split(' '), added = [...lit].filter((c) => !was.includes(c));
-        if (lit.size === 6) S.announce('All six windows are in the light. Your clubhouse is lit.');
+        if (lit.size === 6) S.announce('All six windows are in the light.');
         else if (added.length) S.announce(`In the light: ${added.map((c) => `${c}, ${S.byId(c).question}`).join(' ')}`);
       }
       lastLit = key;
@@ -330,6 +362,50 @@
       });
     });
 
+    /* ---------- the clubhouse: the blocks you built, made real ---------- */
+    const becomeClub = (animate) => {
+      if (club) return;
+      club = true;
+      svg.classList.toggle('club-now', !animate || still());
+      svg.classList.add('club');
+      els.forEach((g) => { g.removeAttribute('tabindex'); g.setAttribute('aria-hidden', 'true'); });
+      // only what was built in the light becomes the clubhouse; spare blocks in the shadows stay wood
+      const inside = st.map((s, i) => [i, s.x, s.y, ...size(i)]).filter(([, x, , w]) => inLight(x + w / 2));
+      inside.forEach(([i]) => els[i].classList.add('in-club'));
+      // a hand-lettered sign: over the top if there is room, otherwise on a stake in the ground beside it
+      const left = Math.min(...inside.map((b) => b[1])), right = Math.max(...inside.map((b) => b[1] + b[3])), top = Math.min(...inside.map((b) => b[2]));
+      const above = top - 44 >= TOP + 2;
+      const cx = above ? (left + right) / 2 : (right + 90 <= WORLD - 10 ? right + 90 : Math.max(90, left - 90)), sy = above ? top - 44 : GROUND - 96;
+      const stake = above ? '' : `<path d="M-3 30h6v${GROUND - sy - 30}h-6z" fill="#8A6236"/>`;
+      const links = BLOCKS.flatMap((b, i) => b.win.map((wn) => {
+        const [cid, x, y, r] = wn, [tx, ty] = turnPt(b, st[i].r, x, y), c = S.byId(cid);
+        return `<a class="bk-wlink" href="#/${cid}" data-c="${cid}" aria-label="Open ${cid}: ${S.esc(c.question)}"><circle cx="${(st[i].x + tx + D[0] / 2).toFixed(1)}" cy="${(st[i].y + ty + D[1] / 2).toFixed(1)}" r="${r + 7}"/></a>`;
+      })).join('');
+      over.innerHTML = `<g class="bk-sign" aria-hidden="true" transform="translate(${cx.toFixed(1)} ${sy.toFixed(1)}) rotate(-2)">${stake}
+          <path transform="scale(1.18 1.05)" d="M-74 0l9-3 20 2 22-3 24 3 22-2 20 3 8 4-2 14 2 14-7 4-22-2-24 3-22-3-24 3-20-3-7-3 1-14z" fill="${CREAM}"/>
+          <text x="0" y="23" text-anchor="middle" filter="url(#bk-brush)">CLUBHOUSE</text></g>${links}`;
+      S.$$(over, '.bk-wlink').forEach((a) => {
+        const show = () => { const c = S.byId(a.dataset.c); caption.innerHTML = `<b style="color:${COL[c.id]}">${c.id}</b> ${S.esc(c.question)}`; };
+        a.addEventListener('mouseenter', show); a.addEventListener('focus', show);
+      });
+      caption.textContent = 'Pick a window.';
+      hint.textContent = 'Your blocks became a clubhouse. Each window opens a challenge.';
+      btn('sample').hidden = true; btn('back').hidden = false; keys.hidden = true;
+      if (animate) S.announce('Your blocks became a clubhouse. Each of its six windows opens a challenge.');
+    };
+    const backToBlocks = () => {
+      if (!club) return;
+      club = false; armed = false; clearTimeout(clubTimer);
+      svg.classList.remove('club', 'club-now');
+      els.forEach((g) => g.classList.remove('in-club'));
+      els.forEach((g) => { g.setAttribute('tabindex', '0'); g.removeAttribute('aria-hidden'); });
+      over.innerHTML = ''; caption.textContent = '';
+      hint.textContent = HINT;
+      btn('sample').hidden = false; btn('back').hidden = true; keys.hidden = false;
+    };
+    const HINT = hint.textContent;
+    btn('back').addEventListener('click', () => { backToBlocks(); S.announce('Back to the blocks. Move one out of the light and the clubhouse is blocks again; bring all six windows back and it returns.'); els[10].focus(); });
+
     /* ---------- layouts ---------- */
     const layout = (plan) => {
       const keep = st.map((s) => Object.assign({}, s)), next = st.map((s) => Object.assign({}, s)), h0 = held;
@@ -359,8 +435,8 @@
       await settle();
     };
 
-    S.$(host, '[data-bh="sample"]').addEventListener('click', () => go(SAMPLE, false));
-    S.$(host, '[data-bh="knock"]').addEventListener('click', () => { S.announce('Knocked down. The blocks are back in their piles.'); go(PILE, true); });
+    S.$(host, '[data-bh="sample"]').addEventListener('click', () => { backToBlocks(); go(SAMPLE, false); });
+    S.$(host, '[data-bh="knock"]').addEventListener('click', () => { backToBlocks(); S.announce('Knocked down. The blocks are back in their piles.'); go(PILE, true); });
 
     // your last build, or the two piles
     const saved = store.data.pos;
@@ -368,6 +444,7 @@
     const start = valid ? saved.map(([x, y, r]) => ({ x, y, r })) : layout(PILE);
     start.forEach((s, i) => { st[i] = s; clampX(i, s); put(i); });
     order(); light(false); els.forEach((_, i) => label(i));
+    if (svg.classList.contains('all-lit')) becomeClub(false); // a saved build that is already a clubhouse opens as one
     if (valid) settle();
   };
 })(window.Sandbox);

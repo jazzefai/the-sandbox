@@ -16,7 +16,7 @@
       <section class="home">
         <header class="masthead">
           <h1 tabindex="-1">The Sandbox</h1>
-          <p class="mast-sub">Arcade AI Challenges</p>
+          <p class="mast-sub">AI Challenges</p>
         </header>
         ${trial ? '<div class="blockhouse"></div>' : ''}
         <div class="home-intro">

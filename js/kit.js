@@ -11,7 +11,7 @@
 
   function cards() {
     return [
-      { key: 'home', num: 'SB', big: 'What are you curious about?', title: 'The Sandbox', sub: 'Arcade AI Challenges', hash: '#/' },
+      { key: 'home', num: 'SB', big: 'What are you curious about?', title: 'The Sandbox', sub: 'AI Challenges', hash: '#/' },
       ...S.CHALLENGES.map((c) => ({ key: c.id, num: '#' + c.id, big: c.question, title: c.title, sub: `${c.medium} · ${c.verb}`, hash: '#/' + c.id })),
       { key: 'exchange', num: '///', big: "Don't present a product. Invite someone into a discovery.", title: 'Discovery Exchange', sub: "Optional · whenever you're ready", hash: '#/exchange' }
     ];

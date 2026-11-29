@@ -1,4 +1,4 @@
-# The Sandbox: Arcade AI Challenges
+# The Sandbox: AI Challenges
 
 An interactive playground of six intellectual adventures, built from `sandbox-challenge-specifications.md` (the source of truth). Four of them use an outside AI platform and two use only the imagination. There are no accounts, scores, required order, or completion tracking.
 

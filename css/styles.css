@@ -1621,6 +1621,95 @@ body[data-theme="c06"] .club-backdrop .show-tell {
   body[data-theme="c06"] .club-backdrop .show-tell { transform: none; max-width: none; border: 2px solid #080808; box-shadow: none; }
 }
 
+/* ---------- 06 · trial looks for the scene art (?look=props|craft|diorama; art in js/c06-looks.js) ---------- */
+/* props: flat cardboard cut-outs on stands that fold up off the shelf as you arrive */
+body[data-theme="c06"] .look-props .scene-1, body[data-theme="c06"] .look-craft .scene-1 { padding-bottom: clamp(12rem, 21vw, 16rem); }
+body[data-theme="c06"] .look-props .props-row { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: center; gap: clamp(.5rem, 3vw, 2.6rem); margin-bottom: clamp(1.5rem, 2.9vw, 2.1rem); }
+body[data-theme="c06"] .look-props .prop {
+  height: clamp(5rem, 11vw, 9rem); width: auto; overflow: visible; transform-origin: 50% 100%;
+  filter: drop-shadow(5px -1px 5px rgba(20, 8, 0, .4)); transition: transform .9s cubic-bezier(.3, 1.5, .5, 1) calc(.15s + var(--i) * .13s);
+}
+body[data-theme="c06"] .look-props .scene:not(.is-here) .prop { transform: perspective(420px) rotateX(86deg); }
+body[data-theme="c06"] .look-props .obj-star { width: clamp(5.5rem, 9vw, 7.5rem); transform: translate(calc(-50% - min(31rem, 44vw)), -110%) rotate(-12deg); }
+body[data-theme="c06"] .look-props .obj-moon { width: clamp(4.8rem, 8vw, 6.4rem); transform: translate(calc(-50% + min(30rem, 42vw)), -150%) rotate(8deg); }
+body[data-theme="c06"] .look-props .scene-2 .obj-scraps { width: clamp(6rem, 10vw, 8rem); transform: translate(calc(-50% - min(28rem, 41vw)), 120%); }
+body[data-theme="c06"] .look-props .lk-door { background: none; box-shadow: none; }
+body[data-theme="c06"] .look-props .lk-door .door-flat { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .45)); }
+/* anything that drops onto the table */
+body[data-theme="c06"] [class*="look-"] .lk-drop { transition: opacity .5s ease-out var(--d, .25s), scale .7s cubic-bezier(.3, 1.4, .5, 1) var(--d, .25s); }
+body[data-theme="c06"] [class*="look-"] .scene:not(.is-here) .lk-drop { opacity: 0; scale: 1.3; }
+body[data-theme="c06"] [class*="look-"] .lk-drop:nth-of-type(3) { --d: .45s; }
+body[data-theme="c06"] [class*="look-"] .lk-drop:nth-of-type(4) { --d: .65s; }
+
+/* craft: a paper chain that swings, crayon drawings taped up, toilet-roll towers, an egg-carton bug, pompoms */
+body[data-theme="c06"] .look-craft .craft-chain { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; height: clamp(4rem, 7vw, 6rem); transform-origin: 50% 0; filter: drop-shadow(0 6px 4px rgba(20, 8, 0, .35)); }
+body[data-theme="c06"] .look-craft .scene.is-here .craft-chain { animation: c06-chain 2.6s ease-out both; }
+@keyframes c06-chain { 0% { rotate: 0deg; translate: 0 0; } 20% { rotate: .9deg; translate: 0 6px; } 45% { rotate: -.6deg; } 70% { rotate: .25deg; } 100% { rotate: 0deg; translate: 0 0; } }
+body[data-theme="c06"] .look-craft .craft-wall { position: absolute; top: clamp(6rem, 9vw, 8rem); width: 10.5rem; filter: drop-shadow(0 8px 8px rgba(20, 8, 0, .45)); }
+body[data-theme="c06"] .look-craft .craft-wall.l { left: max(1rem, calc(50% - 29rem - 12.5rem)); top: auto; bottom: clamp(15rem, 24vw, 19rem); rotate: -4deg; }
+body[data-theme="c06"] .look-craft .craft-wall.r { right: max(1rem, calc(50% - 29rem - 12.5rem)); top: clamp(14rem, 20vw, 18rem); rotate: 3deg; }
+body[data-theme="c06"] .look-craft .craft-drawing { display: block; width: 100%; height: auto; overflow: visible; }
+body[data-theme="c06"] .look-craft .craft-shelf { position: relative; z-index: 1; width: min(92%, 46rem); height: auto; overflow: visible; margin-bottom: clamp(1.5rem, 2.9vw, 2.1rem); filter: drop-shadow(6px -2px 6px rgba(20, 8, 0, .35)); }
+body[data-theme="c06"] .look-craft .hump, body[data-theme="c06"] .look-craft .eye { transform-box: fill-box; }
+body[data-theme="c06"] .look-craft .scene.is-here .hump { animation: c06-bob .32s ease-in-out calc(.5s + var(--i) * .09s) 2 alternate both; }
+@keyframes c06-bob { to { translate: 0 -9px; } }
+body[data-theme="c06"] .look-craft .scene.is-here .eye { animation: c06-eye 1.6s ease-in-out 1.3s both; }
+@keyframes c06-eye { 25% { translate: -3px 1px; } 55% { translate: 3px -2px; } 80% { translate: -1px 0; } 100% { translate: 0 0; } }
+body[data-theme="c06"] .look-craft .obj-crayons { width: clamp(6.5rem, 11vw, 9rem); transform: translate(calc(-50% - min(31rem, 44vw)), -120%) rotate(-10deg); }
+body[data-theme="c06"] .look-craft .obj-glue { width: clamp(4.2rem, 7vw, 5.6rem); transform: translate(calc(-50% + min(30rem, 42vw)), -150%); }
+body[data-theme="c06"] .look-craft .obj-poms { width: clamp(5.5rem, 9vw, 7.5rem); overflow: visible; transform: translate(calc(-50% + min(28rem, 40vw)), 80%); }
+body[data-theme="c06"] .look-craft .obj-pipe { width: clamp(6.5rem, 10vw, 8.5rem); transform: translate(calc(-50% - min(28rem, 41vw)), 160%) rotate(14deg); }
+body[data-theme="c06"] .look-craft .pom { transition: translate .75s cubic-bezier(.3, 1.7, .5, 1) calc(.3s + var(--i) * .1s), opacity .3s calc(.3s + var(--i) * .1s); }
+body[data-theme="c06"] .look-craft .scene:not(.is-here) .pom { translate: 0 -140px; opacity: 0; }
+body[data-theme="c06"] .look-craft .craft-door-chain { position: absolute; z-index: 1; top: .2rem; left: 0; width: 100%; height: clamp(2.2rem, 3.6vw, 3rem); }
+body[data-theme="c06"] .look-craft .scene-3 .obj-scraps { top: 48%; width: clamp(6rem, 10vw, 8rem); transform: translate(calc(-50% - min(25rem, 38vw)), 0) rotate(-8deg); }
+
+/* diorama: each part inside an open box; the side flaps swing open and the cut-out scenery rises up */
+body[data-theme="c06"] .look-diorama .scene-bg { background: none; }
+body[data-theme="c06"] .look-diorama .scene-1 { padding-bottom: clamp(4.5rem, 9vw, 7rem); }
+body[data-theme="c06"] .look-diorama .scene-3 { padding-top: clamp(4.5rem, 9vw, 7rem); }
+body[data-theme="c06"] .look-diorama .dio {
+  --d: clamp(1.4rem, 3.6vw, 3rem); --kr: url("../img/cardboard.jpg?v=1") 0 0 / 384px 384px;
+  position: absolute; top: clamp(.8rem, 2vw, 1.6rem); bottom: clamp(.8rem, 2vw, 1.6rem); left: max(.5rem, calc(50% - 36rem)); right: max(.5rem, calc(50% - 36rem));
+  perspective: 1800px; outline: 3px solid #8A6236; box-shadow: 0 30px 50px -18px rgba(0, 0, 0, .85);
+}
+body[data-theme="c06"] .look-diorama .dio-back { position: absolute; inset: var(--d); overflow: hidden; background: radial-gradient(70% 60% at 50% 20%, rgba(255, 230, 180, .22), transparent 70%), var(--back); box-shadow: inset 0 0 40px rgba(0, 0, 0, .4); }
+body[data-theme="c06"] .look-diorama .dio-sky, body[data-theme="c06"] .look-diorama .dio-ground { position: absolute; left: 0; width: 100%; height: auto; overflow: visible; }
+body[data-theme="c06"] .look-diorama .dio-sky { top: 0; }
+body[data-theme="c06"] .look-diorama .dio-ground { bottom: 0; }
+body[data-theme="c06"] .look-diorama .dio-wall { position: absolute; inset: 0; }
+body[data-theme="c06"] .look-diorama .w-t { clip-path: polygon(0 0, 100% 0, calc(100% - var(--d)) var(--d), var(--d) var(--d)); background: linear-gradient(rgba(20, 8, 0, .55), rgba(20, 8, 0, .35)), var(--kr), #B98A58; }
+body[data-theme="c06"] .look-diorama .w-b { clip-path: polygon(0 100%, 100% 100%, calc(100% - var(--d)) calc(100% - var(--d)), var(--d) calc(100% - var(--d))); background: linear-gradient(rgba(255, 228, 180, .18), rgba(255, 228, 180, .18)), var(--kr), #C89A62; }
+body[data-theme="c06"] .look-diorama .w-l { clip-path: polygon(0 0, var(--d) var(--d), var(--d) calc(100% - var(--d)), 0 100%); background: linear-gradient(rgba(20, 8, 0, .22), rgba(20, 8, 0, .22)), var(--kr), #B98A58; }
+body[data-theme="c06"] .look-diorama .w-r { clip-path: polygon(100% 0, calc(100% - var(--d)) var(--d), calc(100% - var(--d)) calc(100% - var(--d)), 100% 100%); background: linear-gradient(rgba(20, 8, 0, .38), rgba(20, 8, 0, .38)), var(--kr), #B98A58; }
+body[data-theme="c06"] .look-diorama .dio-flap {
+  position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1;
+  background: linear-gradient(90deg, rgba(20, 8, 0, .2), transparent 30% 70%, rgba(20, 8, 0, .25)), var(--kr), #B0814F;
+  box-shadow: inset 0 0 0 3px #8A6236; transition: transform 1.5s cubic-bezier(.55, 0, .2, 1) .25s;
+}
+body[data-theme="c06"] .look-diorama .f-l { left: 0; transform-origin: 0 50%; transform: rotateY(-112deg); }
+body[data-theme="c06"] .look-diorama .f-r { right: 0; transform-origin: 100% 50%; transform: rotateY(112deg); }
+body[data-theme="c06"] .look-diorama .scene:not(.is-here) .dio-flap { transform: none; }
+body[data-theme="c06"] .look-diorama .layer, body[data-theme="c06"] .look-diorama .hang { transform-box: fill-box; }
+body[data-theme="c06"] .look-diorama .layer { transition: translate 1s cubic-bezier(.3, 1.25, .5, 1) calc(1.1s + var(--i) * .16s); }
+body[data-theme="c06"] .look-diorama .scene:not(.is-here) .layer { translate: 0 70%; }
+body[data-theme="c06"] .look-diorama .hang { transform-origin: 50% 0; }
+body[data-theme="c06"] .look-diorama .scene.is-here .hang { animation: c06-hang 2.8s ease-out calc(1.3s + var(--i) * .2s) both; }
+@keyframes c06-hang { 0% { rotate: 0deg; } 20% { rotate: 7deg; } 45% { rotate: -4deg; } 70% { rotate: 2deg; } 100% { rotate: 0deg; } }
+
+@media (max-width: 1260px) { body[data-theme="c06"] .look-craft .craft-wall { display: none; } }
+@media (max-width: 700px) {
+  body[data-theme="c06"] .look-props .obj-star, body[data-theme="c06"] .look-props .obj-moon, body[data-theme="c06"] .look-craft .obj-crayons, body[data-theme="c06"] .look-craft .obj-glue, body[data-theme="c06"] .look-craft .obj-pipe { display: none; }
+  .look-props .scene-2 .obj-scraps { transform: translate(calc(-50% - 30vw), 230%); }
+  .look-craft .obj-poms { transform: translate(calc(-50% + 32vw), 210%); }
+  .look-craft .scene-3 .obj-scraps { display: none; }
+  .look-diorama .dio { --d: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-theme="c06"] .look-props .prop, body[data-theme="c06"] [class*="look-"] .lk-drop, body[data-theme="c06"] .look-craft .pom, body[data-theme="c06"] .look-diorama .dio-flap, body[data-theme="c06"] .look-diorama .layer { transition: none; }
+  .look-craft .scene.is-here .craft-chain, body[data-theme="c06"] .look-craft .scene.is-here .hump, body[data-theme="c06"] .look-craft .scene.is-here .eye, body[data-theme="c06"] .look-diorama .scene.is-here .hang { animation: none; }
+}
+
 /* ---------- Discovery Exchange as a pinboard: cork, pinned cards ---------- */
 body[data-theme="exchange"] {
   --bg: #C9A273; --ink: #1C140B; --muted: #3B2D1C; --rule: #A0805A; --accent: #1C140B; --accent-ink: #F7EFE2; --panel: #FFFDF6; --focus: #00225A;

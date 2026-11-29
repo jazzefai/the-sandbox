@@ -105,7 +105,7 @@
           <svg class="club-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
             <filter id="c06-brush" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.08" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
             <filter id="c06-paint" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.35 0.02" numOctaves="2" seed="2" result="b"/><feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.55 1.2" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
-          </defs></svg>
+          ${S.c06LookDefs || ''}</defs></svg>
           <div class="club-sign" aria-hidden="true"><span>Who made the rules?</span></div>
           <div class="club-doorway">
             <div class="club-inside"><span class="club-lamp" aria-hidden="true"></span></div>
@@ -135,6 +135,11 @@
         const wrap = (nodes, cls) => { if (!nodes.length) return null; const w = document.createElement('div'); w.className = cls; nodes[0].before(w); nodes.forEach((n) => w.appendChild(n)); return w; };
         const scenes = S.$$(root, '.step.movement');
         const BG = [`<div class="scene-shelf">${models}</div>`, `<div class="scene-table"></div>${cup}${tape}${scissors}`, '<div class="scene-door"></div><div class="scene-beam"></div>'];
+        // trial looks for the scene art, chosen with ?look=props|craft|diorama (see js/c06-looks.js)
+        const look = new URLSearchParams(location.search).get('look');
+        const LOOK = S.c06Looks && S.c06Looks[look];
+        root.classList.remove('look-props', 'look-craft', 'look-diorama');
+        if (LOOK) { root.classList.add(`look-${look}`); LOOK.forEach((h, i) => { BG[i] = h; }); }
         scenes.forEach((st, i) => {
           const kids = [...st.children];
           if (i === 0) {
@@ -149,6 +154,9 @@
           st.classList.add('scene', `scene-${i + 1}`);
           st.insertAdjacentHTML('afterbegin', `<div class="scene-bg scene-bg-${i + 1}" aria-hidden="true">${BG[i] || ''}</div>`);
         });
+        // each scene's art plays once as you arrive at it (.is-here); with motion off it simply shows
+        if (S.reducedMotion() || !window.IntersectionObserver) scenes.forEach((st) => st.classList.add('is-here'));
+        else { const here = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-here'); here.unobserve(e.target); } }), { threshold: 0.3 }); scenes.forEach((st) => here.observe(st)); }
         // the show-and-tell happens on the clubhouse's little stage; its curtains part as you arrive
         const tell = S.$(root, '[data-showtell]');
         tell.insertAdjacentHTML('beforebegin', '<div class="club-stage"><span class="club-curtain" aria-hidden="true"></span><div class="club-backdrop"><span class="club-star" aria-hidden="true"></span></div><span class="club-curtain" aria-hidden="true"></span></div>');

@@ -376,26 +376,26 @@
       inside.forEach(([i]) => els[i].classList.add('in-club'));
       // a hand-lettered sign: over the top if there is room, otherwise on a stake in the ground beside it
       const left = Math.min(...inside.map((b) => b[1])), right = Math.max(...inside.map((b) => b[1] + b[3])), top = Math.min(...inside.map((b) => b[2]));
-      const above = top - 44 >= TOP + 2;
-      const cx = above ? (left + right) / 2 : (right + 90 <= WORLD - 10 ? right + 90 : Math.max(90, left - 90)), sy = above ? top - 44 : GROUND - 96;
-      const stake = above ? '' : `<path d="M-3 30h6v${GROUND - sy - 30}h-6z" fill="#8A6236"/>`;
+      const above = top - 66 >= TOP + 2;
+      const cx = above ? (left + right) / 2 : (right + 106 <= WORLD - 8 ? right + 106 : Math.max(98, left - 106)), sy = above ? top - 66 : GROUND - 120;
+      const stake = above ? '' : `<path d="M-3 50h6v${GROUND - sy - 50}h-6z" fill="#8A6236"/>`;
+      // the sign has to be true: moving even one block of the sample counts as building it yourself
+      const by = byHand ? 'BUILT BY YOU' : 'BUILT FOR YOU';
       const links = BLOCKS.flatMap((b, i) => b.win.map((wn) => {
         const [cid, x, y, r] = wn, [tx, ty] = turnPt(b, st[i].r, x, y), c = S.byId(cid);
         return `<a class="bk-wlink" href="#/${cid}" data-c="${cid}" aria-label="Open ${cid}: ${S.esc(c.question)}"><circle cx="${(st[i].x + tx + D[0] / 2).toFixed(1)}" cy="${(st[i].y + ty + D[1] / 2).toFixed(1)}" r="${r + 7}"/></a>`;
       })).join('');
       over.innerHTML = `<g class="bk-sign" aria-hidden="true" transform="translate(${cx.toFixed(1)} ${sy.toFixed(1)}) rotate(-2)">${stake}
-          <path transform="scale(1.18 1.05)" d="M-74 0l9-3 20 2 22-3 24 3 22-2 20 3 8 4-2 14 2 14-7 4-22-2-24 3-22-3-24 3-20-3-7-3 1-14z" fill="${CREAM}"/>
-          <text x="0" y="23" text-anchor="middle" filter="url(#bk-brush)">CLUBHOUSE</text></g>${links}`;
+          <path transform="translate(14 0) scale(1.3 1.58)" d="M-74 0l9-3 20 2 22-3 24 3 22-2 20 3 8 4-2 14 2 14-7 4-22-2-24 3-22-3-24 3-20-3-7-3 1-14z" fill="${CREAM}"/>
+          <text x="0" y="25" text-anchor="middle" filter="url(#bk-brush)">CLUBHOUSE</text><text class="bk-sign-by" x="0" y="46" text-anchor="middle" filter="url(#bk-brush)">${by}</text></g>${links}`;
       S.$$(over, '.bk-wlink').forEach((a) => {
         const show = () => { const c = S.byId(a.dataset.c); caption.innerHTML = `<b style="color:${COL[c.id]}">${c.id}</b> ${S.esc(c.question)}`; };
         a.addEventListener('mouseenter', show); a.addEventListener('focus', show);
       });
       caption.textContent = 'Pick a window.';
-      // the line has to be true: moving even one block of the sample counts as building it yourself
-      const line = byHand ? 'You built this yourself. What else is worth doing yourself?' : "This one was built for you. Knock it down and it's yours.";
-      hint.textContent = `${line} Each window opens a challenge.`;
+      hint.textContent = 'Each window opens a challenge.';
       btn('sample').hidden = true; btn('back').hidden = false; keys.hidden = true;
-      if (animate) S.announce(`Your blocks became a clubhouse. ${line} Each of its six windows opens a challenge.`);
+      if (animate) S.announce(`Your blocks became a clubhouse, with a sign: Clubhouse, ${by.toLowerCase()}. Each of its six windows opens a challenge.`);
     };
     const backToBlocks = () => {
       if (!club) return;

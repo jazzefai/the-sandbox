@@ -128,6 +128,7 @@
     const still = () => S.reducedMotion();
     const st = BLOCKS.map(() => ({ x: 0, y: -999, r: 0 }));
     let held = -1, busy = false, again = false, lastLit = '', club = false, clubTimer = 0, armed = true;
+    let byHand = store.data.byHand !== false; // false while the sample build stands untouched
     const wedged = new Map(); // blocks off balance but held in place by a neighbour: how far they lean
 
     /* ---------- geometry ---------- */
@@ -262,7 +263,7 @@
     };
     const label = (i) => els[i].setAttribute('aria-label', `${BLOCKS[i].name[0].toUpperCase()}${BLOCKS[i].name.slice(1)}, ${where(i)}.`);
 
-    const save = () => { store.data.pos = st.map((s) => [Math.round(s.x * 10) / 10, Math.round(s.y * 10) / 10, s.r]); store.save(); };
+    const save = () => { store.data.pos = st.map((s) => [Math.round(s.x * 10) / 10, Math.round(s.y * 10) / 10, s.r]); store.data.byHand = byHand; store.save(); };
     // let everything that is not held up fall, and everything off balance tip, lowest first
     const settle = async () => {
       if (busy) { again = true; return; }
@@ -294,7 +295,7 @@
       ghost.setAttribute('d', BLOCKS[i].d);
       ghost.setAttribute('transform', `translate(${s.x.toFixed(1)} ${s.y.toFixed(1)}) ${mat(BLOCKS[i], s.r)}`);
     };
-    const pick = (i) => { unwedge(); held = i; els[i].setAttribute('aria-pressed', 'true'); order(); light(false); settle(); };
+    const pick = (i) => { unwedge(); byHand = true; held = i; els[i].setAttribute('aria-pressed', 'true'); order(); light(false); settle(); };
     const drop = async (i) => {
       clampX(i, st[i]); lift(i, st[i]);
       held = -1; els[i].removeAttribute('aria-pressed'); showGhost(-1);
@@ -302,6 +303,7 @@
       await settle();
     };
     const turn = (i) => {
+      byHand = true;
       const s = st[i], [w, h] = size(i), cx = s.x + w / 2, bottom = s.y + h;
       s.r = (s.r + 90) % 360;
       const [nw, nh] = size(i);
@@ -389,9 +391,11 @@
         a.addEventListener('mouseenter', show); a.addEventListener('focus', show);
       });
       caption.textContent = 'Pick a window.';
-      hint.textContent = 'Your blocks became a clubhouse. Each window opens a challenge.';
+      // the line has to be true: moving even one block of the sample counts as building it yourself
+      const line = byHand ? 'You built this yourself. What else is worth doing yourself?' : "This one was built for you. Knock it down and it's yours.";
+      hint.textContent = `${line} Each window opens a challenge.`;
       btn('sample').hidden = true; btn('back').hidden = false; keys.hidden = true;
-      if (animate) S.announce('Your blocks became a clubhouse. Each of its six windows opens a challenge.');
+      if (animate) S.announce(`Your blocks became a clubhouse. ${line} Each of its six windows opens a challenge.`);
     };
     const backToBlocks = () => {
       if (!club) return;
@@ -435,7 +439,7 @@
       await settle();
     };
 
-    S.$(host, '[data-bh="sample"]').addEventListener('click', () => { backToBlocks(); go(SAMPLE, false); });
+    S.$(host, '[data-bh="sample"]').addEventListener('click', () => { backToBlocks(); byHand = false; go(SAMPLE, false); });
     S.$(host, '[data-bh="knock"]').addEventListener('click', () => { backToBlocks(); S.announce('Knocked down. The blocks are back in their piles.'); go(PILE, true); });
 
     // your last build, or the two piles

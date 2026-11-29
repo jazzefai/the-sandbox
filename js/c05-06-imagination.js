@@ -84,26 +84,35 @@
           </div>`);
       }
       if (def.id === '06') {
-        /* A wall of official rule signs that people have rewritten: the old rule crossed out in marker,
-           a new one on an orange sticker. The question itself is the biggest sign. All decorative. */
+        /* 06 opens on a felt letter board. It spells an ordinary rule, then its letters come off one by one
+           and are put back as the question: rules are only letters someone arranged. The board is decorative
+           (aria-hidden); the question stays in the h1 for screen readers. Motion off: the finished question. */
         const head = S.$(root, '.ch-head');
-        head.classList.add('signwall');
-        const big = document.createElement('div');
-        big.className = 'big-sign';
-        [...head.children].forEach((c) => big.appendChild(c));
-        head.appendChild(big);
-        big.insertAdjacentHTML('beforeend', '<span class="sticker sticker-big" aria-hidden="true">Says who?</span>');
-        const SIGNS = [
-          ['navy', 'Adults teach.<br>Children listen.', 'Children interview the teacher'],
-          ['white', 'Menu:<br>meals only', 'Order a conversation'],
-          ['red', 'Birthday?<br>Collect your presents', 'Give the presents'],
-          ['white', 'Keep off<br>the grass', 'Why?']
-        ];
-        head.insertAdjacentHTML('beforeend', `
-          <div class="rule-wall" aria-hidden="true">
-            ${SIGNS.map(([k, old, neu]) => `<div class="rsign rs-${k}"><span class="rs-old">${old.split('<br>').map((l) => `<span class="rs-line">${l}</span>`).join('')}</span><b class="sticker">${neu}</b></div>`).join('')}
-          </div>
-          <div class="sticker-bomb" aria-hidden="true"><span class="sb sb1">New rules</span><span class="sb sb2">?</span><span class="sb sb3">Rewrite</span><span class="sb sb4">★</span><span class="sb sb5">Up for review</span></div>`);
+        head.classList.add('lb-head');
+        S.$(head, '.ch-question').classList.add('sr-only');
+        const COLS = 13;
+        const OLD = ['NO TALKING', 'IN THE', 'ELEVATOR'];
+        const NEW = ['WHAT EXISTS', "THAT DOESN'T", 'HAVE TO?'];
+        const lay = (l) => { const pad = Math.floor((COLS - l.length) / 2); return Array.from({ length: COLS }, (_, i) => (l[i - pad] || ' ').trim()); };
+        const oldRows = OLD.map(lay), newRows = NEW.map(lay);
+        // letters come off in a loose, hand-picked order, then go back on in reading order
+        const offOrder = [];
+        oldRows.forEach((r, y) => r.forEach((c, x) => { if (c) offOrder.push(y * COLS + x); }));
+        offOrder.sort((p, q) => ((p * 7) % 11) - ((q * 7) % 11));
+        let k = 0;
+        const OUT = 70, HOLD = 260, IN = 85;
+        const inBase = offOrder.length * OUT + HOLD;
+        const rows = newRows.map((r, y) => `<div class="lb-row">${r.map((c, x) => {
+          const i = y * COLS + x, o = oldRows[y][x];
+          const dOut = offOrder.indexOf(i) * OUT;
+          const dIn = c ? inBase + (k++) * IN : 0;
+          const tilt = ((i * 37) % 9) - 4;
+          return `<span class="lb-slot" style="--d:${dOut}ms;--d2:${dIn}ms;--r:${tilt}deg">${o ? `<b class="lb-o">${S.esc(o)}</b>` : ''}${c ? `<b class="lb-n">${S.esc(c)}</b>` : ''}</span>`;
+        }).join('')}</div>`).join('');
+        S.$(head, 'h1').insertAdjacentHTML('afterend', `<div class="lboard" aria-hidden="true"><div class="lb-felt">${rows}</div></div>`);
+        const board = S.$(head, '.lboard');
+        if (S.reducedMotion()) board.classList.add('is-done');
+        else setTimeout(() => { if (board.isConnected) board.classList.add('is-go'); }, 1600);
       }
       const save = () => store.save();
       const updateSteps = S.bindSteps(root, st, save);

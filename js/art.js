@@ -154,97 +154,126 @@
         ${dimH(36, 84, 236, 'W')}
         ${callout(108, 54, 56, 128, '30')}${callout(172, 150, 248, 176, '32')}`);
     },
-    /* 06's three peculiar worlds, made the way a cardboard-box clubhouse would make them: cardboard and
-       construction-paper cut-outs, paper-fastener puppets with googly eyes, crayon, masking tape, pipe cleaners.
-       Each picture carries its own filters (ids made unique) so it also works on the printable page. */
+    /* 06's three peculiar worlds as shadow-puppet shows inside a cardboard box: a paper screen lit from
+       behind, black card puppets on sticks, with holes punched where the light should come through.
+       Each picture carries its own defs (ids made unique) so it also works on the printable page. */
     classroom() {
-      const k = craftKit();
-      return svg('Illustration in cut paper and cardboard: three grown-ups squeezed into tiny desks while a child standing on a box with a clipboard points at the blackboard, which asks "Why should I learn from you?"', '0 0 400 280', `${k.defs}
-        ${k.cut('M-6 -6h412v292H-6z', CRAFT.cream)}${k.cut('M-6 238h412v48H-6z', '')}
-        ${k.cut('M150 26h214v108H150z', CRAFT.navy)}${k.tape(140, 20, 30, 10, -30)}${k.tape(346, 20, 30, 10, 28)}
-        <g filter="url(#${k.id}-crayon)" fill="${CRAFT.cream}" font-family="Sandbox Circular, CircularXX, Circular Std, Avenir Next, Segoe UI, sans-serif" font-weight="700">
-          <text x="170" y="64" font-size="19">Why should I</text><text x="170" y="92" font-size="19">learn from you?</text>
-          <path d="M172 108c30-4 70 4 110-2" fill="none" stroke="${CRAFT.cream}" stroke-width="3" stroke-linecap="round"/>
-        </g>
-        ${k.cut('M84 196h52v44H84z', '')}
-        ${k.doll(110, 196, 0.74, { body: CRAFT.red, armL: 30, armR: -128, hair: CRAFT.orange, hold: 'clip' })}
-        ${[[200, CRAFT.orange, CRAFT.navy], [268, CRAFT.navy, CRAFT.charcoal], [336, CRAFT.stone, CRAFT.red]].map(([x, b, h]) => `
-          ${k.doll(x, 262, 1.02, { body: b, armL: 20, armR: -20, hair: h, legs: false })}
-          ${k.paper(`M${x - 22} 236a10 10 0 0 1 20 0zM${x + 2} 236a10 10 0 0 1 20 0z`, b)}
-          ${k.cut(`M${x - 26} 238h52v26h-52z`, CRAFT.red)}${k.cut(`M${x - 22} 264h6v14h-6zM${x + 16} 264h6v14h-6z`, '')}`).join('')}`);
+      const k = shadowKit();
+      // a question mark held close to the lamp, so its shadow is big and soft
+      const qm = `<g transform="translate(214 74)"><path d="M-17 -10q0-24 21-24t20 20q0 12-14 19q-7 4-7 15" fill="none" stroke="${SIL}" stroke-width="10" stroke-linecap="round"/><circle cx="3" cy="40" r="6.5"/><path d="M3 47V170" stroke="${SIL}" stroke-width="2.6"/></g>`;
+      return k.stage('Illustration of a shadow-puppet show inside a cardboard box: three grown-ups queue up, one holding his hat, one with a briefcase and one offering an apple, before a child who sits behind a high desk with a clipboard and a raised pencil; a large question mark hangs between them', `
+        ${k.person(86, 226, 110, 1, { hair: 'bun', glasses: true, dress: true, arms: [[10, -64, 20, -62], [4, -54, 8, -48]], extra: '<circle cx="25" cy="-66" r="6.5"/><path d="M25 -72q1-5 4-6M26 -73q5-3 8 0q-4 3-8 0z" stroke="#120806" stroke-width="1.6"/>', holes: '<circle cx="23" cy="-68" r="1.3"/>' })}
+        ${k.person(146, 226, 126, 1, { hair: 'short', arms: [[2, -56, 3, -36], [6, -58, 6, -38]], extra: '<path d="M-6 -36h24v18h-24z"/><path d="M1 -36v-4h10v4" fill="none" stroke="#120806" stroke-width="2.4"/>' })}
+        ${k.person(198, 226, 118, 1, { hair: 'short', arms: [[10, -60, 14, -52], [12, -58, 16, -50]], extra: '<path d="M10 -50h18v-3h-4v-9h-10v9h-4z"/>' })}
+        <path d="M266 172h72v54h-72z"/><path d="M262 168h80v6h-80z"/>
+        <path d="M272 158l26 3-2 9-26-3z"/>
+        ${k.person(310, 204, 90, -1, { child: true, hair: 'tuft', arms: [[16, -56, 24, -48], [12, -74, 16, -86]], extra: '<path d="M15 -84l4-18 2 1-3 18z"/>' })}
+        ${k.rods([86, 146, 198, 300], [2, 6, 10, -4])}`,
+        `<g filter="url(#${k.id}-near)" opacity=".82" fill="${SIL}">${qm}</g>`,
+        '<path d="M280 186h44v2h-44zM280 206h44v2h-44z"/>');
     },
     restaurant() {
-      const k = craftKit();
-      const bubble = (x, y, w, col, marks) => `${k.paper(`M${x - w} ${y - 18}q0-14 14-14h${2 * w - 28}q14 0 14 14v16q0 14-14 14h${-(w - 6)}l-12 14 2-14h${-(w - 22)}q-14 0-14-14z`, col)}<g filter="url(#${k.id}-crayon)" fill="none" stroke="${CRAFT.navy}" stroke-width="5" stroke-linecap="round">${marks}</g>`;
-      return svg('Illustration in cut paper and cardboard: two puppet diners at a table with a pinking-sheared paper tablecloth; on their paper plates are speech bubbles instead of food, and a folded menu card shows a speech bubble', '0 0 400 280', `${k.defs}
-        ${k.cut('M-6 -6h412v292H-6z', CRAFT.navy)}
-        <path d="M-6 30q100 34 206 6t206 4" fill="none" stroke="${CRAFT.stone}" stroke-width="2"/>
-        ${[30, 80, 130, 180, 230, 280, 330, 380].map((x, i) => k.paper(`M${x} ${36 + 10 * Math.sin(x / 60)}a9 11 0 1 0 0.1 0z`, i % 2 ? CRAFT.orange : CRAFT.cream)).join('')}
-        ${k.cut('M-6 248h412v38H-6z', '')}
-        ${k.doll(70, 226, 1.05, { body: CRAFT.red, armL: 10, armR: -62, hair: CRAFT.charcoal, legs: false })}
-        ${k.doll(330, 226, 1.05, { body: CRAFT.orange, armL: 62, armR: -10, hair: CRAFT.red, legs: false })}
-        ${k.cut('M50 178h300v12H50z', '')}
-        ${k.paper(`M50 186h300v44${'l-10-8-10 8'.repeat(15)}z`, CRAFT.cream)}
-        <ellipse cx="132" cy="180" rx="34" ry="7" fill="#FFFDF8" stroke="${CRAFT.stone}" stroke-width="2" stroke-dasharray="3 2"/>
-        <ellipse cx="268" cy="180" rx="34" ry="7" fill="#FFFDF8" stroke="${CRAFT.stone}" stroke-width="2" stroke-dasharray="3 2"/>
-        ${bubble(132, 140, 40, '#FFFDF8', '<path d="M108 128c8-6 14 6 22 0s14 6 22 0M108 142c8-6 14 6 22 0"/>')}
-        ${bubble(268, 124, 36, CRAFT.orange, '<path d="M258 118q0-10 10-10t10 10q0 6-10 9v5"/><circle cx="268" cy="140" r="1.5"/>')}
-        ${k.cut('M178 178l22-38 22 38z', CRAFT.red)}${k.paper('M190 150h20v12h-12l-6 6v-6h-2z', '#FFFDF8')}`);
+      const k = shadowKit();
+      const bubble = (x, y, w, tail) => `<path d="M${x - w} ${y - 14}q0-12 12-12h${2 * w - 24}q12 0 12 12v12q0 12-12 12h${tail > 0 ? -(w - 18) : -(w + 2)}l${-8 * tail} 13 1-13h${tail > 0 ? -(w - 3) : -(w - 17)}q-12 0-12-12z"/>`;
+      const steam = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}q-8 ${(y2 - y1) / 3} 0 ${(y2 - y1) * 2 / 3}t0 ${(y2 - y1) / 3}" transform="translate(${x2 - x1} 0)" fill="none" stroke="${SIL}" stroke-width="1.6"/>`;
+      return k.stage('Illustration of a shadow-puppet show inside a cardboard box: two diners face each other across a small table under a hanging lamp; instead of steam, speech bubbles rise from their plates, one with three dots punched through it', `
+        <path d="M200 24v34" stroke="${SIL}" stroke-width="2"/><path d="M184 72l6-14h20l6 14z"/>
+        <path d="M152 168h96v5h-96z"/><path d="M154 172h92v18${'q-3 4-6.6 0t-6.6 0'.repeat(7)}z"/><path d="M197 188h6v34h-6zM182 222h36v4h-36z"/>
+        <ellipse cx="178" cy="166" rx="13" ry="2.6"/><ellipse cx="236" cy="166" rx="13" ry="2.6"/>
+        <path d="M148 168v-12h6v12zM246 168v-12h6v12z"/><path d="M146 150h10l-3 7h-4zM244 150h10l-3 7h-4z"/>
+        ${k.person(124, 226, 112, 1, { sit: true, hair: 'pony', arms: [[16, -60, 30, -56], [10, -62, 22, -70]] })}
+        ${k.person(276, 226, 120, -1, { sit: true, hair: 'short', glasses: true, arms: [[16, -60, 30, -58], [14, -58, 26, -56]] })}
+        ${bubble(170, 118, 26, 1)}${bubble(234, 92, 30, -1)}
+        <path d="M178 167V134M236 167V108" stroke="${SIL}" stroke-width="1.6"/>
+        ${k.rods([124, 276], [-6, 6])}`,
+        '', '<path d="M154 108h30v3h-30zM154 116h22v3h-22z"/><circle cx="222" cy="92" r="3.6"/><circle cx="234" cy="92" r="3.6"/><circle cx="246" cy="92" r="3.6"/>',
+        `<path d="M188 72h24l-4 5h-16z" fill="#FFF3D6"/>`);
     },
     birthday() {
-      const k = craftKit();
-      const gift = (x, y, col, bow) => `${k.paper(`M${x - 18} ${y - 16}h36v32h-36z`, col)}<path d="M${x} ${y - 16}v32M${x - 18} ${y}h36" stroke="${bow}" stroke-width="4"/><path d="M${x} ${y - 16}c-14-14-18 0 0 0c14-14 18 0 0 0" fill="none" stroke="${bow}" stroke-width="5" filter="url(#${k.id}-fuzz)"/>`;
-      return svg('Illustration in cut paper and cardboard: a puppet in a party hat, beside a cardboard birthday cake with pipe-cleaner candles, hands wrapped presents out to two friends under paper bunting', '0 0 400 280', `${k.defs}
-        ${k.cut('M-6 -6h412v292H-6z', CRAFT.cream)}${k.cut('M-6 246h412v40H-6z', '')}
-        <path d="M-6 18q103 40 206 0t206 0" fill="none" stroke="${CRAFT.charcoal}" stroke-width="2"/>
-        ${[20, 60, 100, 140, 180, 220, 260, 300, 340, 380].map((x, i) => { const y = 18 + 40 * Math.sin(Math.PI * ((x + 6) % 206) / 206) * (x < 200 ? 1 : 1) * 0.5; return k.paper(`M${x - 14} ${y.toFixed(1)}h28l-14 26z`, [CRAFT.red, CRAFT.navy, CRAFT.orange][i % 3]); }).join('')}
-        ${k.doll(70, 248, 0.98, { body: CRAFT.orange, armL: 10, armR: -70, hair: CRAFT.navy })}
-        ${k.doll(330, 248, 0.98, { body: CRAFT.stone, armL: 70, armR: -10, hair: CRAFT.red })}
-        ${k.doll(200, 248, 1.0, { body: CRAFT.navy, armL: 84, armR: -84, hair: CRAFT.orange, hat: true })}
-        <g filter="url(#${k.id}-crayon)" fill="none" stroke="${CRAFT.charcoal}" stroke-width="2.5" stroke-linecap="round"><path d="M142 150l-12-4M142 162l-14 2M258 150l12-4M258 162l14 2"/></g>
-        ${gift(122, 160, CRAFT.red, CRAFT.cream)}${gift(278, 160, CRAFT.orange, CRAFT.navy)}
-        ${k.cut('M232 222h52v26h-52z', CRAFT.cream)}${k.cut('M240 206h36v18h-36z', CRAFT.red)}
-        <path d="M248 206v-14M258 206v-16M268 206v-14" stroke="${CRAFT.navy}" stroke-width="4" stroke-linecap="round" filter="url(#${k.id}-fuzz)"/>
-        ${k.paper('M248 192c-4-6 0-10 0-12 0 2 4 6 0 12zM258 190c-4-6 0-10 0-12 0 2 4 6 0 12zM268 192c-4-6 0-10 0-12 0 2 4 6 0 12z', CRAFT.orange)}`);
+      const k = shadowKit();
+      const gift = (x, y, w, h) => `<path d="M${x} ${y}h${w}v${h}h${-w}z"/><path d="M${x + w / 2} ${y}q-10-12-12-2q4 4 12 2q10-12 12-2q-4 4-12 2z"/>`;
+      const flags = [52, 84, 116, 148, 180, 212, 244, 276, 308, 340].map((x) => { const u = ((x - 34) % 166) / 166, y = 30 + 72 * u * (1 - u); return `<path d="M${x - 11} ${y.toFixed(1)}h22l-11 20z"/>`; }).join('');
+      const dots = [52, 84, 116, 148, 180, 212, 244, 276, 308, 340].map((x) => { const u = ((x - 34) % 166) / 166, y = 30 + 72 * u * (1 - u); return `<circle cx="${x}" cy="${(y + 7).toFixed(1)}" r="2.2"/>`; }).join('');
+      return k.stage('Illustration of a shadow-puppet show inside a cardboard box: under bunting, a child in a party hat, beside a cake with lit candles, holds out a present to an old man with a walking stick, while a grown-up behind him already holds one', `
+        <path d="M34 30q83 36 166 0q83 36 166 0" fill="none" stroke="${SIL}" stroke-width="1.6"/>${flags}
+        <path d="M54 184h60v4h-60zM60 188h4v38h-4zM104 188h4v38h-4z"/>
+        <path d="M66 162h36v22h-36zM72 146h24v16h-24z"/><path d="M77 146v-12M84 146v-14M91 146v-12" stroke="${SIL}" stroke-width="3"/>
+        ${k.person(150, 226, 86, 1, { child: true, hair: 'party', arms: [[14, -60, 28, -58], [16, -56, 30, -54]], extra: gift(22, -66, 26, 22) })}
+        ${k.person(246, 226, 112, -1, { hair: 'bald', glasses: true, hunch: true, arms: [[14, -60, 24, -62], [-6, -54, -16, -40]], extra: '<path d="M-17 -40l4 40" stroke="#120806" stroke-width="3" stroke-linecap="round"/><path d="M-17 -40q-1-6 6-7" fill="none" stroke="#120806" stroke-width="3" stroke-linecap="round"/>' })}
+        ${k.person(320, 226, 128, -1, { hair: 'bun', dress: true, arms: [[6, -54, 14, -44], [4, -58, 12, -50]], extra: gift(4, -52, 20, 16) })}
+        ${k.rods([84, 150, 246, 320], [0, -6, 6, 4])}`,
+        '', `${dots}${[72, 78, 84, 90, 96].map((x) => `<circle cx="${x}" cy="174" r="1.6"/>`).join('')}<path d="M76 152h16v2h-16z"/>`,
+        '<path d="M77 134c-3-5 0-8 0-10 0 2 3 5 0 10zM84 132c-3-5 0-8 0-10 0 2 3 5 0 10zM91 134c-3-5 0-8 0-10 0 2 3 5 0 10z" fill="#FFF6DF"/>');
     }
   };
 
-  /* craft materials for the 06 pictures: cardboard, construction paper, crayon, pipe cleaner, masking tape,
-     googly eyes and paper fasteners; returns defs with ids unique to this picture */
-  const CRAFT = { red: '#C8332B', orange: '#EE7C2D', navy: '#00225A', cream: '#F2E8D5', charcoal: '#424039', stone: '#8B8A86', edge: '#8A6236' };
-  function craftKit() {
-    const id = `cr${++uid}`;
-    const defs = `<defs>
-      <pattern id="${id}-kr" patternUnits="userSpaceOnUse" width="200" height="200"><image href="img/cardboard.jpg?v=1" width="200" height="200"/></pattern>
-      <filter id="${id}-cut" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="turbulence" baseFrequency="0.12" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
-      <filter id="${id}-paint" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.6 0.04" numOctaves="2" seed="2" result="b"/><feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.55 1.25" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
-      <filter id="${id}-crayon" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.6" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.6 0.35" numOctaves="1" seed="5" result="g"/><feColorMatrix in="g" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.45" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
-      <filter id="${id}-fuzz" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
-      <radialGradient id="${id}-brass" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#F6E2A6"/><stop offset=".55" stop-color="#C4953F"/><stop offset="1" stop-color="#6E4E17"/></radialGradient>
-    </defs>`;
-    // cardboard, with poster paint over it that lets the brown show through; '' leaves it plain
-    const cut = (d, col) => `<g filter="url(#${id}-cut)"><path d="${d}" fill="url(#${id}-kr)" stroke="${CRAFT.edge}" stroke-width="2.4" stroke-linejoin="round"/>${col ? `<path d="${d}" fill="${col}" filter="url(#${id}-paint)"/>` : ''}</g>`;
-    // construction paper: flat colour, scissor-cut edge, a soft shadow
-    const paper = (d, col) => `<path d="${d}" fill="${col}" filter="url(#${id}-cut)" stroke="rgba(40,20,0,.25)" stroke-width="1"/>`;
-    const tape = (x, y, w, h, r) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="rgba(238,226,192,.85)" transform="rotate(${r} ${x + w / 2} ${y + h / 2})"/>`;
-    const brad = (x, y) => `<circle cx="${x}" cy="${y}" r="3" fill="url(#${id}-brass)" stroke="rgba(60,40,10,.6)" stroke-width=".6"/>`;
-    // a paper-fastener puppet standing with its feet at (x, y): cardboard head, googly eyes, crayon smile
-    const doll = (x, y, s, o) => {
-      const arm = (sx, a) => `<g transform="rotate(${a} ${sx} -78)">${paper(`M${sx - 4} -80h8v40h-8z`, o.body)}${paper(`M${sx - 5} -42a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z`, CRAFT.cream)}</g>`;
-      const hold = o.hold === 'clip' ? `<g transform="rotate(${o.armL} -14 -78)">${cut('M-30 -50h20v26h-20z', '')}${paper('M-28 -46h16v20h-16z', '#FFFDF8')}</g>` : '';
-      return `<g transform="translate(${x} ${y}) scale(${s})">
-        ${o.legs === false ? '' : `${paper('M-13 -32h8v32h-8zM5 -32h8v32h-8z', CRAFT.charcoal)}`}
-        ${arm(-14, o.armL)}${arm(14, o.armR)}${hold}
-        ${paper('M-16 -84h32l8 54h-48z', o.body)}
-        ${cut('M0 -118a17 17 0 1 1 0 34a17 17 0 1 1 0-34z', '')}
-        ${o.hair ? paper('M-17 -100c-2-16 8-22 17-22s20 6 17 22c-4-8-10-10-17-10s-13 2-17 10z', o.hair) : ''}
-        ${o.hat ? `${paper('M-12 -112l12-34 12 34z', CRAFT.red)}<path d="M-8 -122l16 0M-4 -133h8" stroke="${CRAFT.cream}" stroke-width="3"/>${paper('M-4 -150a4 4 0 1 0 8 0a4 4 0 1 0-8 0z', CRAFT.orange)}` : ''}
-        <circle cx="-6" cy="-102" r="5" fill="#FFF" stroke="#222" stroke-width=".8"/><circle cx="6" cy="-102" r="5" fill="#FFF" stroke="#222" stroke-width=".8"/>
-        <circle cx="-5" cy="-101" r="2.4" fill="#111"/><circle cx="7" cy="-103" r="2.4" fill="#111"/>
-        <path d="M-6 -93q6 5 12 0" fill="none" stroke="${CRAFT.charcoal}" stroke-width="2" stroke-linecap="round" filter="url(#${id}-crayon)"/>
-        ${brad(-14, -78)}${brad(14, -78)}
-      </g>`;
+  /* shadow theatre for the 06 pictures: a cardboard box, a backlit paper screen, black card puppets on sticks.
+     stage(label, shadows, near, holes, light): shadows are drawn in black and clipped to the screen; near is
+     drawn soft (held close to the lamp); holes are punched through the card; light is drawn over everything */
+  const SIL = '#120806';
+  function shadowKit() {
+    const id = `sh${++uid}`;
+    const holes = [];
+    const SX = 34, SY = 24, SW = 332, SH = 214;
+    // a profile puppet cut from black card, feet at (x, y), h tall, facing right (dir 1) or left (dir -1)
+    const person = (x, y, h, dir, o) => {
+      const c = !!o.child, k = c ? 1.25 : 1, hy = c ? -83 : -90, sh = c ? -67 : -77, hip = c ? -38 : -46;
+      const t = `translate(${x} ${y}) scale(${(dir * h / 100).toFixed(3)} ${(h / 100).toFixed(3)})`;
+      const P = (pts) => pts.map(([a, b]) => `${(a * k).toFixed(1)} ${(hy + b * k).toFixed(1)}`);
+      // forehead, nose, lips, chin, the back of the head
+      const head = c
+        ? `M${P([[-8, -2]])}C${P([[-8, -10], [5, -11], [7, -4]])}L${P([[9, -1], [7, 1], [7.5, 3]])}C${P([[6, 8], [-2, 9], [-6, 6]])}C${P([[-9, 4], [-9, 1], [-8, -2]])}z`
+        : `M${P([[-8, -2]])}C${P([[-8, -11], [6, -12], [8, -5]])}L${P([[11.5, -0.5], [8, 0.5], [9.2, 2.6], [7.6, 3.4], [8.2, 5.6]])}C${P([[6, 9.5], [-2, 10], [-6, 7]])}C${P([[-9, 5], [-9, 1], [-8, -2]])}z`;
+      const limb = ([ex, ey, hx, hy2], i) => `<path d="M${i ? 2 : -2} ${sh + 4}L${ex} ${ey}" fill="none" stroke="${SIL}" stroke-width="${c ? 6.5 : 6}" stroke-linecap="round"/><path d="M${ex} ${ey}L${hx} ${hy2}" fill="none" stroke="${SIL}" stroke-width="${c ? 5.2 : 4.6}" stroke-linecap="round"/><ellipse cx="${hx}" cy="${hy2}" rx="3.4" ry="2.8"/>`;
+      const hair = {
+        bun: `<circle cx="-7.5" cy="${hy - 7}" r="5"/><path d="M-8 ${hy - 1}q0-10 10-10q-7 3-8 10z"/>`,
+        pony: `<path d="M-8 ${hy - 6 * k}q-13 1-14 17q5-6 12-8z"/><path d="M-9 ${hy}q0-12 12-12q-8 3-10 12z"/>`,
+        short: `<path d="M-9 ${hy - 1}q-1-11 10-11q8 0 10 5q-9-2-13 2q-4 2-7 4z"/>`,
+        tuft: `<path d="M-2 ${hy - 8 * k}q1-9 10-9q-5 3-5 10z"/>`,
+        party: `<path d="M-8 ${hy - 8 * k}l10-27 9 25z"/><circle cx="2" cy="${hy - 8 * k - 28}" r="3.5"/>`,
+        bald: ''
+      }[o.hair || 'bald'];
+      const body = o.dress
+        ? `M-5 ${sh}Q-11 ${sh} -11 ${sh + 7}Q-11 ${sh + 16} -8 ${hip - 6}L-18 ${hip + 16}H18L9 ${hip - 6}Q12 ${sh + 14} 11 ${sh + 7}Q11 ${sh} 5 ${sh}z`
+        : `M-5 ${sh}Q-12 ${sh} -12 ${sh + 7}Q-12.5 ${sh + 20} -10 ${hip + 2}H10.5Q13 ${sh + 18} 12 ${sh + 7}Q12 ${sh} 5 ${sh}z`;
+      const upper = `<path d="${head}"/>${hair}
+        ${o.glasses ? `<path d="M${(6 * k).toFixed(1)} ${hy - 3.2}h7v1.6h-7z"/>` : ''}
+        <path d="M-2.4 ${hy + 7 * k}h5v${sh - hy - 7 * k + 2}h-5z"/><path d="${body}"/>
+        ${(o.arms || []).map(limb).join('')}${o.extra || ''}`;
+      const lean = o.hunch ? `rotate(14 0 ${hip})` : '';
+      const shoes = `<path d="M-9 -5h8q4 0 4 5h-12zM1 -5h9q5 0 5 5h-14z"/>`;
+      const legs = o.sit
+        ? `<path d="M-10 ${hip - 2}H19Q23 ${hip - 2} 23 ${hip + 3}L22 -4H15L14 ${hip + 7}H-10z"/><path d="M14 -5h9q5 0 5 5h-14z"/>
+           <path d="M-17 ${hip + 3}h30v4h-30zM-15 ${hip + 7}h3.5l-2 ${-hip - 7}h-3zM8 ${hip + 7}h3.5l2 ${-hip - 7}h-3z"/><path d="M-15 ${hip + 4}q-6-22 0-44" fill="none" stroke="${SIL}" stroke-width="3.4" stroke-linecap="round"/>`
+        : o.dress
+          ? `<path d="M-6 -31h4l-1 27h-3zM2 -31h4l1 27h-3z"/>${shoes}`
+          : `<path d="M-10.5 ${hip}H10.5L8 -4H1.5L0 ${hip + 10}L-2 -4H-8.5z"/>${shoes}`;
+      holes.push(`<g transform="${t}"><g transform="${lean}">${o.dress ? [-12, -6, 0, 6, 12].map((dx) => `<circle cx="${dx}" cy="${hip + 10}" r="1.5"/>`).join('') : `<circle cx="5" cy="${sh + 9}" r="1.1"/><circle cx="5" cy="${sh + 16}" r="1.1"/>`}${o.holes || ''}${o.hair === 'party' ? `<circle cx="0" cy="${hy - 8 * k - 8}" r="1.6"/><circle cx="3" cy="${hy - 8 * k - 15}" r="1.4"/><circle cx="5" cy="${hy - 8 * k - 3}" r="1.5"/>` : ''}</g></g>`);
+      return `<g transform="${t}"><g transform="${lean}">${upper}</g>${legs}</g>`;
     };
-    return { id, defs, cut, paper, tape, doll };
+    // the sticks the puppeteer holds, from each puppet's middle down past the bottom of the screen
+    const rods = (xs, leans) => xs.map((x, i) => `<path d="M${x} 196L${x + leans[i]} ${SY + SH + 4}" stroke="${SIL}" stroke-width="1.8"/>`).join('');
+    const stage = (label, shadows, near, punched, light) => svg(label, '0 0 400 280', `<defs>
+        <pattern id="${id}-kr" patternUnits="userSpaceOnUse" width="200" height="200"><image href="img/cardboard.jpg?v=1" width="200" height="200"/></pattern>
+        <radialGradient id="${id}-glow" gradientUnits="userSpaceOnUse" cx="200" cy="96" r="250"><stop offset="0" stop-color="#FFF1D2"/><stop offset=".28" stop-color="#F9BC74"/><stop offset=".6" stop-color="#EE7C2D"/><stop offset=".88" stop-color="#B8361E"/><stop offset="1" stop-color="#6A0E06"/></radialGradient>
+        <linearGradient id="${id}-spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EE7C2D" stop-opacity=".5"/><stop offset="1" stop-color="#EE7C2D" stop-opacity="0"/></linearGradient>
+        <filter id="${id}-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .7" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .14  0 0 0 0 .02  .55 0 0 0 -.18"/></filter>
+        <filter id="${id}-edge" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="1" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".8" result="d"/><feGaussianBlur in="d" stdDeviation=".35"/></filter>
+        <filter id="${id}-near" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6"/></filter>
+        <clipPath id="${id}-screen"><rect x="${SX}" y="${SY}" width="${SW}" height="${SH}"/></clipPath>
+        <mask id="${id}-holes" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="280"><rect width="400" height="280" fill="#fff"/><g fill="#000">${holes.join('')}${punched || ''}</g></mask>
+      </defs>
+      <rect width="400" height="280" fill="url(#${id}-kr)"/>
+      <path d="M0 0H400L${SX + SW} ${SY}H${SX}z" fill="rgba(20,8,0,.55)"/>
+      <path d="M0 0L${SX} ${SY}V${SY + SH}L0 280z" fill="rgba(20,8,0,.3)"/><path d="M400 0L${SX + SW} ${SY}V${SY + SH}L400 280z" fill="rgba(20,8,0,.42)"/>
+      <path d="M0 280L${SX} ${SY + SH}H${SX + SW}L400 280z" fill="rgba(20,8,0,.12)"/><path d="M0 280L${SX} ${SY + SH}H${SX + SW}L400 280z" fill="url(#${id}-spill)"/>
+      <path d="M0 0L${SX} ${SY}M400 0L${SX + SW} ${SY}M0 280L${SX} ${SY + SH}M400 280L${SX + SW} ${SY + SH}" stroke="rgba(60,30,5,.45)" stroke-width="1.2"/>
+      <rect x="${SX}" y="${SY}" width="${SW}" height="${SH}" fill="url(#${id}-glow)"/>
+      <rect x="${SX}" y="${SY}" width="${SW}" height="${SH}" filter="url(#${id}-grain)" opacity=".55"/>
+      <g clip-path="url(#${id}-screen)">${near || ''}<g mask="url(#${id}-holes)"><g fill="${SIL}" filter="url(#${id}-edge)">${shadows}</g></g>${light || ''}</g>
+      <rect x="${SX}" y="${SY}" width="${SW}" height="${SH}" fill="none" stroke="rgba(40,10,0,.5)" stroke-width="2"/>
+      <rect x="${SX - 12}" y="${SY - 7}" width="34" height="12" fill="rgba(238,226,192,.88)" transform="rotate(-32 ${SX + 5} ${SY - 1})"/>
+      <rect x="${SX + SW - 22}" y="${SY - 7}" width="34" height="12" fill="rgba(238,226,192,.88)" transform="rotate(32 ${SX + SW - 5} ${SY - 1})"/>`);
+    return { id, person, rods, stage };
   }
 })(window.Sandbox);

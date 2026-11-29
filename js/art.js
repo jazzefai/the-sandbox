@@ -159,18 +159,19 @@
        Each picture carries its own defs (ids made unique) so it also works on the printable page. */
     classroom() {
       const k = shadowKit();
-      // a question mark held close to the lamp, so its shadow is big and soft
-      const qm = `<g transform="translate(214 74)"><path d="M-17 -10q0-24 21-24t20 20q0 12-14 19q-7 4-7 15" fill="none" stroke="${SIL}" stroke-width="10" stroke-linecap="round"/><circle cx="3" cy="40" r="6.5"/><path d="M3 47V170" stroke="${SIL}" stroke-width="2.6"/></g>`;
-      return k.stage('Illustration of a shadow-puppet show inside a cardboard box: three grown-ups queue up: a man with an afro holding his hat, a bearded man in a turban with a briefcase, and a woman in a hijab offering an apple, before a child with puffs of hair who sits behind a high desk with a clipboard and a raised pencil; a large question mark hangs between them', `
-        ${k.person(86, 226, 110, 1, { hair: 'hijab', dress: true, arms: [[10, -64, 20, -62], [4, -54, 8, -48]], extra: '<circle cx="25" cy="-66" r="6.5"/><path d="M25 -72q1-5 4-6M26 -73q5-3 8 0q-4 3-8 0z" stroke="#120806" stroke-width="1.6"/>', holes: '<circle cx="23" cy="-68" r="1.3"/>' })}
-        ${k.person(146, 226, 126, 1, { hair: 'turban', beard: true, arms: [[2, -56, 3, -36], [6, -58, 6, -38]], extra: '<path d="M-6 -36h24v18h-24z"/><path d="M1 -36v-4h10v4" fill="none" stroke="#120806" stroke-width="2.4"/>' })}
-        ${k.person(198, 226, 118, 1, { hair: 'afro', arms: [[10, -60, 14, -52], [12, -58, 16, -50]], extra: '<path d="M10 -50h18v-3h-4v-9h-10v9h-4z"/>' })}
-        <path d="M266 172h72v54h-72z"/><path d="M262 168h80v6h-80z"/>
-        <path d="M272 158l26 3-2 9-26-3z"/>
-        ${k.person(310, 204, 90, -1, { child: true, hair: 'puffs', arms: [[16, -56, 24, -48], [12, -74, 16, -86]], extra: '<path d="M15 -84l4-18 2 1-3 18z"/>' })}
-        ${k.rods([86, 146, 198, 300], [2, 6, 10, -4])}`,
-        `<g filter="url(#${k.id}-near)" opacity=".82" fill="${SIL}">${qm}</g>`,
-        '<path d="M280 186h44v2h-44zM280 206h44v2h-44z"/>');
+      // the interviewer's speech bubble, with a question mark punched through it
+      const ask = '<path d="M296 54q0-14-14-14h-48q-14 0-14 14v14q0 14 14 14h34l16 14-4-14h2q14 0 14-14z"/>';
+      return k.stage('Illustration of a shadow-puppet show inside a cardboard box: a child sits behind a big desk with a clipboard, asking a question, while a grown-up with an afro sits facing her in the interview chair, his hat on his knee; under a sign that says Interviews, a woman in a hijab with an apple and a bearded man in a turban with a briefcase wait their turn', `
+        <path d="M64 24v26M164 24v26" stroke="${SIL}" stroke-width="1.6"/><path d="M56 48h116v30h-116z"/>
+        ${k.person(70, 226, 122, 1, { hair: 'turban', beard: true, arms: [[2, -56, 3, -36], [6, -58, 6, -38]], extra: '<path d="M-6 -36h24v18h-24z"/><path d="M1 -36v-4h10v4" fill="none" stroke="#120806" stroke-width="2.4"/>' })}
+        ${k.person(124, 226, 108, 1, { hair: 'hijab', dress: true, arms: [[10, -64, 20, -62], [4, -54, 8, -48]], extra: '<circle cx="25" cy="-66" r="6.5"/><path d="M25 -72q1-5 4-6M26 -73q5-3 8 0q-4 3-8 0z" stroke="#120806" stroke-width="1.6"/>', holes: '<circle cx="23" cy="-68" r="1.3"/>' })}
+        ${k.person(206, 226, 116, 1, { sit: true, hair: 'afro', arms: [[12, -52, 20, -48], [10, -54, 18, -50]], extra: '<path d="M10 -48h20v-3h-4v-8h-12v8h-4z"/>' })}
+        <path d="M252 160h96v6h-96z"/><path d="M258 166h84v60h-84z"/>
+        ${k.person(312, 198, 100, -1, { child: true, hair: 'puffs', arms: [[14, -58, 24, -60], [10, -52, 22, -42]], extra: '<path d="M22 -74l12 2-4 22-12-2z"/><path d="M22 -44l10-14" stroke="#120806" stroke-width="2.2" stroke-linecap="round"/>' })}
+        ${ask}
+        ${k.rods([70, 124, 200], [4, -4, 6])}`,
+        '',
+        '<text x="114" y="68.5" text-anchor="middle" font-family="Sandbox Circular, CircularXX, Avenir Next, Segoe UI, sans-serif" font-weight="800" font-size="13.5" letter-spacing="1.5">INTERVIEWS</text><path d="M252 50q0-12 12-12t12 11q0 7-8 11q-4 2-4 9" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/><circle cx="264" cy="76" r="3.2"/><path d="M270 196h60v2h-60z"/>');
     },
     restaurant() {
       const k = shadowKit();

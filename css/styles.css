@@ -33,7 +33,7 @@ body[data-theme="c02"] { --bg:#F3F3F2; --ink:#080808; --muted:#424039; --rule:#D
 body[data-theme="c03"] { --bg:#F4EEDC; --ink:#1B1A17; --muted:#5A554A; --rule:#CFC4A6; --accent:#B3261E; --accent-ink:#fff; --panel:#FBF7EA; --focus:#7A1913; --display: var(--serif); }
 body[data-theme="c04"] { --bg:#080808; --ink:#FFFFFF; --muted:#BDBCB8; --rule:#424039; --accent:#EE7C2D; --accent-ink:#080808; --panel:#1C1B19; --focus:#EE7C2D; --display: var(--sans); }
 body[data-theme="c05"] { --bg:#141311; --ink:#FFFFFF; --muted:#BDBCB8; --rule:#424039; --accent:#EE7C2D; --accent-ink:#080808; --panel:#1C1B19; --focus:#EE7C2D; }
-body[data-theme="c06"] { --bg:#121110; --ink:#FFFFFF; --muted:#BDBCB8; --rule:#424039; --accent:#EE7C2D; --accent-ink:#080808; --panel:#1C1B19; --focus:#EE7C2D; }
+body[data-theme="c06"] { --bg:#CFC9BE; --ink:#080808; --muted:#3B3934; --rule:#A9A397; --accent:#00225A; --accent-ink:#FFFFFF; --panel:#FBF6EC; --focus:#00225A; }
 body[data-theme="exchange"] { --bg:#FAFAF6; --ink:#121212; --muted:#55524C; --rule:#D6D2C8; --accent:#121212; --accent-ink:#FAFAF6; --panel:#fff; }
 body[data-theme="facilitator"] { --bg:#FFFFFF; --ink:#080808; --muted:#424039; --rule:#D1D0CE; --accent:#080808; --accent-ink:#FFFFFF; --panel:#F3F3F2; --display: var(--sans); }
 body[data-theme="print"] { --bg:#FFFFFF; --ink:#080808; --muted:#424039; --rule:#D1D0CE; --accent:#080808; --accent-ink:#FFFFFF; --panel:#FFFFFF; }
@@ -1285,78 +1285,151 @@ body[data-theme="c05"] .challenge { overflow-x: clip; }
   body[data-theme="c05"] .bp-stamp, body[data-theme="c05"] .vitrines::after, body[data-theme="c05"] .empty-shelf::before, body[data-theme="c05"] .empty-shelf::after { display: none !important; }
 }
 
-/* ---------- 06 as a felt letter board ----------
-   One scene: a black felt letter board in an oak frame under a soft overhead light, in a dark room. It spells an
-   ordinary rule, then the letters come off and go back on as the question. Few colors: black felt, white
-   letters, oak. Below, the movements are plain white cards. felt.jpg is generated for this site. */
-body[data-theme="c06"] { background: radial-gradient(90% 60% at 50% 0%, #2A2926 0%, #121110 60%, #0B0B0A 100%) fixed #121110; }
-body[data-theme="c06"] .ch-head.lb-head { border-bottom: 0; text-align: center; padding: clamp(2rem, 5vw, 3.6rem) 0 clamp(2rem, 5vw, 3.2rem); }
-body[data-theme="c06"] .lb-head .ch-meta { justify-content: center; }
-body[data-theme="c06"] .lb-head h1 { margin: .4rem 0 0; }
-body[data-theme="c06"] .lb-head .ch-tagline { margin-top: 1.4rem; }
-body[data-theme="c06"] .lboard {
-  --cell: clamp(1.05rem, calc((100vw - 5.5rem) / 12.6), 4.1rem);
-  width: fit-content; max-width: 100%; margin: clamp(1.2rem, 3vw, 2rem) auto 0; padding: clamp(9px, 1.3vw, 17px); border-radius: 6px;
-  background: repeating-linear-gradient(90deg, rgba(90, 55, 20, .16) 0 1px, transparent 1px 7px, rgba(255, 230, 190, .08) 7px 8px, transparent 8px 13px),
-              linear-gradient(135deg, #C79A65, #B3824E 35%, #C89D6A 62%, #A9773F);
-  box-shadow: inset 0 1px 0 rgba(255, 240, 210, .5), inset 0 -2px 0 rgba(60, 30, 5, .45), 0 2px 0 #5A3A18, 0 40px 60px -30px rgba(0, 0, 0, .9);
+/* ---------- 06 as a hand-built clubhouse ----------
+   One scene in golden-hour light: a hand-lettered cardboard sign over two cardboard doors in plywood frames,
+   painted with big half-circles and arcs (red, orange, navy on cream). The doors start just ajar with warm light
+   spilling through and swing open as you scroll, showing the question painted on the back wall inside.
+   Below, on sunlit concrete, the movements are cream boards taped up. Textures (cardboard, plywood, concrete)
+   are generated for this site. Inspired by a found image; nothing from it is used directly. */
+body[data-theme="c06"] {
+  background:
+    radial-gradient(38% 26% at 14% 22%, rgba(70, 45, 15, .13), transparent 70%),
+    radial-gradient(30% 22% at 82% 38%, rgba(70, 45, 15, .11), transparent 70%),
+    radial-gradient(44% 30% at 60% 78%, rgba(70, 45, 15, .1), transparent 70%),
+    radial-gradient(120% 70% at 85% 0%, rgba(255, 196, 120, .22), transparent 60%),
+    url("../img/concrete.jpg?v=1") 0 0 / 480px 480px, #CFC9BE;
+  background-attachment: fixed;
 }
-body[data-theme="c06"] .lb-felt {
-  position: relative; padding: calc(var(--cell) * .45) calc(var(--cell) * .55); border-radius: 2px;
-  background: repeating-linear-gradient(transparent 0 calc(var(--cell) * .2 - 2px), rgba(0, 0, 0, .55) calc(var(--cell) * .2 - 2px) calc(var(--cell) * .2 - 1px), rgba(255, 255, 255, .045) calc(var(--cell) * .2 - 1px) calc(var(--cell) * .2)),
-              url("../img/felt.jpg?v=1") 0 0 / 256px 256px, #161616;
-  box-shadow: inset 0 3px 6px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(0, 0, 0, .6);
+body[data-theme="c06"] .challenge { overflow-x: clip; }
+body[data-theme="c06"] .ch-head.club { border-bottom: 0; padding: clamp(1.4rem, 4vw, 2.6rem) 0 clamp(2rem, 5vw, 3.4rem); }
+body[data-theme="c06"] .club-defs { position: absolute; width: 0; height: 0; }
+body[data-theme="c06"] .club-front { position: relative; max-width: 64rem; margin: 1rem auto 0; }
+/* the clubhouse wall: corrugated cardboard panels either side of the doorway, catching the low sun */
+body[data-theme="c06"] .club-front::before {
+  content: ""; position: absolute; left: -9%; right: -9%; top: 2.6rem; bottom: -1.2rem; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(100deg, rgba(255, 205, 130, .28), transparent 45%, rgba(40, 20, 0, .18)),
+    linear-gradient(90deg, transparent calc(33% - 3px), rgba(60, 35, 10, .35) calc(33% - 3px) 33%, transparent 33% calc(67% - 3px), rgba(60, 35, 10, .35) calc(67% - 3px) 67%, transparent 67%),
+    url("../img/cardboard.jpg?v=1") 0 0 / 384px 384px, #B98A58;
+  box-shadow: 0 40px 60px -30px rgba(40, 20, 0, .55);
 }
-/* the overhead light falling on the board */
-body[data-theme="c06"] .lb-felt::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(70% 90% at 50% -10%, rgba(255, 244, 225, .14), transparent 70%), radial-gradient(120% 120% at 50% 50%, transparent 55%, rgba(0, 0, 0, .45));
+body[data-theme="c06"] .club-doorway, body[data-theme="c06"] .club-sign { z-index: 1; }
+body[data-theme="c06"] .club-sign { z-index: 3; }
+/* the sign: cream-painted cardboard, torn ends, red brush lettering */
+body[data-theme="c06"] .club-sign {
+  position: relative; z-index: 3; margin: 0 auto -1.1rem; width: min(100%, 46rem); transform: rotate(-1.2deg);
+  padding: clamp(.8rem, 2vw, 1.3rem) clamp(1rem, 3vw, 2rem); text-align: center;
+  background: linear-gradient(rgba(242, 232, 213, .9), rgba(242, 232, 213, .86)), url("../img/cardboard.jpg?v=1") 0 0 / 384px 384px;
+  clip-path: polygon(0 6%, 3% 0, 22% 4%, 41% 0, 63% 3%, 82% 0, 97% 3%, 100% 14%, 99% 52%, 100% 90%, 96% 100%, 74% 96%, 52% 100%, 30% 96%, 9% 100%, 1% 93%, 2% 50%);
+  filter: drop-shadow(0 10px 12px rgba(40, 20, 0, .35));
 }
-body[data-theme="c06"] .lb-row { display: flex; }
-body[data-theme="c06"] .lb-slot { position: relative; width: calc(var(--cell) * .86); height: calc(var(--cell) * 1.18); }
-body[data-theme="c06"] .lb-slot b {
-  position: absolute; inset: 0; display: grid; place-items: center;
-  font: 700 var(--cell)/1 var(--brand); letter-spacing: 0; color: #F3F1EC;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, .6), 0 .03em 0 #C9C6BE, 0 .05em .05em rgba(0, 0, 0, .85), 0 .09em .14em rgba(0, 0, 0, .55);
-  transform: rotate(calc(var(--r) * .12));
+body[data-theme="c06"] .club-sign span {
+  display: block; font: 800 clamp(1.7rem, 5.2vw, 3.9rem)/1 var(--brand); letter-spacing: -.01em; text-transform: uppercase;
+  color: #B3261E; filter: url(#c06-brush);
 }
-body[data-theme="c06"] .lb-n { opacity: 0; }
-body[data-theme="c06"] .lboard.is-go .lb-o { animation: lb-off .32s ease-in var(--d) both; }
-body[data-theme="c06"] .lboard.is-go .lb-n { animation: lb-on .42s cubic-bezier(.2, .9, .3, 1.2) var(--d2) both; }
-body[data-theme="c06"] .lboard.is-done .lb-o { display: none; }
-body[data-theme="c06"] .lboard.is-done .lb-n { opacity: 1; }
-@keyframes lb-off { to { opacity: 0; transform: translate(.12em, -.7em) rotate(calc(var(--r) * 3)); } }
-@keyframes lb-on { 0% { opacity: 0; transform: translateY(-.8em) rotate(calc(var(--r) * -3)); } 55% { opacity: 1; } 100% { opacity: 1; transform: rotate(calc(var(--r) * .12)); } }
+/* the doorway: plywood frame, a warm room inside, two doors */
+body[data-theme="c06"] .club-doorway {
+  position: relative; height: clamp(24rem, 66vh, 38rem); perspective: 1400px;
+  padding: clamp(10px, 1.6vw, 18px); border-radius: 3px;
+  background: url("../img/plywood.jpg?v=1") 0 0 / 512px 256px, #D6B07C;
+  box-shadow: inset 0 0 0 1px rgba(90, 55, 20, .5), 0 40px 60px -30px rgba(40, 20, 0, .6);
+}
+body[data-theme="c06"] .club-inside {
+  position: absolute; inset: clamp(10px, 1.6vw, 18px); overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  padding: 3rem clamp(1.2rem, 6vw, 5rem) 2rem;
+  background:
+    radial-gradient(60% 55% at 50% 18%, rgba(255, 214, 150, .55), transparent 70%),
+    radial-gradient(120% 90% at 50% 40%, transparent 40%, rgba(20, 10, 2, .7)),
+    linear-gradient(rgba(60, 34, 14, .72), rgba(40, 22, 8, .86)),
+    url("../img/plywood.jpg?v=1") 0 0 / 512px 256px, #4A2E16;
+}
+body[data-theme="c06"] .club-lamp {
+  position: absolute; top: 0; left: 50%; width: clamp(4.5rem, 9vw, 7rem); height: clamp(2.6rem, 5vw, 3.8rem); transform: translateX(-50%);
+  background: linear-gradient(rgba(255, 236, 200, .25), rgba(255, 236, 200, 0)), url("../img/cardboard.jpg?v=1") 0 0 / 384px 384px;
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+  box-shadow: 0 0 0 transparent;
+}
+body[data-theme="c06"] .club-lamp::after {
+  content: ""; position: absolute; left: 10%; right: 10%; bottom: 0; height: 30%;
+  background: radial-gradient(closest-side, #FFF3D6, rgba(255, 220, 160, 0)); 
+}
+body[data-theme="c06"] .club-inside h1 { margin: 0; }
+body[data-theme="c06"] .club-inside h1, body[data-theme="c06"] .club-inside .ch-tagline { opacity: var(--reveal, 1); }
+body[data-theme="c06"] .club-inside .ch-question {
+  font: 800 clamp(2.2rem, 6vw, 5rem)/1 var(--brand); letter-spacing: -.02em; text-transform: uppercase;
+  color: #FFF4E0; filter: url(#c06-brush); text-shadow: 0 0 30px rgba(255, 200, 120, .25);
+}
+body[data-theme="c06"] .club-inside .ch-tagline { color: #F2E3C8; margin-top: 1.2rem; }
+/* the doors */
+body[data-theme="c06"] .club-door {
+  position: absolute; top: clamp(10px, 1.6vw, 18px); bottom: clamp(10px, 1.6vw, 18px); width: calc(50% - clamp(10px, 1.6vw, 18px));
+  z-index: 2; transform-style: preserve-3d; will-change: transform;
+  padding: clamp(6px, 1vw, 11px);
+  background: url("../img/plywood.jpg?v=1") 0 0 / 512px 256px, #D6B07C;
+  box-shadow: inset 0 0 0 1px rgba(90, 55, 20, .55), 0 0 30px rgba(0, 0, 0, .25);
+}
+body[data-theme="c06"] .club-door-l { left: clamp(10px, 1.6vw, 18px); transform-origin: left center; transform: rotateY(-14deg); }
+body[data-theme="c06"] .club-door-r { right: clamp(10px, 1.6vw, 18px); transform-origin: right center; transform: rotateY(14deg); }
+body[data-theme="c06"] .club-panel {
+  position: relative; height: 100%; overflow: hidden;
+  background: url("../img/cardboard.jpg?v=1") 0 0 / 384px 384px, #B98A58;
+  box-shadow: inset 0 0 0 1px rgba(60, 35, 10, .35);
+}
+body[data-theme="c06"] .club-paint { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+body[data-theme="c06"] .club-tape {
+  position: absolute; width: 3.6rem; height: 1.1rem; background: rgba(236, 224, 194, .82); box-shadow: 0 1px 2px rgba(0, 0, 0, .2);
+  clip-path: polygon(3% 0, 97% 0, 100% 30%, 96% 60%, 100% 100%, 3% 100%, 0 70%, 4% 40%);
+}
+body[data-theme="c06"] .club-door-l .t1 { left: 8%; top: 18%; transform: rotate(-14deg); }
+body[data-theme="c06"] .club-door-l .t2 { right: 12%; bottom: 22%; transform: rotate(8deg); }
+body[data-theme="c06"] .club-door-r .t1 { right: 10%; top: 12%; transform: rotate(12deg); }
+body[data-theme="c06"] .club-door-r .t2 { left: 14%; bottom: 30%; transform: rotate(-6deg); }
+body[data-theme="c06"] .club-handle {
+  position: absolute; top: 50%; width: .55rem; height: 3.6rem; border-radius: 4px; transform: translateY(-50%);
+  background: linear-gradient(90deg, #2A2A2A, #4A4A4A 45%, #1A1A1A); box-shadow: 2px 3px 4px rgba(0, 0, 0, .4);
+}
+body[data-theme="c06"] .club-door-l .club-handle { right: 8%; }
+body[data-theme="c06"] .club-door-r .club-handle { left: 8%; }
 
-/* the movements: plain white cards on the dark room, black ink */
+/* the movements: cream boards taped up on the concrete */
 body[data-theme="c06"] .step.movement, body[data-theme="c06"] .show-tell {
-  --ink: #080808; --muted: #424039; --rule: #D1D0CE; --accent: #080808; --panel: #FFFFFF; --focus: #080808;
-  color: var(--ink); background: #FFFFFF; border: 0; border-radius: 14px; position: relative;
-  box-shadow: 0 30px 50px -30px rgba(0, 0, 0, .9);
+  --ink: #080808; --muted: #424039; --rule: #D8CFBE; --accent: #00225A; --panel: #FBF6EC; --focus: #00225A;
+  position: relative; color: var(--ink); background: #FBF6EC; border: 0; border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .15), 0 26px 40px -26px rgba(40, 20, 0, .55);
 }
-body[data-theme="c06"] .step.movement { padding: clamp(1.8rem, 4vw, 3rem) clamp(1.4rem, 4vw, 3.2rem) clamp(1.2rem, 3vw, 2.2rem); margin: 2.2rem 0 1.4rem; }
+body[data-theme="c06"] .step.movement { padding: clamp(2rem, 4vw, 3rem) clamp(1.4rem, 4vw, 3.2rem) clamp(1.2rem, 3vw, 2.2rem); margin: 2.6rem 0 1.4rem; }
+body[data-theme="c06"] .step.movement::before, body[data-theme="c06"] .step.movement::after {
+  content: ""; position: absolute; top: -.7rem; width: 5rem; height: 1.3rem; background: rgba(236, 224, 194, .85); box-shadow: 0 1px 2px rgba(0, 0, 0, .2);
+  clip-path: polygon(3% 0, 97% 0, 100% 30%, 96% 60%, 100% 100%, 3% 100%, 0 70%, 4% 40%);
+}
+body[data-theme="c06"] .step.movement::before { left: 1.4rem; transform: rotate(-4deg); }
+body[data-theme="c06"] .step.movement::after { right: 1.4rem; transform: rotate(5deg); }
 body[data-theme="c06"] .step.movement .step-num {
   width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; padding: 0; border: 0;
-  background: #080808; color: #FFFFFF; font: 700 1.05rem/1 var(--brand); letter-spacing: 0;
+  background: #00225A; color: #FFFFFF; font: 700 1.05rem/1 var(--brand); letter-spacing: 0;
 }
-body[data-theme="c06"] .step.movement h2 { font-weight: 700; text-transform: uppercase; letter-spacing: 0; font-size: clamp(1.45rem, 3.2vw, 2.3rem); }
-body[data-theme="c06"] .movement .pull { display: inline-block; background: #080808; color: #FFFFFF; padding: .55rem 1rem; font-style: normal; font-weight: 700; }
-body[data-theme="c06"] .movement blockquote.pull { display: block; border-left: 0; padding: .8rem 1.1rem; border-radius: 10px; }
-body[data-theme="c06"] .decree { background: #F3F3F2; border: 1px solid var(--rule); padding: .8rem .8rem .3rem; }
-body[data-theme="c06"] .show-tell { padding: 1.5rem 1.6rem; }
-body[data-theme="c06"] .screen-free { background: #1C1B19; border: 1px solid #424039; border-radius: 10px; }
-body[data-theme="c06"] .btn-next { border: 2px solid #FFFFFF; border-radius: 999px; background: transparent; color: #FFFFFF; font-weight: 700; }
-body[data-theme="c06"] .btn-next:hover { background: #FFFFFF; color: #080808; }
+body[data-theme="c06"] .step.movement h2 { font-weight: 800; text-transform: uppercase; letter-spacing: 0; font-size: clamp(1.45rem, 3.2vw, 2.3rem); }
+body[data-theme="c06"] .movement .pull { display: inline-block; background: #00225A; color: #FFFFFF; padding: .55rem 1rem; font-style: normal; font-weight: 700; }
+body[data-theme="c06"] .movement blockquote.pull { display: block; border-left: 0; background: #EE7C2D; color: #080808; padding: .8rem 1.1rem; border-radius: 6px; }
+body[data-theme="c06"] .decree { background: #FFFFFF; border: 1px solid var(--rule); padding: .8rem .8rem .3rem; }
+body[data-theme="c06"] .show-tell { background: #EE7C2D; padding: 1.5rem 1.6rem; }
+body[data-theme="c06"] .screen-free { background: #FBF6EC; border: 2px solid #00225A; border-radius: 6px; }
+body[data-theme="c06"] .btn-next { border: 2px solid #00225A; border-radius: 999px; background: #FBF6EC; color: #00225A; font-weight: 700; }
 
-@media (prefers-reduced-motion: reduce) {
-  body[data-theme="c06"] .lboard .lb-o { display: none; }
-  body[data-theme="c06"] .lboard .lb-n { opacity: 1; animation: none; }
+@media (max-width: 560px) {
+  body[data-theme="c06"] .club-doorway { height: clamp(22rem, 70vh, 30rem); }
+  body[data-theme="c06"] .club-inside { padding: 2.6rem 1rem 1.4rem; }
+  body[data-theme="c06"] .club-tape { width: 2.6rem; height: .9rem; }
 }
 @media print {
-  body[data-theme="c06"] .lboard { display: none !important; }
-  body[data-theme="c06"] .lb-head .ch-question { position: static !important; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; white-space: normal; }
-  body[data-theme="c06"] .ch-head.lb-head { text-align: left; }
-  body[data-theme="c06"] .lb-head .ch-meta { justify-content: flex-start; }
+  body[data-theme="c06"] .club-sign, body[data-theme="c06"] .club-door, body[data-theme="c06"] .club-lamp, body[data-theme="c06"] .club-front::before,
+  body[data-theme="c06"] .step.movement::before, body[data-theme="c06"] .step.movement::after { display: none !important; }
+  body[data-theme="c06"] .club-doorway { height: auto; padding: 0; background: none; box-shadow: none; perspective: none; }
+  body[data-theme="c06"] .club-inside { position: static; background: none; padding: 0; text-align: left; align-items: flex-start; }
+  body[data-theme="c06"] .club-inside .ch-title { position: static !important; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; white-space: normal; }
+  body[data-theme="c06"] .club-inside .ch-question, body[data-theme="c06"] .club-inside .ch-tagline { color: #080808; filter: none; text-shadow: none; }
+  body[data-theme="c06"] .club-inside h1, body[data-theme="c06"] .club-inside .ch-tagline { opacity: 1 !important; }
   body[data-theme="c06"] .step.movement, body[data-theme="c06"] .show-tell { box-shadow: none; }
 }
 

@@ -84,35 +84,55 @@
           </div>`);
       }
       if (def.id === '06') {
-        /* 06 opens on a felt letter board. It spells an ordinary rule, then its letters come off one by one
-           and are put back as the question: rules are only letters someone arranged. The board is decorative
-           (aria-hidden); the question stays in the h1 for screen readers. Motion off: the finished question. */
+        /* 06 opens on a hand-built clubhouse: a hand-lettered cardboard sign over two painted cardboard doors in
+           plywood frames. The doors start just ajar, light spilling through, and swing open as you scroll to show
+           the question painted on the back wall inside. The sign and doors are decorative (aria-hidden); the h1
+           keeps the title and question for screen readers. Motion off: the doors are already open. */
         const head = S.$(root, '.ch-head');
-        head.classList.add('lb-head');
-        S.$(head, '.ch-question').classList.add('sr-only');
-        const COLS = 13;
-        const OLD = ['NO TALKING', 'IN THE', 'ELEVATOR'];
-        const NEW = ['WHAT EXISTS', "THAT DOESN'T", 'HAVE TO?'];
-        const lay = (l) => { const pad = Math.floor((COLS - l.length) / 2); return Array.from({ length: COLS }, (_, i) => (l[i - pad] || ' ').trim()); };
-        const oldRows = OLD.map(lay), newRows = NEW.map(lay);
-        // letters come off in a loose, hand-picked order, then go back on in reading order
-        const offOrder = [];
-        oldRows.forEach((r, y) => r.forEach((c, x) => { if (c) offOrder.push(y * COLS + x); }));
-        offOrder.sort((p, q) => ((p * 7) % 11) - ((q * 7) % 11));
-        let k = 0;
-        const OUT = 70, HOLD = 260, IN = 85;
-        const inBase = offOrder.length * OUT + HOLD;
-        const rows = newRows.map((r, y) => `<div class="lb-row">${r.map((c, x) => {
-          const i = y * COLS + x, o = oldRows[y][x];
-          const dOut = offOrder.indexOf(i) * OUT;
-          const dIn = c ? inBase + (k++) * IN : 0;
-          const tilt = ((i * 37) % 9) - 4;
-          return `<span class="lb-slot" style="--d:${dOut}ms;--d2:${dIn}ms;--r:${tilt}deg">${o ? `<b class="lb-o">${S.esc(o)}</b>` : ''}${c ? `<b class="lb-n">${S.esc(c)}</b>` : ''}</span>`;
-        }).join('')}</div>`).join('');
-        S.$(head, 'h1').insertAdjacentHTML('afterend', `<div class="lboard" aria-hidden="true"><div class="lb-felt">${rows}</div></div>`);
-        const board = S.$(head, '.lboard');
-        if (S.reducedMotion()) board.classList.add('is-done');
-        else setTimeout(() => { if (board.isConnected) board.classList.add('is-go'); }, 1600);
+        head.classList.add('club');
+        const h1 = S.$(head, 'h1');
+        S.$(h1, '.ch-title').classList.add('sr-only');
+        const tagline = S.$(head, '.ch-tagline');
+        // painted shapes, in the clubhouse's manner: big half-circles and arcs in three colours on cream
+        const RED = '#C8332B', ORANGE = '#EE7C2D', NAVY = '#00225A', CREAM = '#F2E8D5';
+        const paint = (shapes) => `<svg class="club-paint" viewBox="0 0 200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g filter="url(#c06-paint)">${shapes}</g></svg>`;
+        const doorL = paint(`<rect width="200" height="400" fill="${CREAM}"/><path d="M0 0h200v150A150 150 0 0 1 50 0z" fill="${NAVY}"/><path d="M0 150h120a120 120 0 0 1-120 120z" fill="${ORANGE}"/><path d="M0 270h200v130H0z" fill="${RED}"/><path d="M200 400V250a90 90 0 0 0-90 90v60z" fill="${ORANGE}"/>`);
+        const doorR = paint(`<rect width="200" height="400" fill="${ORANGE}"/><path d="M200 0v260A170 170 0 0 1 30 90V0z" fill="${RED}"/><circle cx="60" cy="300" r="70" fill="${CREAM}"/><path d="M0 400v-60a60 60 0 0 1 60 60z" fill="${NAVY}"/><path d="M200 330v70h-70a70 70 0 0 1 70-70z" fill="${CREAM}"/>`);
+        const door = (side, art) => `<div class="club-door club-door-${side}" aria-hidden="true"><div class="club-panel">${art}<span class="club-tape t1"></span><span class="club-tape t2"></span><span class="club-handle"></span></div></div>`;
+        const front = document.createElement('div');
+        front.className = 'club-front';
+        front.innerHTML = `
+          <svg class="club-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+            <filter id="c06-brush" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.08" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
+            <filter id="c06-paint" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.35 0.02" numOctaves="2" seed="2" result="b"/><feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.55 1.2" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+          </defs></svg>
+          <div class="club-sign" aria-hidden="true"><span>Who made the rules?</span></div>
+          <div class="club-doorway">
+            <div class="club-inside"><span class="club-lamp" aria-hidden="true"></span></div>
+            ${door('l', doorL)}${door('r', doorR)}
+          </div>`;
+        h1.replaceWith(front);
+        S.$(front, '.club-inside').appendChild(h1);
+        if (tagline) S.$(front, '.club-inside').appendChild(tagline);
+        const L = S.$(front, '.club-door-l'), R = S.$(front, '.club-door-r');
+        const inside = S.$(front, '.club-inside');
+        const set = (p) => { const a = (14 + 94 * p).toFixed(1); L.style.transform = `rotateY(${-a}deg)`; R.style.transform = `rotateY(${a}deg)`; inside.style.setProperty('--reveal', Math.min(1, Math.max(0, (p - .12) * 2.2)).toFixed(3)); }; // the lettering inside comes up as the doors open
+        if (S.reducedMotion()) set(1);
+        else {
+          let ticking = false;
+          const onScroll = () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+              ticking = false;
+              if (!head.isConnected) { window.removeEventListener('scroll', onScroll); return; }
+              const p = Math.max(0, Math.min(1, window.scrollY / (head.offsetHeight * 0.45)));
+              set(p * p * (3 - 2 * p));
+            });
+          };
+          window.addEventListener('scroll', onScroll, { passive: true });
+          onScroll();
+        }
       }
       const save = () => store.save();
       const updateSteps = S.bindSteps(root, st, save);

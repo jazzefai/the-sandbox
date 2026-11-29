@@ -114,6 +114,13 @@
         h1.replaceWith(front);
         S.$(front, '.club-inside').appendChild(h1);
         if (tagline) S.$(front, '.club-inside').appendChild(tagline);
+        // inside: each board gets one painted shape in a corner, in the doors' colours
+        const ACCENTS = [`<path d="M200 0v200A200 200 0 0 1 0 0z" fill="${NAVY}"/>`, `<path d="M200 200H0A200 200 0 0 1 200 0z" fill="${RED}"/>`, `<path d="M0 200V0a200 200 0 0 1 200 200z" fill="${ORANGE}"/>`];
+        S.$$(root, '.step.movement').forEach((st, i) => st.insertAdjacentHTML('afterbegin', `<svg class="club-accent" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g filter="url(#c06-paint)">${ACCENTS[i % 3]}</g></svg>`));
+        // the show-and-tell happens on the clubhouse's little stage (curtains, backdrop and star are decorative)
+        const tell = S.$(root, '[data-showtell]');
+        tell.insertAdjacentHTML('beforebegin', '<div class="club-stage"><span class="club-curtain" aria-hidden="true"></span><div class="club-backdrop"><span class="club-star" aria-hidden="true"></span></div><span class="club-curtain" aria-hidden="true"></span></div>');
+        S.$(root, '.club-backdrop').appendChild(tell);
         const L = S.$(front, '.club-door-l'), R = S.$(front, '.club-door-r');
         const inside = S.$(front, '.club-inside');
         const set = (p) => { const a = (14 + 94 * p).toFixed(1); L.style.transform = `rotateY(${-a}deg)`; R.style.transform = `rotateY(${a}deg)`; inside.style.setProperty('--reveal', Math.min(1, Math.max(0, (p - .12) * 2.2)).toFixed(3)); }; // the lettering inside comes up as the doors open

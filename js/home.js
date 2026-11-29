@@ -10,12 +10,15 @@
   };
 
   S.views.home = function (root) {
+    // trial entrance: a clubhouse of wooden blocks over the index (?entrance=blocks, see js/blocks.js)
+    const trial = S.blockHouse && new URLSearchParams(location.search).get('entrance') === 'blocks';
     root.innerHTML = `
       <section class="home">
         <header class="masthead">
           <h1 tabindex="-1">The Sandbox</h1>
           <p class="mast-sub">Arcade AI Challenges</p>
         </header>
+        ${trial ? '<div class="blockhouse"></div>' : ''}
         <div class="home-intro">
           <p>What are you curious about?</p>
           <p>Some challenges use an AI tool. Others use nothing but your imagination. Enter any of them, in any order, alone or with someone. Leave whenever you like.</p>
@@ -50,6 +53,7 @@
           · <a href="#/facilitator" class="facil-link">For facilitators</a></p>
         </footer>
       </section>`;
+    if (trial) S.blockHouse(S.$(root, '.blockhouse'));
     S.$(root, '[data-clearall]').addEventListener('click', () => {
       if (!window.confirm('Clear everything the Sandbox saved on this device, for all six challenges and the Discovery Exchange? This cannot be undone.')) return;
       S.clearAll();

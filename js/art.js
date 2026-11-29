@@ -154,45 +154,97 @@
         ${dimH(36, 84, 236, 'W')}
         ${callout(108, 54, 56, 128, '30')}${callout(172, 150, 248, 176, '32')}`);
     },
+    /* 06's three peculiar worlds, made the way a cardboard-box clubhouse would make them: cardboard and
+       construction-paper cut-outs, paper-fastener puppets with googly eyes, crayon, masking tape, pipe cleaners.
+       Each picture carries its own filters (ids made unique) so it also works on the printable page. */
     classroom() {
-      const person = (x, y, s, body, head) => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-34" r="11" fill="${head}"/><rect x="-14" y="-22" width="28" height="34" rx="12" fill="${body}"/></g>`;
-      const desk = (x) => `<rect x="${x - 24}" y="214" width="48" height="6" fill="#7A5A3A"/><rect x="${x - 20}" y="220" width="4" height="22" fill="#7A5A3A"/><rect x="${x + 16}" y="220" width="4" height="22" fill="#7A5A3A"/>`;
-      return svg('Illustration: adults squeezed into small desks in a colorful elementary classroom while a child stands at the blackboard', '0 0 400 280', `
-        <rect width="400" height="280" fill="#F6E7C8"/>
-        <rect x="0" y="242" width="400" height="38" fill="#D9B98A"/>
-        <rect x="70" y="34" width="260" height="110" fill="#24443A" stroke="#8A5A2B" stroke-width="8"/>
-        <text x="96" y="76" font-family="Sandbox Circular, CircularXX, Circular Std, Avenir Next, Segoe UI, sans-serif" font-size="17" fill="#F1EFE6">Question 1:</text>
-        <text x="96" y="104" font-family="Sandbox Circular, CircularXX, Circular Std, Avenir Next, Segoe UI, sans-serif" font-size="17" fill="#F1EFE6">Why should I learn from you?</text>
-        <rect x="14" y="40" width="40" height="40" fill="#E85D4A"/><rect x="346" y="40" width="40" height="40" fill="#3F7CD9"/><rect x="346" y="90" width="40" height="40" fill="#F2B632"/>
-        ${person(300, 196, 0.85, '#E85D4A', '#8C5B3E')}
-        ${desk(84)}${desk(200)}${desk(316)}
-        ${person(84, 224, 1.25, '#3F7CD9', '#D9A77F')}${person(200, 224, 1.25, '#6B4E8C', '#5C3B2A')}${person(316, 224, 1.25, '#2F8F6B', '#E7C4A0')}`);
+      const k = craftKit();
+      return svg('Illustration in cut paper and cardboard: three grown-ups squeezed into tiny desks while a child standing on a box with a clipboard points at the blackboard, which asks "Why should I learn from you?"', '0 0 400 280', `${k.defs}
+        ${k.cut('M-6 -6h412v292H-6z', CRAFT.cream)}${k.cut('M-6 238h412v48H-6z', '')}
+        ${k.cut('M150 26h214v108H150z', CRAFT.navy)}${k.tape(140, 20, 30, 10, -30)}${k.tape(346, 20, 30, 10, 28)}
+        <g filter="url(#${k.id}-crayon)" fill="${CRAFT.cream}" font-family="Sandbox Circular, CircularXX, Circular Std, Avenir Next, Segoe UI, sans-serif" font-weight="700">
+          <text x="170" y="64" font-size="19">Why should I</text><text x="170" y="92" font-size="19">learn from you?</text>
+          <path d="M172 108c30-4 70 4 110-2" fill="none" stroke="${CRAFT.cream}" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        ${k.cut('M84 196h52v44H84z', '')}
+        ${k.doll(110, 196, 0.74, { body: CRAFT.red, armL: 30, armR: -128, hair: CRAFT.orange, hold: 'clip' })}
+        ${[[200, CRAFT.orange, CRAFT.navy], [268, CRAFT.navy, CRAFT.charcoal], [336, CRAFT.stone, CRAFT.red]].map(([x, b, h]) => `
+          ${k.doll(x, 262, 1.02, { body: b, armL: 20, armR: -20, hair: h, legs: false })}
+          ${k.paper(`M${x - 22} 236a10 10 0 0 1 20 0zM${x + 2} 236a10 10 0 0 1 20 0z`, b)}
+          ${k.cut(`M${x - 26} 238h52v26h-52z`, CRAFT.red)}${k.cut(`M${x - 22} 264h6v14h-6zM${x + 16} 264h6v14h-6z`, '')}`).join('')}`);
     },
     restaurant() {
-      const letter = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-18" y="-12" width="36" height="24" fill="#FBF7EE" stroke="#8C7A5E"/><path d="M-12 -4h24M-12 2h18M-12 8h20" stroke="#2B47B8" stroke-width="1.5"/></g>`;
-      return svg('Illustration: an elegant restaurant table where diners exchange handwritten letters instead of plates', '0 0 400 280', `
-        <rect width="400" height="280" fill="#2A1E1E"/>
-        <ellipse cx="200" cy="176" rx="170" ry="56" fill="#F3EEE3"/>
-        <ellipse cx="200" cy="170" rx="170" ry="56" fill="#FBF7EE"/>
-        <circle cx="70" cy="110" r="22" fill="#C99A72"/><rect x="40" y="132" width="60" height="70" rx="26" fill="#3B5E8C"/>
-        <circle cx="330" cy="110" r="22" fill="#6E4A33"/><rect x="300" y="132" width="60" height="70" rx="26" fill="#8C3B4A"/>
-        ${letter(150, 160, -10)}${letter(250, 166, 12)}${letter(200, 186, -3)}
-        <rect x="194" y="112" width="12" height="40" fill="#F3EEE3"/><path d="M200 98c6 6 6 12 0 14-6-2-6-8 0-14z" fill="#F2B632"/>
-        <rect x="168" y="214" width="64" height="40" fill="#1B1414" stroke="#C9A45C"/>
-        <text x="200" y="230" text-anchor="middle" font-family="Sandbox Circular, CircularXX, Circular Std, Avenir Next, Segoe UI, sans-serif" font-size="9" fill="#C9A45C">MENU</text>
-        <text x="200" y="244" text-anchor="middle" font-family="Sandbox Circular, CircularXX, Circular Std, Avenir Next, Segoe UI, sans-serif" font-size="7" fill="#F3EEE3">conversations</text>`);
+      const k = craftKit();
+      const bubble = (x, y, w, col, marks) => `${k.paper(`M${x - w} ${y - 18}q0-14 14-14h${2 * w - 28}q14 0 14 14v16q0 14-14 14h${-(w - 6)}l-12 14 2-14h${-(w - 22)}q-14 0-14-14z`, col)}<g filter="url(#${k.id}-crayon)" fill="none" stroke="${CRAFT.navy}" stroke-width="5" stroke-linecap="round">${marks}</g>`;
+      return svg('Illustration in cut paper and cardboard: two puppet diners at a table with a pinking-sheared paper tablecloth; on their paper plates are speech bubbles instead of food, and a folded menu card shows a speech bubble', '0 0 400 280', `${k.defs}
+        ${k.cut('M-6 -6h412v292H-6z', CRAFT.navy)}
+        <path d="M-6 30q100 34 206 6t206 4" fill="none" stroke="${CRAFT.stone}" stroke-width="2"/>
+        ${[30, 80, 130, 180, 230, 280, 330, 380].map((x, i) => k.paper(`M${x} ${36 + 10 * Math.sin(x / 60)}a9 11 0 1 0 0.1 0z`, i % 2 ? CRAFT.orange : CRAFT.cream)).join('')}
+        ${k.cut('M-6 248h412v38H-6z', '')}
+        ${k.doll(70, 226, 1.05, { body: CRAFT.red, armL: 10, armR: -62, hair: CRAFT.charcoal, legs: false })}
+        ${k.doll(330, 226, 1.05, { body: CRAFT.orange, armL: 62, armR: -10, hair: CRAFT.red, legs: false })}
+        ${k.cut('M50 178h300v12H50z', '')}
+        ${k.paper(`M50 186h300v44${'l-10-8-10 8'.repeat(15)}z`, CRAFT.cream)}
+        <ellipse cx="132" cy="180" rx="34" ry="7" fill="#FFFDF8" stroke="${CRAFT.stone}" stroke-width="2" stroke-dasharray="3 2"/>
+        <ellipse cx="268" cy="180" rx="34" ry="7" fill="#FFFDF8" stroke="${CRAFT.stone}" stroke-width="2" stroke-dasharray="3 2"/>
+        ${bubble(132, 140, 40, '#FFFDF8', '<path d="M108 128c8-6 14 6 22 0s14 6 22 0M108 142c8-6 14 6 22 0"/>')}
+        ${bubble(268, 124, 36, CRAFT.orange, '<path d="M258 118q0-10 10-10t10 10q0 6-10 9v5"/><circle cx="268" cy="140" r="1.5"/>')}
+        ${k.cut('M178 178l22-38 22 38z', CRAFT.red)}${k.paper('M190 150h20v12h-12l-6 6v-6h-2z', '#FFFDF8')}`);
     },
     birthday() {
-      const gift = (x, y, col) => `<g transform="translate(${x} ${y})"><rect x="-14" y="-14" width="28" height="28" fill="${col}"/><path d="M0 -14v28M-14 0h28" stroke="#FBF7EE" stroke-width="3"/></g>`;
-      return svg('Illustration: a birthday cake with lit candles at a sophisticated dinner party, with presents travelling outward from the person celebrating', '0 0 400 280', `
-        <rect width="400" height="280" fill="#1D2433"/>
-        <rect x="0" y="200" width="400" height="80" fill="#2B3448"/>
-        <rect x="140" y="140" width="120" height="60" rx="4" fill="#F3E6D3"/>
-        <rect x="140" y="160" width="120" height="8" fill="#E85D4A"/>
-        ${[160, 180, 200, 220, 240].map((x) => `<rect x="${x - 2}" y="118" width="4" height="22" fill="#9FD8E8"/><path d="M${x} 106c5 5 5 10 0 12-5-2-5-7 0-12z" fill="#F2B632"/>`).join('')}
-        <circle cx="200" cy="232" r="0"/>
-        ${gift(70, 160, '#3F7CD9')}${gift(330, 160, '#2F8F6B')}${gift(110, 228, '#B06AB3')}${gift(290, 228, '#F2B632')}
-        <path d="M150 170 L90 162M250 170 L310 162M160 196 L124 220M240 196 L276 220" stroke="#FBF7EE" stroke-width="1.5" stroke-dasharray="3 5" opacity=".7"/>`);
+      const k = craftKit();
+      const gift = (x, y, col, bow) => `${k.paper(`M${x - 18} ${y - 16}h36v32h-36z`, col)}<path d="M${x} ${y - 16}v32M${x - 18} ${y}h36" stroke="${bow}" stroke-width="4"/><path d="M${x} ${y - 16}c-14-14-18 0 0 0c14-14 18 0 0 0" fill="none" stroke="${bow}" stroke-width="5" filter="url(#${k.id}-fuzz)"/>`;
+      return svg('Illustration in cut paper and cardboard: a puppet in a party hat, beside a cardboard birthday cake with pipe-cleaner candles, hands wrapped presents out to two friends under paper bunting', '0 0 400 280', `${k.defs}
+        ${k.cut('M-6 -6h412v292H-6z', CRAFT.cream)}${k.cut('M-6 246h412v40H-6z', '')}
+        <path d="M-6 18q103 40 206 0t206 0" fill="none" stroke="${CRAFT.charcoal}" stroke-width="2"/>
+        ${[20, 60, 100, 140, 180, 220, 260, 300, 340, 380].map((x, i) => { const y = 18 + 40 * Math.sin(Math.PI * ((x + 6) % 206) / 206) * (x < 200 ? 1 : 1) * 0.5; return k.paper(`M${x - 14} ${y.toFixed(1)}h28l-14 26z`, [CRAFT.red, CRAFT.navy, CRAFT.orange][i % 3]); }).join('')}
+        ${k.doll(70, 248, 0.98, { body: CRAFT.orange, armL: 10, armR: -70, hair: CRAFT.navy })}
+        ${k.doll(330, 248, 0.98, { body: CRAFT.stone, armL: 70, armR: -10, hair: CRAFT.red })}
+        ${k.doll(200, 248, 1.0, { body: CRAFT.navy, armL: 84, armR: -84, hair: CRAFT.orange, hat: true })}
+        <g filter="url(#${k.id}-crayon)" fill="none" stroke="${CRAFT.charcoal}" stroke-width="2.5" stroke-linecap="round"><path d="M142 150l-12-4M142 162l-14 2M258 150l12-4M258 162l14 2"/></g>
+        ${gift(122, 160, CRAFT.red, CRAFT.cream)}${gift(278, 160, CRAFT.orange, CRAFT.navy)}
+        ${k.cut('M232 222h52v26h-52z', CRAFT.cream)}${k.cut('M240 206h36v18h-36z', CRAFT.red)}
+        <path d="M248 206v-14M258 206v-16M268 206v-14" stroke="${CRAFT.navy}" stroke-width="4" stroke-linecap="round" filter="url(#${k.id}-fuzz)"/>
+        ${k.paper('M248 192c-4-6 0-10 0-12 0 2 4 6 0 12zM258 190c-4-6 0-10 0-12 0 2 4 6 0 12zM268 192c-4-6 0-10 0-12 0 2 4 6 0 12z', CRAFT.orange)}`);
     }
   };
+
+  /* craft materials for the 06 pictures: cardboard, construction paper, crayon, pipe cleaner, masking tape,
+     googly eyes and paper fasteners; returns defs with ids unique to this picture */
+  const CRAFT = { red: '#C8332B', orange: '#EE7C2D', navy: '#00225A', cream: '#F2E8D5', charcoal: '#424039', stone: '#8B8A86', edge: '#8A6236' };
+  function craftKit() {
+    const id = `cr${++uid}`;
+    const defs = `<defs>
+      <pattern id="${id}-kr" patternUnits="userSpaceOnUse" width="200" height="200"><image href="img/cardboard.jpg?v=1" width="200" height="200"/></pattern>
+      <filter id="${id}-cut" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="turbulence" baseFrequency="0.12" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
+      <filter id="${id}-paint" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.6 0.04" numOctaves="2" seed="2" result="b"/><feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.55 1.25" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+      <filter id="${id}-crayon" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.6" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.6 0.35" numOctaves="1" seed="5" result="g"/><feColorMatrix in="g" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.45" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+      <filter id="${id}-fuzz" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
+      <radialGradient id="${id}-brass" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#F6E2A6"/><stop offset=".55" stop-color="#C4953F"/><stop offset="1" stop-color="#6E4E17"/></radialGradient>
+    </defs>`;
+    // cardboard, with poster paint over it that lets the brown show through; '' leaves it plain
+    const cut = (d, col) => `<g filter="url(#${id}-cut)"><path d="${d}" fill="url(#${id}-kr)" stroke="${CRAFT.edge}" stroke-width="2.4" stroke-linejoin="round"/>${col ? `<path d="${d}" fill="${col}" filter="url(#${id}-paint)"/>` : ''}</g>`;
+    // construction paper: flat colour, scissor-cut edge, a soft shadow
+    const paper = (d, col) => `<path d="${d}" fill="${col}" filter="url(#${id}-cut)" stroke="rgba(40,20,0,.25)" stroke-width="1"/>`;
+    const tape = (x, y, w, h, r) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="rgba(238,226,192,.85)" transform="rotate(${r} ${x + w / 2} ${y + h / 2})"/>`;
+    const brad = (x, y) => `<circle cx="${x}" cy="${y}" r="3" fill="url(#${id}-brass)" stroke="rgba(60,40,10,.6)" stroke-width=".6"/>`;
+    // a paper-fastener puppet standing with its feet at (x, y): cardboard head, googly eyes, crayon smile
+    const doll = (x, y, s, o) => {
+      const arm = (sx, a) => `<g transform="rotate(${a} ${sx} -78)">${paper(`M${sx - 4} -80h8v40h-8z`, o.body)}${paper(`M${sx - 5} -42a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z`, CRAFT.cream)}</g>`;
+      const hold = o.hold === 'clip' ? `<g transform="rotate(${o.armL} -14 -78)">${cut('M-30 -50h20v26h-20z', '')}${paper('M-28 -46h16v20h-16z', '#FFFDF8')}</g>` : '';
+      return `<g transform="translate(${x} ${y}) scale(${s})">
+        ${o.legs === false ? '' : `${paper('M-13 -32h8v32h-8zM5 -32h8v32h-8z', CRAFT.charcoal)}`}
+        ${arm(-14, o.armL)}${arm(14, o.armR)}${hold}
+        ${paper('M-16 -84h32l8 54h-48z', o.body)}
+        ${cut('M0 -118a17 17 0 1 1 0 34a17 17 0 1 1 0-34z', '')}
+        ${o.hair ? paper('M-17 -100c-2-16 8-22 17-22s20 6 17 22c-4-8-10-10-17-10s-13 2-17 10z', o.hair) : ''}
+        ${o.hat ? `${paper('M-12 -112l12-34 12 34z', CRAFT.red)}<path d="M-8 -122l16 0M-4 -133h8" stroke="${CRAFT.cream}" stroke-width="3"/>${paper('M-4 -150a4 4 0 1 0 8 0a4 4 0 1 0-8 0z', CRAFT.orange)}` : ''}
+        <circle cx="-6" cy="-102" r="5" fill="#FFF" stroke="#222" stroke-width=".8"/><circle cx="6" cy="-102" r="5" fill="#FFF" stroke="#222" stroke-width=".8"/>
+        <circle cx="-5" cy="-101" r="2.4" fill="#111"/><circle cx="7" cy="-103" r="2.4" fill="#111"/>
+        <path d="M-6 -93q6 5 12 0" fill="none" stroke="${CRAFT.charcoal}" stroke-width="2" stroke-linecap="round" filter="url(#${id}-crayon)"/>
+        ${brad(-14, -78)}${brad(14, -78)}
+      </g>`;
+    };
+    return { id, defs, cut, paper, tape, doll };
+  }
 })(window.Sandbox);

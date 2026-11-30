@@ -1,4 +1,4 @@
-/* 05 · an example impossible object, shown once the three movements are done: build your own clubhouse from wooden blocks with coloured acrylic windows,
+/* Discovery Exchange · the example invention (#/exchange/clubhouse), from 05: build your own clubhouse from wooden blocks with coloured acrylic windows,
    in the manner of the classic window blocks (style reference only; nothing from a found image is used).
    There is no blueprint. The blocks start in two loose piles in the shadows; drag any of them anywhere. A block you
    let go of falls until it lands on something, and if its weight hangs past what holds it up, it tips over and falls.
@@ -107,10 +107,25 @@
       <g class="bk-over"></g>
     </svg>`;
 
+  S.views['exchange/clubhouse'] = function (root) {
+    root.innerHTML = `
+      <article class="ex-club" aria-labelledby="exc-h">
+        <header class="ch-head">
+          <p class="ch-meta"><span class="ch-num">↔</span><span class="ch-medium">Discovery Exchange · For example</span></p>
+          <h1 id="exc-h" tabindex="-1"><span class="ch-title">An original invention</span>
+          <span class="ch-question">Build something with the blocks before I tell you what it turns into.</span></h1>
+          <p class="exc-from">from 05 · The Impossible Object</p>
+        </header>
+        <div class="blockhouse"></div>
+        <p class="exc-back"><a href="#/exchange">Back to the Discovery Exchange</a></p>
+      </article>`;
+    S.blockHouse(S.$(root, '.blockhouse'));
+  };
+
   S.blockHouse = function (host) {
     const store = S.store('blocks', { pos: null });
     host.innerHTML = `
-      <p class="bh-hint">Build something with the blocks before I tell you what it turns into. Drag them into the light, any way you like, and double-tap a block to turn it. Get all six coloured windows into the light.</p>
+      <p class="bh-hint">Drag the blocks into the light, any way you like, and double-tap a block to turn it. Get all six coloured windows into the light.</p>
       <div class="bh-stage">${sceneSVG()}<p class="bh-caption" aria-hidden="true"></p></div>
       <div class="bh-controls">
         <button type="button" class="bh-btn" data-bh="sample">Show me one way</button>

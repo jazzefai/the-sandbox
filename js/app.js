@@ -74,6 +74,8 @@
       if (path.indexOf('print') !== -1) return { key: path, theme: 'print', active: c ? id : '', title: 'Printable challenges · The Sandbox' };
       if (c) return { key: path, theme: 'c' + id, active: id, title: `${c.id} · ${c.title} · The Sandbox` };
       const names = { exchange: 'Discovery Exchange', facilitator: 'Facilitator notes', kit: 'Table-top kit' };
+      // the Exchange's example invention: its own dark page for the blocks, under the Exchange tab
+      if (path === 'exchange/clubhouse') return { key: path, theme: 'home', active: 'exchange', title: 'An original invention · Discovery Exchange · The Sandbox' };
       return { key: path, theme: path, active: path, title: (names[path] || 'The Sandbox') + ' · The Sandbox' };
     }
     return null;

@@ -68,9 +68,9 @@
 
     const $ = (sel) => S.$(root, sel);
     const card = $('[data-card]');
-    /* Until there's something of their own, the preview shows a worked example: the clubhouse at the end of 05,
-       which began as an answer to it. It steps aside as soon as they write anything. */
-    const HOME = 'https://jazzefai.github.io/the-sandbox/#/05';
+    /* Until there's something of their own, the preview shows a worked example: the clubhouse (#/exchange/clubhouse),
+       which began as an answer to 05. It steps aside as soon as they write anything. */
+    const HOME = 'https://jazzefai.github.io/the-sandbox/#/exchange/clubhouse';
     const SAMPLE = `
         <p class="ex-sample-tag">For example</p>
         <p class="ex-kind">${KINDS[2]}</p>
@@ -81,7 +81,7 @@
           ${qrFor(HOME)}
           <div>
             <p class="ex-scan">Scan to open on your phone, or follow the link:</p>
-            <p class="ex-link"><a href="${HOME}">${shortLink(HOME)}</a></p>
+            <p class="ex-link"><a href="#/exchange/clubhouse">${shortLink(HOME)}</a></p>
           </div>
         </div>
         <p class="ex-empty">Yours will appear here. Start anywhere on the left; every field is optional.</p>`;

@@ -1,4 +1,4 @@
-/* Discovery Exchange · the example invention (#/exchange/clubhouse), from 05: build your own clubhouse from wooden blocks with coloured acrylic windows,
+/* Discovery Exchange · the clubhouse card (#/exchange/clubhouse), from 05: build your own clubhouse from wooden blocks with coloured acrylic windows,
    in the manner of the classic window blocks (style reference only; nothing from a found image is used).
    There is no blueprint. The blocks start in two loose piles in the shadows; drag any of them anywhere. A block you
    let go of falls until it lands on something, and if its weight hangs past what holds it up, it tips over and falls.
@@ -111,7 +111,7 @@
     root.innerHTML = `
       <article class="ex-club" aria-labelledby="exc-h">
         <header class="ch-head">
-          <p class="ch-meta"><span class="ch-num">↔</span><span class="ch-medium">Discovery Exchange · For example</span></p>
+          <p class="ch-meta"><span class="ch-num">↔</span><span class="ch-medium">Discovery Exchange</span></p>
           <h1 id="exc-h" tabindex="-1"><span class="ch-title">An original invention</span>
           <span class="ch-question">Build something with the blocks before I tell you what it turns into.</span></h1>
           <p class="exc-from">from 05 · The Impossible Object</p>

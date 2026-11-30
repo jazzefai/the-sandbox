@@ -62,18 +62,20 @@
             <p class="prompt-hint" id="ex-show-msg" data-showmsg></p>
             <p><button type="button" class="btn btn-quiet" data-printcard>Print it</button>
                <button type="button" class="btn btn-quiet" data-clear>Start over</button></p>
-            <p class="ex-seeex" data-seeex><span>For example</span> <a href="#/exchange/clubhouse">An original invention, from 05 · The Impossible Object</a></p>
+            <section class="ex-shared" aria-labelledby="ex-shared-h">
+              <p class="hint" id="ex-shared-h">Already shared</p>
+              <div class="ex-card" data-shared></div>
+            </section>
           </div>
         </div>
       </article>`;
 
     const $ = (sel) => S.$(root, sel);
     const card = $('[data-card]');
-    /* Until there's something of their own, the preview shows a worked example: the clubhouse (#/exchange/clubhouse),
-       which began as an answer to 05. It steps aside as soon as they write anything. */
+    /* A card already in the Exchange, shown to everyone under the preview, the same as anyone's own:
+       the clubhouse (#/exchange/clubhouse), which began as an answer to 05. */
     const HOME = 'https://jazzefai.github.io/the-sandbox/#/exchange/clubhouse';
-    const SAMPLE = `
-        <p class="ex-sample-tag">For example</p>
+    const CLUB = `
         <p class="ex-kind">${KINDS[2]}</p>
         <p class="ex-title">The Clubhouse</p>
         <p class="ex-from">from 05 · The Impossible Object</p>
@@ -84,8 +86,8 @@
             <p class="ex-scan">Scan to open on your phone, or follow the link:</p>
             <p class="ex-link"><a href="#/exchange/clubhouse">${shortLink(HOME)}</a></p>
           </div>
-        </div>
-        <p class="ex-empty">Yours will appear here. Start anywhere on the left; every field is optional.</p>`;
+        </div>`;
+    $('[data-shared]').innerHTML = CLUB;
     function linkBlock(big) {
       return `
         <div class="ex-linkblock ${big ? 'is-big' : ''}">
@@ -106,9 +108,7 @@
         ${st.invite.trim() ? `<p class="ex-invite">${S.esc(st.invite.trim())}</p>` : ''}
         ${link() ? linkBlock() : ''}
         ${st.show.trim() ? `<p class="ex-body ex-note"><span class="ex-scan">Your note</span><br>${S.esc(st.show.trim())}</p>` : ''}` :
-        (started() ? '<p class="ex-empty">Start anywhere on the left. Every field is optional.</p>' : SAMPLE);
-      card.classList.toggle('is-sample', !started());
-      $('[data-seeex]').hidden = !started(); // once the sample card steps aside, the example stays one link away
+        `<p class="ex-empty">${started() ? 'Start anywhere on the left. Every field is optional.' : 'Yours will appear here. Start anywhere on the left; every field is optional.'}</p>`;
       const ready = hasContent() && linkOK();
       $('[data-show]').setAttribute('aria-disabled', ready ? 'false' : 'true');
       $('[data-showmsg]').textContent = !hasContent() ? 'Write something first.' : !linkOK() ? 'Fix the link (it should start with https://) or clear it.' : '';

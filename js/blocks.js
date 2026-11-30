@@ -112,7 +112,7 @@
   S.blockHouse = function (host) {
     const store = S.store('blocks', { pos: null });
     host.innerHTML = `
-      <p class="bh-hint">Drag the blocks into the light and build a clubhouse, any way you like. Double-tap a block to turn it. Each coloured window that stands in the light opens a challenge.</p>
+      <p class="bh-hint">Drag the blocks into the light and build anything you like. Double-tap a block to turn it. Each coloured window that stands in the light opens a challenge, or skip the blocks and pick one from the list below.</p>
       <div class="bh-stage">${sceneSVG()}<p class="bh-caption" aria-hidden="true"></p></div>
       <div class="bh-controls">
         <button type="button" class="bh-btn" data-bh="sample">Show me one way</button>

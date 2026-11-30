@@ -13,8 +13,8 @@
     root.innerHTML = `
       <section class="home">
         <header class="masthead">
-          <h1 tabindex="-1">AI Challenges</h1>
-          <p class="mast-sub">The Sandbox</p>
+          <h1 tabindex="-1">The Sandbox</h1>
+          <p class="mast-sub">AI Challenges</p>
         </header>
         <div class="home-intro">
           <p>What are you curious about?</p>

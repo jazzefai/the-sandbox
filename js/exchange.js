@@ -68,9 +68,9 @@
 
     const $ = (sel) => S.$(root, sel);
     const card = $('[data-card]');
-    /* Until there's something of their own, the preview shows a worked example: the clubhouse on the home page,
-       which began as an answer to 05. It steps aside as soon as they write anything. */
-    const HOME = 'https://jazzefai.github.io/the-sandbox/';
+    /* Until there's something of their own, the preview shows a worked example: the clubhouse at the end of 05,
+       which began as an answer to it. It steps aside as soon as they write anything. */
+    const HOME = 'https://jazzefai.github.io/the-sandbox/#/05';
     const SAMPLE = `
         <p class="ex-sample-tag">For example</p>
         <p class="ex-kind">${KINDS[2]}</p>

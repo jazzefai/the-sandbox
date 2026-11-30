@@ -10,8 +10,6 @@
   };
 
   S.views.home = function (root) {
-    // the entrance: a clubhouse you build from wooden blocks, over the index (see js/blocks.js)
-    const blocks = !!S.blockHouse;
     root.innerHTML = `
       <section class="home">
         <header class="masthead">
@@ -22,7 +20,6 @@
           <p>What are you curious about?</p>
           <p>Some challenges use an AI tool. Others use nothing but your imagination. Enter any of them, in any order, alone or with someone. Leave whenever you like.</p>
         </div>
-        ${blocks ? '<div class="blockhouse"></div>' : ''}
         <ol class="index" aria-label="The six challenges">
           ${S.CHALLENGES.map((c) => `
             <li class="index-row" data-inv="${c.id}">
@@ -53,7 +50,6 @@
           · <a href="#/facilitator" class="facil-link">For facilitators</a></p>
         </footer>
       </section>`;
-    if (blocks) S.blockHouse(S.$(root, '.blockhouse'));
     S.$(root, '[data-clearall]').addEventListener('click', () => {
       if (!window.confirm('Clear everything the Sandbox saved on this device, for all six challenges and the Discovery Exchange? This cannot be undone.')) return;
       S.clearAll();

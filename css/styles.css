@@ -2027,3 +2027,8 @@ body[data-theme="exchange"] .ex-card { position: relative; border: 0; box-shadow
   .bk-sign { animation: none; }
 }
 @media print { .blockhouse { display: none; } }
+
+/* 05 · the clubhouse example, after the show-and-tell */
+.c5-example { margin: 3rem 0 0; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, .25); }
+.c5-example[hidden] { display: none; }
+.c5-ex-h { font: 500 .78rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: #FFFFFF; margin: 0 0 1rem; }

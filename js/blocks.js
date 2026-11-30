@@ -1,16 +1,14 @@
-/* Home · the entrance: build your own clubhouse from wooden blocks with coloured acrylic windows,
+/* 05 · an example impossible object, shown once the three movements are done: build your own clubhouse from wooden blocks with coloured acrylic windows,
    in the manner of the classic window blocks (style reference only; nothing from a found image is used).
    There is no blueprint. The blocks start in two loose piles in the shadows; drag any of them anywhere. A block you
    let go of falls until it lands on something, and if its weight hangs past what holds it up, it tips over and falls.
-   Double-tap a block to turn it. Six blocks carry a coloured window, one per challenge: a window that stands in the
-   light opens its challenge. "Show me one way" builds a sample the way a friend might, then the blocks are yours again.
+   Double-tap a block to turn it. Six blocks carry a coloured window. "Show me one way" builds a sample the way a friend might, then the blocks are yours again.
    Your build is saved in this browser. Keyboard: Tab to a block, Enter to pick it up, arrows to move, R to turn,
    Enter to set it down, Escape to put it back. Motion off: everything still works, it just happens instantly.
    When all six windows stand in the light, the blocks become a clubhouse in the shape you built, painted like the
    cardboard clubhouse at the door of 06 (cream card, big red, orange and navy half-circles, a hand-lettered sign),
-   and its windows are the way into the challenges. "Back to the blocks" turns it back. A saved build that is
-   already a clubhouse opens as one. The six challenges stay in the list below at all times; building never
-   blocks the way in. */
+   and that is the reveal: the hint never says what the blocks turn into. "Back to the blocks" turns it back.
+   A saved build that is already a clubhouse opens as one. */
 (function (S) {
   'use strict';
   const GROUND = 380, WORLD = 700, TOP = 96, LIGHT = [215, 485];
@@ -112,7 +110,7 @@
   S.blockHouse = function (host) {
     const store = S.store('blocks', { pos: null });
     host.innerHTML = `
-      <p class="bh-hint">Drag the blocks into the light and build anything you like. Double-tap a block to turn it. Each coloured window that stands in the light opens a challenge, or skip the blocks and pick one from the list below.</p>
+      <p class="bh-hint">Build something with the blocks before I tell you what it turns into. Drag them into the light, any way you like, and double-tap a block to turn it. Get all six coloured windows into the light.</p>
       <div class="bh-stage">${sceneSVG()}<p class="bh-caption" aria-hidden="true"></p></div>
       <div class="bh-controls">
         <button type="button" class="bh-btn" data-bh="sample">Show me one way</button>
@@ -241,13 +239,11 @@
       if (lit.size < 6) armed = true; // after "Back to the blocks", it waits until a window leaves the light and comes back
       if (lit.size === 6 && announce && armed && !club && held < 0) clubTimer = setTimeout(() => { if (!busy && held < 0) becomeClub(true); }, still() ? 0 : 900);
       const key = [...lit].sort().join(' ');
-      chips.innerHTML = S.CHALLENGES.map((c) => (lit.has(c.id)
-        ? `<li><a href="#/${c.id}" class="bh-chip on" style="--c:${COL[c.id]}" aria-label="Open ${c.id}: ${S.esc(c.question)}"><i aria-hidden="true"></i>${c.id}</a></li>`
-        : `<li><span class="bh-chip" style="--c:${COL[c.id]}" aria-label="Window ${c.id} is in the shadow"><i aria-hidden="true"></i>${c.id}</span></li>`)).join('');
+      chips.innerHTML = Object.keys(COL).map((id, n) => `<li><span class="bh-chip${lit.has(id) ? ' on' : ''}" style="--c:${COL[id]}" aria-label="Window ${n + 1} is in the ${lit.has(id) ? 'light' : 'shadow'}"><i aria-hidden="true"></i>${n + 1}</span></li>`).join('');
       if (announce && key !== lastLit) {
         const was = lastLit.split(' '), added = [...lit].filter((c) => !was.includes(c));
         if (lit.size === 6) S.announce('All six windows are in the light.');
-        else if (added.length) S.announce(`In the light: ${added.map((c) => `${c}, ${S.byId(c).question}`).join(' ')}`);
+        else if (added.length) S.announce(`${lit.size} of 6 windows in the light.`);
       }
       lastLit = key;
     };
@@ -381,21 +377,13 @@
       const stake = above ? '' : `<path d="M-3 50h6v${GROUND - sy - 50}h-6z" fill="#8A6236"/>`;
       // the sign has to be true: moving even one block of the sample counts as building it yourself
       const by = byHand ? 'BUILT BY YOU' : 'BUILT FOR YOU';
-      const links = BLOCKS.flatMap((b, i) => b.win.map((wn) => {
-        const [cid, x, y, r] = wn, [tx, ty] = turnPt(b, st[i].r, x, y), c = S.byId(cid);
-        return `<a class="bk-wlink" href="#/${cid}" data-c="${cid}" aria-label="Open ${cid}: ${S.esc(c.question)}"><circle cx="${(st[i].x + tx + D[0] / 2).toFixed(1)}" cy="${(st[i].y + ty + D[1] / 2).toFixed(1)}" r="${r + 7}"/></a>`;
-      })).join('');
       over.innerHTML = `<g class="bk-sign" aria-hidden="true" transform="translate(${cx.toFixed(1)} ${sy.toFixed(1)}) rotate(-2)">${stake}
           <path transform="translate(14 0) scale(1.3 1.58)" d="M-74 0l9-3 20 2 22-3 24 3 22-2 20 3 8 4-2 14 2 14-7 4-22-2-24 3-22-3-24 3-20-3-7-3 1-14z" fill="${CREAM}"/>
-          <text x="0" y="25" text-anchor="middle" filter="url(#bk-brush)">CLUBHOUSE</text><text class="bk-sign-by" x="0" y="46" text-anchor="middle" filter="url(#bk-brush)">${by}</text></g>${links}`;
-      S.$$(over, '.bk-wlink').forEach((a) => {
-        const show = () => { const c = S.byId(a.dataset.c); caption.innerHTML = `<b style="color:${COL[c.id]}">${c.id}</b> ${S.esc(c.question)}`; };
-        a.addEventListener('mouseenter', show); a.addEventListener('focus', show);
-      });
-      caption.textContent = 'Pick a window.';
-      hint.textContent = 'Each window opens a challenge.';
+          <text x="0" y="25" text-anchor="middle" filter="url(#bk-brush)">CLUBHOUSE</text><text class="bk-sign-by" x="0" y="46" text-anchor="middle" filter="url(#bk-brush)">${by}</text></g>`;
+      caption.textContent = '';
+      hint.textContent = 'It turns into a clubhouse, in the shape you built.';
       btn('sample').hidden = true; btn('back').hidden = false; keys.hidden = true;
-      if (animate) S.announce(`Your blocks became a clubhouse, with a sign: Clubhouse, ${by.toLowerCase()}. Each of its six windows opens a challenge.`);
+      if (animate) S.announce(`Your blocks became a clubhouse, with a sign: Clubhouse, ${by.toLowerCase()}.`);
     };
     const backToBlocks = () => {
       if (!club) return;

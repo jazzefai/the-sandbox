@@ -70,7 +70,12 @@
         ${def.movements.map((m, i) => `
           ${i > 0 ? S.nextTpl(i + 1, `Turn to ${m.n} · ${m.title}`) : ''}
           ${S.stepTpl(i + 1, m.title, m.html(), { label: m.n, cls: 'movement' })}`).join('')}
-        <p class="show-tell" data-showtell>${def.showTell}</p>`;
+        <p class="show-tell" data-showtell>${def.showTell}</p>
+        ${def.id === '05' && S.blockHouse ? `
+        <section class="c5-example" data-example aria-labelledby="c5-ex-h">
+          <h3 id="c5-ex-h" class="c5-ex-h">For example: one person's impossible object</h3>
+          <div class="blockhouse"></div>
+        </section>` : ''}`;
       root.innerHTML = S.shellTpl(def.id, body);
       if (def.id === '05') {
         // The drawing sheet's filled-in title block and Patent pending stamp. Decorative.
@@ -172,7 +177,9 @@
       const save = () => store.save();
       const updateSteps = S.bindSteps(root, st, save);
       const showTell = S.$(root, '[data-showtell]');
-      const sync = () => { showTell.hidden = st.step < def.movements.length; };
+      const example = S.$(root, '[data-example]');
+      if (example) S.blockHouse(S.$(example, '.blockhouse'));
+      const sync = () => { showTell.hidden = st.step < def.movements.length; if (example) example.hidden = showTell.hidden; };
       S.$$(root, '[data-next]').forEach((b) => b.addEventListener('click', sync));
       S.bindClear(root, store, () => render(root));
       updateSteps(); sync();

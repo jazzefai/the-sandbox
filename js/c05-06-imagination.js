@@ -118,8 +118,12 @@
            scene (wrappers only; reading order is unchanged) over a decorative full-width backdrop. */
         const wrap = (nodes, cls) => { if (!nodes.length) return null; const w = document.createElement('div'); w.className = cls; nodes[0].before(w); nodes.forEach((n) => w.appendChild(n)); return w; };
         const scenes = S.$$(root, '.step.movement');
-        // each corner is a diorama in an open cardboard box (see js/c06-diorama.js)
-        const BG = S.c06Diorama || [];
+        const KRAFT = '<pattern id="c06-kraft" patternUnits="userSpaceOnUse" width="384" height="384"><image href="img/cardboard.jpg?v=1" width="384" height="384"/></pattern>';
+        const cup = `<svg class="scene-obj obj-cup" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs>${KRAFT.replace('c06-kraft', 'c06-kraft2')}</defs><circle cx="50" cy="50" r="44" fill="url(#c06-kraft2)" stroke="rgba(60,30,5,.5)" stroke-width="2"/><circle cx="50" cy="50" r="36" fill="#5A3A1C"/><circle cx="38" cy="42" r="8" fill="${RED}"/><circle cx="58" cy="36" r="8" fill="${NAVY}"/><circle cx="60" cy="58" r="8" fill="${ORANGE}"/><circle cx="40" cy="62" r="8" fill="#F2E8D5"/><circle cx="38" cy="42" r="2.5" fill="#222"/><circle cx="58" cy="36" r="2.5" fill="#222"/><circle cx="60" cy="58" r="2.5" fill="#222"/><circle cx="40" cy="62" r="2.5" fill="#222"/></svg>`;
+        const tape = `<svg class="scene-obj obj-tape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M50 4a46 46 0 1 1 0 92a46 46 0 1 1 0-92zm0 24a22 22 0 1 0 0 44a22 22 0 1 0 0-44z" fill="#E9DDBF" stroke="rgba(120,90,40,.5)"/><circle cx="50" cy="50" r="24" fill="none" stroke="#B98A58" stroke-width="5"/></svg>`;
+        const scissors = `<svg class="scene-obj obj-scissors" viewBox="0 0 160 70" aria-hidden="true" focusable="false"><path d="M62 30L158 22L66 40z" fill="#B9BEC4" stroke="#7D8288"/><path d="M62 40L158 48L66 30z" fill="#D4D8DC" stroke="#7D8288"/><circle cx="64" cy="35" r="3" fill="#555"/><ellipse cx="30" cy="20" rx="24" ry="15" fill="none" stroke="${ORANGE}" stroke-width="9"/><ellipse cx="30" cy="51" rx="24" ry="15" fill="none" stroke="${ORANGE}" stroke-width="9"/></svg>`;
+        // the invitation opens in a diorama, an open cardboard box (see js/c06-diorama.js); 02 is the work table, 03 the floor by the door
+        const BG = [S.c06Diorama || '', `<div class="scene-table"></div>${cup}${tape}${scissors}`, '<div class="scene-door"></div><div class="scene-beam"></div>'];
         root.classList.add('dioramas');
         scenes.forEach((st, i) => {
           const kids = [...st.children];

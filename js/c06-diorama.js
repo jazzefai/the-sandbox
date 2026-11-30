@@ -1,5 +1,5 @@
-/* 06 · each corner of the clubhouse is a diorama: the part sits inside an open cardboard box whose side flaps
-   swing open as you arrive, with cut-out scenery that rises up and hung stars and clouds that sway.
+/* 06 · the invitation opens in a diorama: an open cardboard box whose side flaps swing open as you arrive,
+   with cut-out scenery that rises up and hung stars that sway.
    Everything here is decoration (aria-hidden by its container). */
 (function (S) {
   'use strict';
@@ -21,21 +21,12 @@
   const box = (back, art) => { const k = art.indexOf('<g class="layer"'); return `<div class="dio" style="--back:${back}"><div class="dio-back">${svg('dio-sky', '0 0 1600 260', art.slice(0, k), 'xMidYMin meet')}${svg('dio-ground', '0 300 1600 420', art.slice(k), 'xMidYMax meet')}</div>
       <i class="dio-wall w-t"></i><i class="dio-wall w-b"></i><i class="dio-wall w-l"></i><i class="dio-wall w-r"></i>
       <i class="dio-flap f-l"></i><i class="dio-flap f-r"></i></div>`; };
-  const DIORAMA = [
-    box(NAVY, `${hang(260, 120, cut(star(260, 150, 34, 14, 4), ORANGE))}${hang(520, 70, cut(star(520, 96, 24, 10, 4), CREAM))}${hang(1120, 90, cut('M1150 80a60 60 0 1 0 40 104A48 48 0 1 1 1150 80z', CREAM))}${hang(1380, 150, cut(star(1380, 176, 28, 12, 4), ORANGE))}
+  // the invitation: a city skyline at night in a navy box, stars hung from the top
+  const DIORAMA = box(NAVY, `${hang(260, 120, cut(star(260, 150, 34, 14, 4), ORANGE))}${hang(520, 70, cut(star(520, 96, 24, 10, 4), CREAM))}${hang(1120, 90, cut('M1150 80a60 60 0 1 0 40 104A48 48 0 1 1 1150 80z', CREAM))}${hang(1380, 150, cut(star(1380, 176, 28, 12, 4), ORANGE))}
       ${layer(0, cut('M-20 720V520c200-80 420-90 640-20s460 40 640-30 300-20 380 10v260z', RED))}
       ${layer(1, cut('M-20 720V600h120v-80h70v-60h60v60h50v-120h90v140h80v-50h110v110h90v-90h70v-60h80v150h120v-70h90v-60h80v130h100v-100h80v100h120v-70h60v190z', ''))}
       ${layer(1, `<g filter="url(#c06-paint)" fill="${ORANGE}"><rect x="110" y="560" width="22" height="22"/><rect x="290" y="440" width="22" height="22"/><rect x="560" y="580" width="22" height="22"/><rect x="900" y="560" width="22" height="22"/><rect x="1230" y="520" width="22" height="22"/><rect x="1430" y="600" width="22" height="22"/></g>`)}
-      ${layer(2, cut('M-20 720V660c260-40 600-50 820-20s520 30 820-10v90z', ORANGE))}`),
-    box(ORANGE, `${layer(0, cut('M1080 520a180 180 0 0 1 360 0z', RED))}
-      ${layer(1, cut('M-20 720V520c80-30 120 30 200 0s120-30 200 0 120 30 200 0 120-30 200 0 120 30 200 0 120-30 200 0 120 30 200 0 120-30 200 0v200z', NAVY))}
-      ${layer(2, `${cut('M120 470h170l-30 50h-110z', '')}${cut('M200 470V330l70 120z', RED)}${cut('M196 470V340l-50 110z', CREAM)}`)}
-      ${layer(2, cut('M-20 720V600c80-30 120 30 200 0s120-30 200 0 120 30 200 0 120-30 200 0 120 30 200 0 120-30 200 0 120 30 200 0 120-30 200 0v120z', CREAM))}`),
-    box('#E9DFC8', `${hang(300, 90, cut('M240 150a30 30 0 0 1 16-38 40 40 0 0 1 74-8 32 32 0 0 1 48 34 24 24 0 0 1-8 34H250a22 22 0 0 1-10-22z', '#FFFDF8'))}${hang(1260, 60, cut('M1200 120a30 30 0 0 1 16-38 40 40 0 0 1 74-8 32 32 0 0 1 48 34 24 24 0 0 1-8 34h-120a22 22 0 0 1-10-22z', '#FFFDF8'))}
-      ${layer(0, cut('M1320 620V400h-20v-90h170v90h-20v220z', ''))}${layer(0, cut('M1395 230a85 85 0 1 1 0 170a85 85 0 1 1 0-170z', ORANGE))}
-      ${layer(1, `${cut('M90 640V400l240-160 240 160v240z', RED)}${cut('M260 640V500a70 70 0 0 1 140 0v140z', NAVY)}${cut('M170 420h70v70h-70z', CREAM)}`)}
-      ${layer(2, cut('M-20 720V630c300-30 700-40 1000-10s500 20 640-10v110z', NAVY))}`)
-  ];
+      ${layer(2, cut('M-20 720V660c260-40 600-50 820-20s520 30 820-10v90z', ORANGE))}`);
 
   S.c06Diorama = DIORAMA;
 })(window.Sandbox);

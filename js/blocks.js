@@ -1,4 +1,4 @@
-/* Home · trial entrance (?entrance=blocks): build your own clubhouse from wooden blocks with coloured acrylic windows,
+/* Home · the entrance: build your own clubhouse from wooden blocks with coloured acrylic windows,
    in the manner of the classic window blocks (style reference only; nothing from a found image is used).
    There is no blueprint. The blocks start in two loose piles in the shadows; drag any of them anywhere. A block you
    let go of falls until it lands on something, and if its weight hangs past what holds it up, it tips over and falls.

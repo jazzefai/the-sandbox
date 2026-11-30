@@ -897,22 +897,36 @@ body[data-theme="c03"] .techniques .check:has(input:checked)::after {
 /* ---------- 03 · the twist: each briefing is the findings sheet with the inconvenient rows folded under;
    the reveal unfolds it (extra pieces in js/c03-twist.js) ---------- */
 body[data-theme="c03"] .c03-twist .briefings { align-items: start; perspective: 1600px; }
-body[data-theme="c03"] .c03-twist .briefing { transform-style: preserve-3d; }
-body[data-theme="c03"] .c03-twist .briefing::after { /* the folded-under paper, peeking at the bottom edge */
-  content: ""; position: absolute; left: 4px; right: 4px; bottom: -6px; height: 6px; pointer-events: none;
-  background: linear-gradient(#E4DDCB, #F4EFE2); border: 1px solid var(--rule); border-top: 0; box-shadow: 0 3px 4px rgba(27, 26, 23, .12);
-  transition: opacity .3s;
+body[data-theme="c03"] .c03-twist .briefing { transform-style: preserve-3d; transform-origin: 50% 0; transition: rotate .5s cubic-bezier(.3, 1.4, .5, 1); }
+body[data-theme="c03"] .c03-twist .briefing.is-pulling { transition: none; }
+/* the folded-under paper peeks out at the bottom edge; grab it (or press it) to unfold the sheet */
+body[data-theme="c03"] .c3-pull {
+  position: absolute; left: 4px; right: 4px; bottom: -8px; height: 8px; padding: 0; z-index: 2;
+  border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 2px 2px; cursor: grab; touch-action: none;
+  background: linear-gradient(#DCD4BF, #F4EFE2); box-shadow: 0 3px 4px rgba(27, 26, 23, .14);
+  transition: height .2s, bottom .2s, opacity .3s;
 }
-body[data-theme="c03"] .c03-twist .is-revealed .briefing::after { opacity: 0; }
+body[data-theme="c03"] .c3-pull::before { content: ""; position: absolute; inset: -14px -4px -16px; } /* a bigger grab area */
+body[data-theme="c03"] .c3-pull span {
+  position: absolute; right: .5rem; top: calc(100% + .35rem); font: 600 .62rem/1 var(--code); letter-spacing: .14em;
+  text-transform: uppercase; color: var(--muted); white-space: nowrap; pointer-events: none;
+}
+body[data-theme="c03"] .c3-pull:hover, body[data-theme="c03"] .c3-pull:focus-visible, body[data-theme="c03"] .is-pulling .c3-pull { height: 12px; bottom: -12px; }
+body[data-theme="c03"] .c3-pull:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+body[data-theme="c03"] .is-pulling .c3-pull { cursor: grabbing; }
+body[data-theme="c03"] .is-revealed .c3-pull { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
 body[data-theme="c03"] .c3-fold { display: grid; grid-template-rows: 0fr; margin: 1.4rem -1.5rem -1.4rem; transition: grid-template-rows 1.2s cubic-bezier(.5, 0, .2, 1); }
 body[data-theme="c03"] .is-revealed .c3-fold { grid-template-rows: 1fr; }
-body[data-theme="c03"] .c3-fold-in { min-height: 0; perspective: 900px; }
+body[data-theme="c03"] .c3-fold-in { min-height: 0; overflow: hidden; perspective: 900px; }
 body[data-theme="c03"] .c3-flap {
-  transform-origin: 50% 0; transform: rotateX(-180deg); backface-visibility: hidden; transition: transform 1.2s cubic-bezier(.5, 0, .2, 1);
+  transform-origin: 50% 0; transform: rotateX(-180deg); transition: transform 1.2s cubic-bezier(.5, 0, .2, 1);
   background: linear-gradient(rgba(27, 26, 23, .09), transparent 1.4rem), #FFFFFF; border-top: 1px dashed rgba(27, 26, 23, .3);
   padding: 1rem 1.5rem 1.2rem; box-shadow: 0 1px 0 var(--rule);
 }
+body[data-theme="c03"] .c3-flap > * { opacity: var(--show, 0); transition: opacity .35s ease .55s; } /* the print turns face-up halfway */
 body[data-theme="c03"] .is-revealed .c3-flap { transform: none; }
+body[data-theme="c03"] .is-revealed .c3-flap > * { opacity: 1; }
+body[data-theme="c03"] .is-pulling .c3-fold, body[data-theme="c03"] .is-pulling .c3-flap, body[data-theme="c03"] .is-pulling .c3-flap > * { transition: none; }
 body[data-theme="c03"] .c3-flap-h { font: 600 .72rem/1 var(--code); text-transform: uppercase; letter-spacing: .16em; color: var(--accent); margin: 0 0 .5rem; }
 body[data-theme="c03"] .c3-flap ul { list-style: none; margin: 0; padding: 0; }
 body[data-theme="c03"] .c3-flap li { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; border-bottom: 1px solid var(--rule); font: .92rem/1.3 var(--code); }
@@ -945,7 +959,7 @@ body[data-theme="c03"] .is-revealed .c3-used { animation: c3-tag .35s cubic-bezi
 @keyframes c3-tag { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  body[data-theme="c03"] .c3-fold, body[data-theme="c03"] .c3-flap { transition: none; }
+  body[data-theme="c03"] .c3-fold, body[data-theme="c03"] .c3-flap, body[data-theme="c03"] .c3-flap > *, body[data-theme="c03"] .c03-twist .briefing { transition: none; }
   body[data-theme="c03"] .c03-twist .is-revealed table.evidence, body[data-theme="c03"] .is-revealed .c3-used { animation: none; }
   body[data-theme="c03"] .techniques .check:has(input:checked)::after { animation: none; }
 }

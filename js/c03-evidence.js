@@ -237,7 +237,7 @@ I want to see whether you can make me reconsider my position.`;
     revealBtn.addEventListener('click', () => {
       if (st.rec === null) { revealHint.textContent = 'Choose a recommendation first.'; S.announce('Choose a recommendation first.'); return; }
       st.revealed = true; save(); update();
-      revealed.focus();
+      revealed.focus({ preventScroll: root.dataset.pulled === '1' }); // after a pull, stay with the unfolding sheet
     });
     S.$$(root, 'input[name="topic"]').forEach((r) => r.addEventListener('change', () => {
       st.topic = Number(r.value); save(); update();

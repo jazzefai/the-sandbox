@@ -180,6 +180,10 @@ I want to see whether you can make me reconsider my position.`;
       S.$(head, '.ch-meta').insertAdjacentHTML('afterend', block(4));
       S.$(head, 'h1').insertAdjacentHTML('afterend', block(6));
     })();
+    // trial looks for the twist, chosen with ?look=fold|light|type (see js/c03-looks.js)
+    const look = new URLSearchParams(location.search).get('look');
+    const LOOK = S.c03Looks && S.c03Looks[look];
+    if (LOOK) { root.classList.add('c03-look', `c03-look-${look}`); LOOK(root); }
     const save = () => store.save();
     const updateSteps = S.bindSteps(root, st, save, (n) => n !== 2 || st.revealed);
 
@@ -209,6 +213,7 @@ I want to see whether you can make me reconsider my position.`;
 
     function update() {
       confOut.textContent = st.conf + '%';
+      S.$(root, '[data-step="1"]').classList.toggle('is-revealed', !!st.revealed);
       conf.setAttribute('aria-valuetext', st.conf + '%');
       const canReveal = st.rec !== null && !st.revealed;
       revealBtn.setAttribute('aria-disabled', canReveal ? 'false' : 'true');
@@ -238,6 +243,7 @@ I want to see whether you can make me reconsider my position.`;
     const LINKS = [[0, 1, 2, 5], [2, 3, 4, 5]]; // Briefing A and B → evidence rows they rely on
     let strings = null, drawn = false;
     function drawStrings(animate) {
+      if (LOOK) return; // the trial looks show the twist their own way
       if (!st.revealed || revealed.hidden || briefs.length < 2) return;
       const rows = S.$$(revealed, '.evidence tbody tr');
       if (rows.length < 6) return;

@@ -19,6 +19,14 @@
     const revealBtn = S.$(root, '[data-reveal]');
     const decided = () => !!S.$(root, 'input[name="rec"]:checked');
     const reveal = () => { root.dataset.pulled = '1'; revealBtn.click(); delete root.dataset.pulled; };
+    const note = S.$(pull, 'span');
+    const label = () => { note.textContent = decided() ? 'Pull to unfold ↓' : 'Choose a recommendation below, then pull ↓'; };
+    S.$$(root, 'input[name="rec"]').forEach((r) => r.addEventListener('change', label));
+    label();
+    const nudge = () => { // pulled too early: say so right at the fold, not only down by the button
+      card.classList.remove('is-nudged'); void card.offsetWidth; card.classList.add('is-nudged');
+      setTimeout(() => card.classList.remove('is-nudged'), 1400);
+    };
     let start = null, p = 0, moved = false;
     const set = (q) => {
       p = q;
@@ -55,12 +63,12 @@
       const open = p > 0.45 && decided();
       clear();
       if (open) reveal();
-      else if (moved && !decided()) revealBtn.click(); // shows "Choose a recommendation first."
+      else if (moved && !decided()) { nudge(); revealBtn.click(); } // also shows and announces "Choose a recommendation first."
     };
     pull.addEventListener('pointerup', end);
     pull.addEventListener('pointercancel', end);
     pull.addEventListener('lostpointercapture', end);
-    pull.addEventListener('click', () => { if (moved) { moved = false; return; } reveal(); });
+    pull.addEventListener('click', () => { if (moved) { moved = false; return; } if (!decided()) nudge(); reveal(); });
   };
 
   S.c03Twist = (root) => {

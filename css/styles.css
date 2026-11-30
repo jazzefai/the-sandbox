@@ -911,7 +911,10 @@ body[data-theme="c03"] .c3-pull span {
   position: absolute; right: .5rem; top: calc(100% + .35rem); font: 600 .62rem/1 var(--code); letter-spacing: .14em;
   text-transform: uppercase; color: var(--muted); white-space: nowrap; pointer-events: none;
 }
-body[data-theme="c03"] .c3-pull:hover, body[data-theme="c03"] .c3-pull:focus-visible, body[data-theme="c03"] .is-pulling .c3-pull { height: 12px; bottom: -12px; }
+body[data-theme="c03"] .is-nudged .c3-pull span { color: var(--accent); }
+body[data-theme="c03"] .c03-twist .briefing.is-nudged { animation: c3-nudge .5s ease-in-out; }
+@keyframes c3-nudge { 20% { translate: -5px 0; } 40% { translate: 4px 0; } 60% { translate: -3px 0; } 80% { translate: 2px 0; } }
+body[data-theme="c03"] .c3-pull:hover,body[data-theme="c03"] .c3-pull:focus-visible, body[data-theme="c03"] .is-pulling .c3-pull { height: 12px; bottom: -12px; }
 body[data-theme="c03"] .c3-pull:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 body[data-theme="c03"] .is-pulling .c3-pull { cursor: grabbing; }
 body[data-theme="c03"] .is-revealed .c3-pull { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
@@ -960,6 +963,7 @@ body[data-theme="c03"] .is-revealed .c3-used { animation: c3-tag .35s cubic-bezi
 
 @media (prefers-reduced-motion: reduce) {
   body[data-theme="c03"] .c3-fold, body[data-theme="c03"] .c3-flap, body[data-theme="c03"] .c3-flap > *, body[data-theme="c03"] .c03-twist .briefing { transition: none; }
+  body[data-theme="c03"] .c03-twist .briefing.is-nudged { animation: none; }
   body[data-theme="c03"] .c03-twist .is-revealed table.evidence, body[data-theme="c03"] .is-revealed .c3-used { animation: none; }
   body[data-theme="c03"] .techniques .check:has(input:checked)::after { animation: none; }
 }

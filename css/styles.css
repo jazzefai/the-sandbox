@@ -512,6 +512,17 @@ body[data-theme="c06"] .show-tell { border-style: double; border-width: 5px; }
 .decree { margin: 0; counter-increment: decree; }
 .decree .art { width: 100%; height: auto; display: block; }
 .decree figcaption { padding-top: .9rem; font: 600 1.08rem/1.35 var(--sans); }
+/* the town hall card plays as a short puppet show */
+.decree-play {
+  display: inline-flex; align-items: center; gap: .45rem; margin-top: .7rem; padding: .45rem .8rem; cursor: pointer;
+  font: 600 .85rem/1 var(--sans); color: inherit; background: transparent; border: 1.5px solid currentColor; border-radius: 999px;
+}
+.decree-play::before { content: ""; border-left: .55rem solid currentColor; border-top: .33rem solid transparent; border-bottom: .33rem solid transparent; }
+.decree-play:hover { background: rgba(0, 0, 0, .05); }
+.decree-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.decree-play[aria-disabled="true"] { opacity: .55; cursor: default; }
+.print-sheet .decree-play { display: none; }
+@media print { .decree-play { display: none !important; } }
 .decree figcaption::before { content: "§ " counter(decree) "  "; font-family: var(--mono); color: var(--accent); font-weight: 500; }
 
 /* ---------- Exchange ---------- */

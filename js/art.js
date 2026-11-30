@@ -200,29 +200,97 @@
         '', `${xs.map((x) => `<circle cx="${x}" cy="${(by(x) + 7).toFixed(1)}" r="2.2"/>`).join('')}${[70, 76, 82, 88, 94].map((x) => `<circle cx="${x}" cy="174" r="1.6"/>`).join('')}<path d="M74 152h16v2h-16z"/>`,
         '<path d="M75 134c-3-5 0-8 0-10 0 2 3 5 0 10zM82 132c-3-5 0-8 0-10 0 2 3 5 0 10zM89 134c-3-5 0-8 0-10 0 2 3 5 0 10z" fill="#FFF6DF"/>');
     },
-    /* the rule broken: AI strategy no longer comes from the top. The AI Lead stands on a crate at the town hall,
-       a hand cupped to her ear, listening; the old org-chart pyramid hangs crooked on the wall, cracked through. */
+    /* the rule broken: AI strategy no longer comes from the top. A short puppet show (see playTownhall below):
+       the AI Lead walks in and steps up on a crate; a woman raises her hand with a question; the Lead cups her ear
+       and takes notes; the org-chart pyramid on the wall cracks and swings crooked; the Lead steps down to stand
+       with everyone; a child raises a hand too. Drawn at rest as the show's last frame. */
     townhall() {
       const k = shadowKit();
+      const at = TH.at(TH.END);
       const box = (x, y) => `<path d="M${x} ${y}h20v12h-20z"/>`;
-      const pyr = 'translate(98 32) scale(1.15) rotate(-8 -52 64)';
-      return k.stage('Illustration of a shadow-puppet show inside a cardboard box: at a town hall, a woman in a tall head wrap stands on a low crate, cupping a hand to her ear and holding a notepad as she listens; facing her, a woman with locs raises her hand to ask a question, beside a child with two puffs of hair and an older man with a long beard and glasses sitting in a chair; on the wall behind them, a pyramid-shaped org chart hangs crooked with a crack down its middle', `
-        <g transform="${pyr}">${box(-10, 0)}${box(-34, 26)}${box(14, 26)}${box(-52, 52)}${box(-10, 52)}${box(32, 52)}
-          <path d="M0 12v7M-24 19h48M-24 19v7M24 19v7M-24 38v7M24 38v7M-42 45h84M-42 45v7M42 45v7M0 45v7" fill="none" stroke="${SIL}" stroke-width="1.6"/></g>
+      const pyr = 'translate(98 32) scale(1.15)';
+      const arm = (name, [sx, sy], [ex, ey], [hx, hy], c) => `<g data-arm="${name}" transform="${at.arms[name]}"><path d="M${sx} ${sy}L${ex} ${ey}" fill="none" stroke="${SIL}" stroke-width="${c ? 7.5 : 9}" stroke-linecap="round"/><path d="M${ex} ${ey}L${hx} ${hy}" fill="none" stroke="${SIL}" stroke-width="${c ? 6.2 : 7.2}" stroke-linecap="round"/><ellipse cx="${hx}" cy="${hy}" rx="${c ? 4.4 : 5.2}" ry="${c ? 3.8 : 4.4}"/></g>`;
+      return k.stage('A shadow-puppet show inside a cardboard box, at a town hall. At the end of the show, the AI Lead, a woman in a tall head wrap, has stepped down from her crate to stand with everyone, cupping a hand to her ear and holding a notepad as she listens; facing her, a woman with locs raises her hand to ask a question, beside a child with two puffs of hair, also raising a hand, and an older man with a long beard and glasses sitting in a chair; on the wall behind them, a pyramid-shaped org chart hangs crooked from one nail, cracked down its middle', `
+        <circle cx="98" cy="30" r="2.4"/>
+        <g data-pup="pyr" transform="${at.pyr}"><g transform="${pyr}">${box(-10, 0)}${box(-34, 26)}${box(14, 26)}${box(-52, 52)}${box(-10, 52)}${box(32, 52)}
+          <path d="M0 -3v3M0 12v7M-24 19h48M-24 19v7M24 19v7M-24 38v7M24 38v7M-42 45h84M-42 45v7M42 45v7M0 45v7" fill="none" stroke="${SIL}" stroke-width="1.6"/></g></g>
         <path d="M268 24v6M332 24v6" stroke="${SIL}" stroke-width="1.6"/><path d="M252 28h96v18h-96z"/>
         ${k.fig(66, 226, 0.56, 1, { sit: true, beard: 'long', glasses: true, arms: [[16, 34, 30, 44]] })}
-        ${k.fig(122, 226, 0.58, 1, { child: true, hair: 'puffs', arms: [[12, 26, 20, 40], [8, 30, 12, 46]] })}
-        ${k.fig(168, 226, 0.58, 1, { hair: 'locs', dress: true, earring: true, arms: [[18, -10, 24, -58], [-2, 40, 0, 66]] })}
-        <path transform="translate(480 -6) scale(-1 1)" d="M300 50q0-14-14-14h-50q-14 0-14 14v14q0 14 14 14h38l18 16-6-16h0q14 0 14-14z"/>
+        ${k.fig(122, 226, 0.58, 1, { child: true, hair: 'puffs', arms: [[12, 26, 20, 40]], extra: arm('kid', [4, 12], [16, 0], [28, -16], true) })}
+        ${k.fig(168, 226, 0.58, 1, { hair: 'locs', dress: true, earring: true, arms: [[-2, 40, 0, 66]], extra: arm('woman', [4, 12], [16, -16], [22, -56]) })}
+        <path data-pup="bubble" transform="${at.bubble}" d="M172 40q0-14 14-14h50q14 0 14 14v14q0 14-14 14h-38l-18 16 6-16h0q-14 0-14-14z"/>
         <path d="M262 212h76v14h-76z"/>
-        ${k.fig(300, 212, 0.56, -1, { hair: 'gele', dress: true, earring: true, arms: [[-24, 4, -22, -24], [14, 30, 26, 40]], extra: '<path d="M24 28l13-2 3 18-13 2z"/>', holes: '<path d="M27 32l8-1.2M27.6 37l8-1.2M28.2 42l6-.9" stroke="#000" stroke-width="1"/>' })}`,
+        ${k.fig(300, 212, 0.56, -1, { pup: 'lead', pupT: at.lead, hair: 'gele', dress: true, earring: true, arms: [[14, 30, 26, 40]], extra: arm('lead', [-2, 12], [-24, 4], [-22, -24]) + '<path d="M24 28l13-2 3 18-13 2z"/>', holes: [0, 1, 2].map((i) => `<path data-op="s${i}" opacity="${at.op['s' + i]}" d="M${27 + i * .6} ${32 + i * 5}l${i === 2 ? 6 : 8} ${i === 2 ? -.9 : -1.2}" stroke="#000" stroke-width="1"/>`).join('') })}`,
         '',
-        `<g transform="${pyr}"><path d="M-1 -2L2 8L-2 16L3 26L-1 36L3 46L-1 56L2 66" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></g>
+        `<g data-pup="pyr" transform="${at.pyr}"><g transform="${pyr}"><path data-op="crack" opacity="${at.op.crack}" d="M-1 -2L2 8L-2 16L3 26L-1 36L3 46L-1 56L2 66" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></g></g>
         <text x="300" y="41" text-anchor="middle" font-family="Sandbox Circular, CircularXX, Avenir Next, Segoe UI, sans-serif" font-weight="800" font-size="11" letter-spacing="1.4">TOWN HALL</text>
-        <text x="219" y="64" text-anchor="middle" font-family="Sandbox Circular, CircularXX, Avenir Next, Segoe UI, sans-serif" font-weight="800" font-size="30">?</text>
+        <text data-pup="bubble" transform="${at.bubble}" x="211" y="58" text-anchor="middle" font-family="Sandbox Circular, CircularXX, Avenir Next, Segoe UI, sans-serif" font-weight="800" font-size="30">?</text>
         <path d="M264 219h72v1.4h-72z"/>`);
     }
   };
+
+  /* The town hall puppet show: keyframes in seconds, eased between keys. at(t) gives every moving part's
+     transform or opacity at time t; the picture is drawn at TH.END, and playTownhall() runs it from 0. */
+  const TH = (() => {
+    const L = {
+      lead: { x: [[0, 150], [.6, 150], [3.2, 0], [9.8, 0], [10.8, -52]], y: [[0, 14], [3.4, 14], [3.6, -4], [3.8, 0], [9.8, 0], [10, -4], [10.3, 14]],
+        r: [[0, 0], [6.4, 0], [6.9, -5], [9.4, -5], [9.7, 0]], rc: [300, 212], bob: [[.6, 3.2], [10.3, 10.8]] },
+      pyr: { r: [[0, 0], [8.6, 0], [9, -14], [9.3, -6], [9.6, -10.5], [9.9, -8.4], [10.2, -9.2]], rc: [98, 30], shake: [8, 8.5] },
+      bubble: { s: [[0, 0], [4.9, 0], [5.3, 1.08], [5.45, 1]], sc: [180, 84] }
+    };
+    const ARMS = { woman: [[0, 160], [4.4, 160], [5, 0]], lead: [[0, -146], [5.8, -146], [6.5, 0]], kid: [[0, 150], [11, 150], [11.6, 0]] };
+    const SHOULDER = { woman: [4, 12], lead: [-2, 12], kid: [4, 12] };
+    const OP = { crack: [[0, 0], [8.45, 0], [8.5, 1]], s0: [[0, 0], [7, 0], [7.15, 1]], s1: [[0, 0], [7.5, 0], [7.65, 1]], s2: [[0, 0], [8, 0], [8.15, 1]] };
+    const END = 12.4, BEATS = [0, 3.2, 3.8, 5.45, 6.9, 8.2, 10.2, 10.8, 11.6, END];
+    const ease = (u) => (u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u));
+    const val = (keys, t) => {
+      if (!keys) return 0;
+      if (t <= keys[0][0]) return keys[0][1];
+      for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) { const [t0, a] = keys[i - 1], [t1, b] = keys[i]; return a + (b - a) * ease((t - t0) / (t1 - t0)); }
+      return keys[keys.length - 1][1];
+    };
+    const f = (n) => +n.toFixed(2);
+    const at = (t) => {
+      const o = { arms: {}, op: {} };
+      for (const [name, l] of Object.entries(L)) {
+        let x = val(l.x, t), y = val(l.y, t), r = val(l.r, t);
+        (l.bob || []).forEach(([a, b]) => { if (t > a && t < b) y -= Math.abs(Math.sin((t - a) * Math.PI * 2.6)) * 4; });
+        if (l.shake && t > l.shake[0] && t < l.shake[1]) r += Math.sin(t * 60) * 1.2;
+        let tr = `translate(${f(x)} ${f(y)})`;
+        if (l.rc) tr += ` rotate(${f(r)} ${l.rc[0]} ${l.rc[1]})`;
+        if (l.s) { const s = Math.max(.001, val(l.s, t)); tr += ` translate(${l.sc[0]} ${l.sc[1]}) scale(${f(s)}) translate(${-l.sc[0]} ${-l.sc[1]})`; }
+        o[name] = tr;
+      }
+      for (const [name, keys] of Object.entries(ARMS)) o.arms[name] = `rotate(${f(val(keys, t))} ${SHOULDER[name][0]} ${SHOULDER[name][1]})`;
+      for (const [name, keys] of Object.entries(OP)) o.op[name] = f(val(keys, t));
+      return o;
+    };
+    return { at, END, BEATS };
+  })();
+
+  /* Play the town hall show inside one rendered picture. With reduced motion it steps through the beats instead
+     of moving between them. Returns a promise that settles when the show ends. */
+  S.art.playTownhall = (svgEl) => new Promise((resolve) => {
+    const apply = (t) => {
+      const o = TH.at(t);
+      ['lead', 'pyr', 'bubble'].forEach((n) => svgEl.querySelectorAll(`[data-pup="${n}"]`).forEach((el) => el.setAttribute('transform', o[n])));
+      Object.entries(o.arms).forEach(([n, v]) => svgEl.querySelectorAll(`[data-arm="${n}"]`).forEach((el) => el.setAttribute('transform', v)));
+      Object.entries(o.op).forEach(([n, v]) => svgEl.querySelectorAll(`[data-op="${n}"]`).forEach((el) => el.setAttribute('opacity', v)));
+    };
+    if (S.reducedMotion && S.reducedMotion()) {
+      let i = 0;
+      const next = () => { apply(TH.BEATS[i]); i++; if (i < TH.BEATS.length) setTimeout(next, 1100); else resolve(); };
+      next();
+      return;
+    }
+    const start = performance.now();
+    const tick = (now) => {
+      const t = (now - start) / 1000;
+      apply(Math.min(t, TH.END));
+      if (t < TH.END) requestAnimationFrame(tick); else resolve();
+    };
+    requestAnimationFrame(tick);
+  });
 
   /* shadow theatre for the 06 pictures: a cardboard box, a backlit paper screen, black card puppets on sticks.
      stage(label, shadows, near, holes, light): shadows are drawn in black and clipped to the screen; near is
@@ -325,9 +393,10 @@
       const lean = o.hunch ? `rotate(12 0 ${hip})` : '';
       const hs = c ? 1.42 : 1.14;
       const upper = `<path d="M-7 -6L-8 6H6L4 -6z"/><path d="${torso}"/>${bf}<g transform="scale(${hs})">${back}<path d="${head}"/>${front}</g>${(o.arms || []).map(limb).join('')}${o.extra || ''}`;
-      holesAll.push(`<g transform="${t}"><g transform="${lean}">${bh}<g transform="scale(${hs})">${holes}</g>${o.holes || ''}</g></g>`);
+      const pupOpen = o.pup ? `<g data-pup="${o.pup}"${o.pupT ? ` transform="${o.pupT}"` : ''}>` : '', pupClose = o.pup ? '</g>' : '';
+      holesAll.push(`${pupOpen}<g transform="${t}"><g transform="${lean}">${bh}<g transform="scale(${hs})">${holes}</g>${o.holes || ''}</g></g>${pupClose}`);
       const rod = o.rod === false ? '' : `<path d="M${x} ${(oy + (c ? 30 : 46) * s).toFixed(1)}L${x + (o.rod || 4) * dir} ${SY + SH + 4}" stroke="${SIL}" stroke-width="1.8"/>`;
-      return `<g transform="${t}"><g transform="${lean}">${upper}</g>${legs}</g>${rod}`;
+      return `${pupOpen}<g transform="${t}"><g transform="${lean}">${upper}</g>${legs}</g>${rod}${pupClose}`;
     };
     const stage = (label, shadows, near, punched, light) => svg(label, '0 0 400 280', `<defs>
         <pattern id="${id}-kr" patternUnits="userSpaceOnUse" width="200" height="200"><image href="img/cardboard.jpg?v=1" width="200" height="200"/></pattern>

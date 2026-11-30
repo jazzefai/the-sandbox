@@ -62,6 +62,7 @@
             <p class="prompt-hint" id="ex-show-msg" data-showmsg></p>
             <p><button type="button" class="btn btn-quiet" data-printcard>Print it</button>
                <button type="button" class="btn btn-quiet" data-clear>Start over</button></p>
+            <p class="ex-seeex" data-seeex><span>For example</span> <a href="#/exchange/clubhouse">An original invention, from 05 · The Impossible Object</a></p>
           </div>
         </div>
       </article>`;
@@ -107,6 +108,7 @@
         ${st.show.trim() ? `<p class="ex-body ex-note"><span class="ex-scan">Your note</span><br>${S.esc(st.show.trim())}</p>` : ''}` :
         (started() ? '<p class="ex-empty">Start anywhere on the left. Every field is optional.</p>' : SAMPLE);
       card.classList.toggle('is-sample', !started());
+      $('[data-seeex]').hidden = !started(); // once the sample card steps aside, the example stays one link away
       const ready = hasContent() && linkOK();
       $('[data-show]').setAttribute('aria-disabled', ready ? 'false' : 'true');
       $('[data-showmsg]').textContent = !hasContent() ? 'Write something first.' : !linkOK() ? 'Fix the link (it should start with https://) or clear it.' : '';

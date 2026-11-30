@@ -2033,3 +2033,8 @@ body[data-theme="exchange"] .ex-card { position: relative; border: 0; box-shadow
 .exc-from, .exc-back { font: 400 .88rem/1.5 var(--mono); color: var(--index-gray); margin: .6rem 0 0; }
 .exc-back { margin-top: 2rem; }
 .exc-back a { color: #FFFFFF; }
+
+/* the example invention stays one link away once your own card is under way */
+.ex-seeex { margin: 1.6rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); font: 400 .85rem/1.5 var(--mono); }
+.ex-seeex span { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: .2rem; }
+.ex-seeex[hidden] { display: none; }

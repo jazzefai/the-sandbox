@@ -40,6 +40,7 @@
           <figure class="decree">${S.art.classroom()}<figcaption>In this world, children interview adults before deciding whether to accept them as teachers.</figcaption></figure>
           <figure class="decree">${S.art.restaurant()}<figcaption>Restaurants have menus of conversations instead of meals.</figcaption></figure>
           <figure class="decree">${S.art.birthday()}<figcaption>On your birthday, you give presents to the people who helped you become who you are.</figcaption></figure>
+          <figure class="decree">${S.art.townhall()}<figcaption>AI Leads are elected, and they answer to the people they serve.</figcaption></figure>
         </div>
         <p>None of these arrangements violates the laws of physics.</p>
         <p class="pull">We simply organized our world differently.</p>` },

@@ -199,6 +199,28 @@
         ${k.fig(326, 226, 0.62, -1, { hair: 'bun', dress: true, sari: true, earring: true, arms: [[8, 40, 18, 56]], extra: gift(10, 46, 26, 22) })}`,
         '', `${xs.map((x) => `<circle cx="${x}" cy="${(by(x) + 7).toFixed(1)}" r="2.2"/>`).join('')}${[70, 76, 82, 88, 94].map((x) => `<circle cx="${x}" cy="174" r="1.6"/>`).join('')}<path d="M74 152h16v2h-16z"/>`,
         '<path d="M75 134c-3-5 0-8 0-10 0 2 3 5 0 10zM82 132c-3-5 0-8 0-10 0 2 3 5 0 10zM89 134c-3-5 0-8 0-10 0 2 3 5 0 10z" fill="#FFF6DF"/>');
+    },
+    /* the rule broken: AI strategy no longer comes from the top. The AI Lead stands on a crate at the town hall,
+       a hand cupped to her ear, listening; the old org-chart pyramid hangs crooked on the wall, cracked through. */
+    townhall() {
+      const k = shadowKit();
+      const box = (x, y) => `<path d="M${x} ${y}h20v12h-20z"/>`;
+      const pyr = 'translate(98 32) scale(1.15) rotate(-8 -52 64)';
+      return k.stage('Illustration of a shadow-puppet show inside a cardboard box: at a town hall, a woman in a tall head wrap stands on a low crate, cupping a hand to her ear and holding a notepad as she listens; facing her, a woman with locs raises her hand to ask a question, beside a child with two puffs of hair and an older man with a long beard and glasses sitting in a chair; on the wall behind them, a pyramid-shaped org chart hangs crooked with a crack down its middle', `
+        <g transform="${pyr}">${box(-10, 0)}${box(-34, 26)}${box(14, 26)}${box(-52, 52)}${box(-10, 52)}${box(32, 52)}
+          <path d="M0 12v7M-24 19h48M-24 19v7M24 19v7M-24 38v7M24 38v7M-42 45h84M-42 45v7M42 45v7M0 45v7" fill="none" stroke="${SIL}" stroke-width="1.6"/></g>
+        <path d="M268 24v6M332 24v6" stroke="${SIL}" stroke-width="1.6"/><path d="M252 28h96v18h-96z"/>
+        ${k.fig(66, 226, 0.56, 1, { sit: true, beard: 'long', glasses: true, arms: [[16, 34, 30, 44]] })}
+        ${k.fig(122, 226, 0.58, 1, { child: true, hair: 'puffs', arms: [[12, 26, 20, 40], [8, 30, 12, 46]] })}
+        ${k.fig(168, 226, 0.58, 1, { hair: 'locs', dress: true, earring: true, arms: [[18, -10, 24, -58], [-2, 40, 0, 66]] })}
+        <path transform="translate(480 -6) scale(-1 1)" d="M300 50q0-14-14-14h-50q-14 0-14 14v14q0 14 14 14h38l18 16-6-16h0q14 0 14-14z"/>
+        <path d="M262 212h76v14h-76z"/>
+        ${k.fig(300, 212, 0.56, -1, { hair: 'gele', dress: true, earring: true, arms: [[-24, 4, -22, -24], [14, 30, 26, 40]], extra: '<path d="M24 28l13-2 3 18-13 2z"/>', holes: '<path d="M27 32l8-1.2M27.6 37l8-1.2M28.2 42l6-.9" stroke="#000" stroke-width="1"/>' })}`,
+        '',
+        `<g transform="${pyr}"><path d="M-1 -2L2 8L-2 16L3 26L-1 36L3 46L-1 56L2 66" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></g>
+        <text x="300" y="41" text-anchor="middle" font-family="Sandbox Circular, CircularXX, Avenir Next, Segoe UI, sans-serif" font-weight="800" font-size="11" letter-spacing="1.4">TOWN HALL</text>
+        <text x="219" y="64" text-anchor="middle" font-family="Sandbox Circular, CircularXX, Avenir Next, Segoe UI, sans-serif" font-weight="800" font-size="30">?</text>
+        <path d="M264 219h72v1.4h-72z"/>`);
     }
   };
 

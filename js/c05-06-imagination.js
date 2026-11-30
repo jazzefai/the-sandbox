@@ -40,7 +40,6 @@
           <figure class="decree">${S.art.classroom()}<figcaption>In this world, children interview adults before deciding whether to accept them as teachers.</figcaption></figure>
           <figure class="decree">${S.art.restaurant()}<figcaption>Restaurants have menus of conversations instead of meals.</figcaption></figure>
           <figure class="decree">${S.art.birthday()}<figcaption>On your birthday, you give presents to the people who helped you become who you are.</figcaption></figure>
-          <figure class="decree decree-show">${S.art.townhall()}<button type="button" class="decree-play" data-play-show aria-describedby="c06-show-cap">Play the show</button><figcaption id="c06-show-cap">AI Leads are elected, and they answer to the people they serve.</figcaption></figure>
         </div>
         <p>None of these arrangements violates the laws of physics.</p>
         <p class="pull">We simply organized our world differently.</p>` },
@@ -175,12 +174,6 @@
       const showTell = S.$(root, '[data-showtell]');
       const sync = () => { showTell.hidden = st.step < def.movements.length; };
       S.$$(root, '[data-next]').forEach((b) => b.addEventListener('click', sync));
-      // the town hall card is a little puppet show: play it from the start
-      S.$$(root, '[data-play-show]').forEach((b) => b.addEventListener('click', () => {
-        if (b.getAttribute('aria-disabled') === 'true' || !S.art.playTownhall) return;
-        b.setAttribute('aria-disabled', 'true'); b.textContent = 'Playing…';
-        S.art.playTownhall(S.$(b.closest('figure'), 'svg')).then(() => { b.setAttribute('aria-disabled', 'false'); b.textContent = 'Play it again'; });
-      }));
       S.bindClear(root, store, () => render(root));
       updateSteps(); sync();
     };

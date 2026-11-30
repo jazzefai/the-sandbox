@@ -16,7 +16,8 @@
     const save = () => store.save();
     const linkOK = () => !st.link.trim() || /^https?:\/\/[^\s/]+\.[^\s]+$/i.test(st.link.trim());
     const link = () => (st.link.trim() && linkOK() ? st.link.trim() : '');
-    const hasContent = () => !!(st.title.trim() || st.show.trim() || st.invite.trim() || link());
+    const started = () => hasContent() || st.kind !== null || !!st.from || !!st.link.trim();
+    const hasContent = () =>!!(st.title.trim() || st.show.trim() || st.invite.trim() || link());
 
     root.innerHTML = `
       <article class="exchange" aria-labelledby="ex-h">
@@ -67,6 +68,23 @@
 
     const $ = (sel) => S.$(root, sel);
     const card = $('[data-card]');
+    /* Until there's something of their own, the preview shows a worked example: the clubhouse on the home page,
+       which began as an answer to 05. It steps aside as soon as they write anything. */
+    const HOME = 'https://jazzefai.github.io/the-sandbox/';
+    const SAMPLE = `
+        <p class="ex-sample-tag">For example</p>
+        <p class="ex-kind">${KINDS[2]}</p>
+        <p class="ex-title">The Clubhouse</p>
+        <p class="ex-from">from 05 · The Impossible Object</p>
+        <p class="ex-invite">Build something with the blocks before I tell you what it turns into.</p>
+        <div class="ex-linkblock">
+          ${qrFor(HOME)}
+          <div>
+            <p class="ex-scan">Scan to open on your phone, or follow the link:</p>
+            <p class="ex-link"><a href="${HOME}">${shortLink(HOME)}</a></p>
+          </div>
+        </div>
+        <p class="ex-empty">Yours will appear here. Start anywhere on the left; every field is optional.</p>`;
     function linkBlock(big) {
       return `
         <div class="ex-linkblock ${big ? 'is-big' : ''}">
@@ -87,7 +105,8 @@
         ${st.invite.trim() ? `<p class="ex-invite">${S.esc(st.invite.trim())}</p>` : ''}
         ${link() ? linkBlock() : ''}
         ${st.show.trim() ? `<p class="ex-body ex-note"><span class="ex-scan">Your note</span><br>${S.esc(st.show.trim())}</p>` : ''}` :
-        '<p class="ex-empty">Start anywhere on the left. Every field is optional.</p>';
+        (started() ? '<p class="ex-empty">Start anywhere on the left. Every field is optional.</p>' : SAMPLE);
+      card.classList.toggle('is-sample', !started());
       const ready = hasContent() && linkOK();
       $('[data-show]').setAttribute('aria-disabled', ready ? 'false' : 'true');
       $('[data-showmsg]').textContent = !hasContent() ? 'Write something first.' : !linkOK() ? 'Fix the link (it should start with https://) or clear it.' : '';

@@ -2036,10 +2036,8 @@ body[data-theme="exchange"] .ex-card { position: relative; border: 0; box-shadow
 body[data-theme="exchange"] .ex-shared .ex-card { transform: rotate(-.8deg); }
 @media print { .ex-shared { display: none; } }
 
-/* Exchange: the brief's format line, and the four talking points */
+/* Exchange: the brief's question under the heading, and its four prompts under the note */
 .ex-lead { max-width: 52rem; margin: -1rem 0 2rem; font-size: 1.05rem; line-height: 1.5; color: var(--muted); }
-.ex-points { border: 0; padding: 0; margin: 0 0 1.5rem; }
-.ex-points legend { font-weight: 600; padding: 0; margin-bottom: .3rem; }
-.ex-points .field { margin: .8rem 0 0; }
-.ex-note p { margin: .5rem 0 0; }
-.ex-note em { font-style: normal; color: var(--muted); font-size: .85rem; }
+.ex-lead strong { color: var(--ink); }
+.ex-prompts { margin: .3rem 0 0; padding-left: 1.1rem; }
+.ex-prompts li { margin: .15rem 0; }

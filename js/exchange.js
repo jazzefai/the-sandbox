@@ -11,28 +11,22 @@
   }
 
   S.views.exchange = function render(root) {
-    const store = S.store('exchange', { kind: null, from: '', title: '', show: '', tried: '', surprise: '', useful: '', invite: '', link: '' });
+    const store = S.store('exchange', { kind: null, from: '', title: '', show: '', invite: '', link: '' });
     const st = store.data;
     const save = () => store.save();
     const linkOK = () => !st.link.trim() || /^https?:\/\/[^\s/]+\.[^\s]+$/i.test(st.link.trim());
     const link = () => (st.link.trim() && linkOK() ? st.link.trim() : '');
     const started = () => hasContent() || st.kind !== null || !!st.from || !!st.link.trim();
-    const POINTS = [
-      ['show', 'What did you explore or create?'],
-      ['tried', 'What did you try differently, and what happened?'],
-      ['surprise', 'What surprised you about what was possible—or not possible?'],
-      ['useful', 'What did you discover that others might find useful or worth investigating?']];
-    const said = (k) => String(st[k] || '').trim();
-    const hasContent = () => !!(st.title.trim() || st.invite.trim() || link() || POINTS.some(([k]) => said(k)));
+    const hasContent = () =>!!(st.title.trim() || st.show.trim() || st.invite.trim() || link());
 
     root.innerHTML = `
       <article class="exchange" aria-labelledby="ex-h">
         <header class="ch-head">
           <p class="ch-meta"><span class="ch-num">↔</span><span class="ch-medium">Optional · whenever you're ready</span></p>
           <h1 id="ex-h" tabindex="-1"><span class="ch-title">Discovery Exchange</span>
-          <span class="ch-question">What did you discover that others might not have?</span></h1>
+          <span class="ch-question">Don't present a product. Invite someone into a discovery.</span></h1>
         </header>
-        <p class="ex-lead">Share your creations, experiments, unexpected discoveries, failures and questions from the Sandbox and Open Build. Informal sharing, demonstrations and conversation rather than formal presentations or pitches.</p>
+        <p class="ex-lead"><strong>What did you discover that others might not have?</strong> Creations, experiments, unexpected discoveries, failures and questions from the Sandbox and Open Build all count.</p>
         <ol class="ex-steps" aria-label="How sharing works">
           <li><span class="ex-step-n" aria-hidden="true">01</span><span><strong>Prepare it here.</strong> A title, a question for the people you show, and a link if you made something they can open. It stays on this device.</span></li>
           <li><span class="ex-step-n" aria-hidden="true">02</span><span><strong>Show it full screen.</strong> Your title, your question, and a QR code big enough to scan from across a table.</span></li>
@@ -52,11 +46,13 @@
             </div>
             <div class="field"><label for="ex-title">Call it something</label><input id="ex-title" type="text" maxlength="120" value="${S.esc(st.title)}" autocomplete="off"></div>
             <div class="field"><label for="ex-invite">What would you like someone else to try, guess, or tell you?</label><textarea id="ex-invite" rows="3" maxlength="1000">${S.esc(st.invite)}</textarea></div>
-            <fieldset class="field ex-points" aria-describedby="ex-points-hint">
-              <legend>Your talking points <span class="tag">optional</span></legend>
-              <p class="hint" id="ex-points-hint">For you to talk from. They're not on the full-screen view, so people can try it before you explain. Answer any, all or none.</p>
-              ${POINTS.map(([k, q]) => `<div class="field"><label for="ex-${k}">${S.esc(q)}</label><textarea id="ex-${k}" rows="2" maxlength="2000">${S.esc(st[k] || '')}</textarea></div>`).join('')}
-            </fieldset>
+            <div class="field"><label for="ex-show">What did you find, make, or notice? <span class="tag">optional</span></label><textarea id="ex-show" rows="4" maxlength="2000" aria-describedby="ex-show-hint">${S.esc(st.show)}</textarea><p class="hint" id="ex-show-hint">A note for yourself. It's not on the full-screen view, so people can try it before you explain. Some things to talk about:</p>
+              <ul class="hint ex-prompts">
+                <li>What did you explore or create?</li>
+                <li>What did you try differently, and what happened?</li>
+                <li>What surprised you about what was possible—or not possible?</li>
+                <li>What did you discover that others might find useful or worth investigating?</li>
+              </ul></div>
             <div class="field">
               <label for="ex-link">A link others can open <span class="tag">optional</span></label>
               <input id="ex-link" type="url" inputmode="url" maxlength="500" placeholder="https://…" value="${S.esc(st.link)}" aria-describedby="ex-link-hint ex-link-err">
@@ -119,7 +115,7 @@
         ${st.from ? `<p class="ex-from">from ${S.esc(st.from)}</p>` : ''}
         ${st.invite.trim() ? `<p class="ex-invite">${S.esc(st.invite.trim())}</p>` : ''}
         ${link() ? linkBlock() : ''}
-        ${POINTS.some(([k]) => said(k)) ? `<div class="ex-body ex-note"><p class="ex-scan">Your talking points</p>${POINTS.filter(([k]) => said(k)).map(([k, q]) => `<p><em>${S.esc(q)}</em><br>${S.esc(said(k))}</p>`).join('')}</div>` : ''}` :
+        ${st.show.trim() ? `<p class="ex-body ex-note"><span class="ex-scan">Your note</span><br>${S.esc(st.show.trim())}</p>` : ''}` :
         `<p class="ex-empty">${started() ? 'Start anywhere on the left. Every field is optional.' : 'Yours will appear here. Start anywhere on the left; every field is optional.'}</p>`;
       const ready = hasContent() && linkOK();
       $('[data-show]').setAttribute('aria-disabled', ready ? 'false' : 'true');
@@ -164,7 +160,7 @@
     $('[data-form]').addEventListener('submit', (e) => e.preventDefault());
     S.$$(root, 'input[name="kind"]').forEach((r) => r.addEventListener('change', () => { st.kind = Number(r.value); save(); update(); }));
     $('#ex-from').addEventListener('change', (e) => { st.from = e.target.value; save(); update(); });
-    [['#ex-title', 'title'], ['#ex-invite', 'invite'], ['#ex-link', 'link'], ...POINTS.map(([k]) => ['#ex-' + k, k])].forEach(([sel, k]) =>
+    [['#ex-title', 'title'], ['#ex-show', 'show'], ['#ex-invite', 'invite'], ['#ex-link', 'link']].forEach(([sel, k]) =>
       $(sel).addEventListener('input', (e) => { st[k] = e.target.value; save(); update(); }));
     $('[data-printcard]').addEventListener('click', () => {
       document.body.classList.add('print-card');

@@ -1,5 +1,7 @@
-/* Discovery Exchange · the clubhouse card (#/exchange/clubhouse), from 05: build your own clubhouse from wooden blocks with coloured acrylic windows,
-   in the manner of the classic window blocks (style reference only; nothing from a found image is used).
+/* Discovery Exchange · the clubhouse card (#/exchange/clubhouse), from 05: build your own clubhouse from blocks cast in
+   layered sand, with sea-glass windows. The set is the Sandbox's own: each windowed block takes its shape from one of
+   the six challenges (01 steps, 02 an eye, 03 a folded page, 04 three doors, 05 a keyhole, 06 a cracked ruler), and the
+   rest come from sand play (upturned buckets, a dune, a slab, a drip-castle spire).
    There is no blueprint. The blocks start in two loose piles in the shadows; drag any of them anywhere. A block you
    let go of falls until it lands on something, and if its weight hangs past what holds it up, it tips over and falls.
    Double-tap a block to turn it. Six blocks carry a coloured window. "Show me one way" builds a sample the way a friend might, then the blocks are yours again.
@@ -11,44 +13,46 @@
    A saved build that is already a clubhouse opens as one. */
 (function (S) {
   'use strict';
-  const GROUND = 380, WORLD = 700, TOP = 96, LIGHT = [215, 485];
+  const GROUND = 380, WORLD = 700, TOP = 46, LIGHT = [215, 485];
   const D = [10, -7], N = 12; // the depth of every block (up and to the right), drawn as stacked slices
-  const ring = (cx, cy, r) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
   const COL = { '01': '#EF322D', '02': '#76E2CD', '03': '#EE7C2D', '04': '#76CEE1', '05': '#F6B93B', '06': '#9B5DE5' };
-  const withHoles = (d, win) => d + win.map(([, x, y, r]) => ring(x, y, r)).join('');
+  const withHoles = (d, win) => d + win.map((w) => w[3]).join('');
   // the clubhouse paint for each kind of block, in its own units: big half-circles and arcs in three colours on cream
   const RED = '#C8332B', ORANGE = '#EE7C2D', NAVY = '#00225A', CREAM = '#F2E8D5';
   const PAINT = {
-    plank: `<rect width="144" height="18" fill="${CREAM}"/>${[0, 36, 72, 108].map((x, k) => `<path d="M${x} 18a18 18 0 0 1 36 0z" fill="${k % 2 ? NAVY : RED}"/>`).join('')}`,
-    tower: `<rect width="40" height="100" fill="${CREAM}"/><path d="M0 22a20 20 0 0 1 40 0z" fill="${ORANGE}"/><path d="M0 100V58a42 42 0 0 1 40 42z" fill="${RED}"/><path d="M40 100V82a18 18 0 0 0-18 18z" fill="${NAVY}"/>`,
-    cube: `<rect width="32" height="48" fill="${ORANGE}"/><circle cx="16" cy="30" r="11" fill="${CREAM}"/><path d="M0 0h14a14 14 0 0 1-14 14z" fill="${NAVY}"/>`,
-    door: `<rect width="96" height="48" fill="${RED}"/><path d="M96 0v26a26 26 0 0 1-26-26z" fill="${ORANGE}"/><path d="M0 0h22a22 22 0 0 1-22 22z" fill="${CREAM}"/>`,
-    arch: `<rect width="132" height="40" fill="${CREAM}"/><rect width="132" height="6" fill="${NAVY}"/><path d="M0 40V18a22 22 0 0 1 20 22z" fill="${RED}"/><path d="M132 40V18a22 22 0 0 0-20 22z" fill="${RED}"/>`,
-    roof: `<rect width="132" height="66" fill="${RED}"/><path d="M22 66a44 44 0 0 1 88 0z" fill="${CREAM}"/><path d="M54 0h24v10H54z" fill="${NAVY}"/>`,
-    post: `<rect width="20" height="44" fill="${NAVY}"/><path d="M0 44V30a14 14 0 0 1 14 14z" fill="${ORANGE}"/>`,
-    cloud: `<rect width="92" height="46" fill="${CREAM}"/><circle cx="20" cy="36" r="5" fill="${ORANGE}"/><circle cx="74" cy="36" r="5" fill="${ORANGE}"/><path d="M30 46a16 16 0 0 1 32 0z" fill="${RED}"/>`
+    stair: `<rect width="96" height="72" fill="${CREAM}"/><path d="M0 72a36 36 0 0 1 72 0z" fill="${RED}"/><path d="M96 0v30a24 24 0 0 1-24-30z" fill="${ORANGE}"/>`,
+    eye: `<rect width="88" height="50" fill="${ORANGE}"/><path d="M14 0a30 24 0 0 0 60 0z" fill="${CREAM}"/><path d="M14 50a30 24 0 0 1 60 0z" fill="${NAVY}"/>`,
+    page: `<rect width="52" height="84" fill="${CREAM}"/><path d="M36 0L52 18H36z" fill="${NAVY}"/><path d="M0 84a26 20 0 0 1 52 0z" fill="${ORANGE}"/><path d="M0 0h20a20 20 0 0 1-20 20z" fill="${RED}"/>`,
+    doors: `<rect width="120" height="56" fill="${RED}"/>${[0, 40, 80].map((x) => `<path d="M${x} 0h40a20 16 0 0 1-40 0z" fill="${CREAM}"/>`).join('')}`,
+    key: `<rect width="64" height="64" fill="${CREAM}"/><path d="M0 32h64L48 64H16z" fill="${RED}"/><path d="M16 0h32a16 12 0 0 1-32 0z" fill="${NAVY}"/>`,
+    ruler: `<rect width="132" height="30" fill="${NAVY}"/><path d="M0 30a22 22 0 0 1 36 0z" fill="${ORANGE}"/><path d="M96 30a22 22 0 0 1 36 0z" fill="${ORANGE}"/>`,
+    bucket: `<rect width="48" height="40" fill="${ORANGE}"/><path d="M0 40a24 22 0 0 1 48 0z" fill="${CREAM}"/><rect width="48" height="7" fill="${NAVY}"/>`,
+    dune: `<rect width="64" height="40" fill="${RED}"/><path d="M34 40a15 15 0 0 1 30 0z" fill="${CREAM}"/>`,
+    slab: `<rect width="130" height="14" fill="${CREAM}"/>${[0, 26, 52, 78, 104].map((x, k) => `<path d="M${x} 14a13 12 0 0 1 26 0z" fill="${k % 2 ? ORANGE : RED}"/>`).join('')}`,
+    spire: `<rect width="40" height="44" fill="${CREAM}"/><rect width="40" height="19" fill="${RED}"/><path d="M8 44a12 11 0 0 1 24 0z" fill="${NAVY}"/>`
   };
-  // in the doorway block's arch, a painted door
-  const DOOR = `<path d="M31 48V30a17 17 0 0 1 34 0V48z" fill="${NAVY}"/><path d="M48 31v17" stroke="${CREAM}" stroke-opacity=".35" stroke-width="1.2"/><circle cx="58" cy="40" r="1.8" fill="${ORANGE}"/>`;
+  // in the two open doorways of the three-door block, painted doors
+  const DOOR = `<path d="M16 56V26L36 20V56z" fill="${NAVY}"/><path d="M84 56V20L104 26V56z" fill="${NAVY}"/><circle cx="32" cy="40" r="1.8" fill="${ORANGE}"/><circle cx="88" cy="40" r="1.8" fill="${ORANGE}"/>`;
 
-  // shapes in their own units (top-left at 0 0); solids are the rectangles that touch and hold things up
-  const plank = (name) => ({ name, paint: 'plank', w: 144, h: 18, d: 'M0 0h144v18H0z', solids: [[0, 0, 144, 18]], win: [] });
-  const tower = (name, a, b) => ({ name, paint: 'tower', w: 40, h: 100, v: 1, d: 'M0 100V20a20 20 0 0 1 40 0V100z', solids: [[0, 20, 40, 80], [7, 5, 26, 15]], win: [[a, 20, 36, 10], [b, 20, 70, 10]] });
-  const cube = (name) => ({ name, paint: 'cube', w: 32, h: 48, v: 1, d: 'M0 0h32v48H0z', solids: [[0, 0, 32, 48]], win: [] });
+  // shapes in their own units (top-left at 0 0); solids are the rectangles that touch and hold things up.
+  // a window is [id, centre x, centre y, its outline]; marks are lines pressed into the sand
+  const bucket = (name) => ({ name, paint: 'bucket', w: 48, h: 40, d: 'M10 0H38L48 40H0z', solids: [[0, 30, 48, 10], [5, 15, 38, 15], [10, 0, 28, 15]], win: [], marks: 'M9 6H39' });
   const BLOCKS = [
-    plank('long plank'), plank('second long plank'),
-    tower('tower with windows 01 and 02', '01', '02'), tower('tower with windows 03 and 04', '03', '04'),
-    cube('small block'), cube('second small block'),
-    { name: 'doorway block', paint: 'door', door: 1, w: 96, h: 48, d: 'M0 48V0H96V48H66V30a18 18 0 0 0-36 0V48z', solids: [[0, 0, 96, 12], [0, 12, 30, 36], [66, 12, 30, 36]], win: [] },
-    { name: 'arch', paint: 'arch', w: 132, h: 40, d: 'M0 40V0H132V40H112a46 26 0 0 0-92 0z', solids: [[0, 0, 132, 14], [0, 14, 20, 26], [112, 14, 20, 26]], win: [] },
-    { name: 'roof with window 05', paint: 'roof', w: 132, h: 66, d: 'M0 66L54 0H78L132 66z', solids: [[0, 44, 132, 22], [18, 22, 96, 22], [50, 0, 32, 22]], win: [['05', 66, 42, 12]] },
-    { name: 'post', paint: 'post', w: 20, h: 44, v: 1, d: 'M0 0h20v44H0z', solids: [[0, 0, 20, 44]], win: [] },
-    { name: 'cloud with window 06', paint: 'cloud', w: 92, h: 46, d: 'M14 46a14 14 0 0 1 0-26a17 17 0 0 1 24-12a19 19 0 0 1 32 4a15 15 0 0 1 16 22a12 12 0 0 1-4 12z', solids: [[2, 12, 86, 34]], win: [['06', 46, 29, 10]] }
+    { name: 'steps with window 1', paint: 'stair', w: 96, h: 72, d: 'M0 72V54H24V36H48V18H72V0H96V72z', solids: [[0, 54, 96, 18], [24, 36, 72, 18], [48, 18, 48, 18], [72, 0, 24, 18]], win: [['01', 74, 46, 'M60 58V46H72V34H88V58z']], marks: '' },
+    { name: 'eye with window 2', paint: 'eye', w: 88, h: 50, d: 'M20 0H68Q108 25 68 50H20Q-20 25 20 0z', solids: [[20, 0, 48, 50], [8, 10, 72, 30], [1, 20, 86, 10]], win: [['02', 44, 25, 'M18 25Q44 2 70 25Q44 48 18 25z']], marks: '' },
+    { name: 'folded page with window 3', paint: 'page', w: 52, h: 84, d: 'M0 0H36L52 18V84H0z', solids: [[0, 18, 52, 66], [0, 0, 36, 18]], win: [['03', 26, 48, 'M10 30H42V39H10zM10 45H42V54H10zM10 60H30V69H10z']], marks: 'M36 0V18H52' },
+    { name: 'three doors with window 4', paint: 'doors', door: 1, w: 120, h: 56, d: 'M0 56V0H120V56H104V26L84 20V56H36V20L16 26V56z', solids: [[0, 0, 120, 20], [0, 20, 16, 36], [36, 20, 48, 36], [104, 20, 16, 36]], win: [['04', 60, 36, 'M50 50V24L70 18V50z']], marks: '' },
+    { name: 'keyhole with window 5', paint: 'key', w: 64, h: 64, d: 'M16 0H48L64 32L48 64H16L0 32z', solids: [[16, 0, 32, 64], [8, 16, 48, 32], [1, 29, 62, 6]], win: [['05', 32, 31, 'M27 33A11 11 0 1 1 37 33L42 50H22z']], marks: '' },
+    { name: 'cracked ruler with window 6', paint: 'ruler', w: 132, h: 30, d: 'M0 0H132V30H0z', solids: [[0, 0, 132, 30]], win: [['06', 66, 15, 'M36 24L60 5L69 13L97 6L72 25L63 17z']], marks: 'M10 0v9M20 0v5M30 0v9M102 0v9M112 0v5M122 0v9' },
+    bucket('bucket shape'), bucket('second bucket shape'),
+    { name: 'dune', paint: 'dune', w: 64, h: 40, d: 'M0 40Q40 36 52 0H64V40z', solids: [[0, 36, 64, 4], [28, 22, 36, 14], [46, 0, 18, 22]], win: [], marks: '' },
+    { name: 'slab', paint: 'slab', w: 130, h: 14, d: 'M0 0H130V14H0z', solids: [[0, 0, 130, 14]], win: [], marks: '' },
+    { name: 'drip-castle spire', paint: 'spire', w: 40, h: 44, d: 'M2 44Q-2 34 8 32Q6 22 14 20Q12 10 20 0Q28 10 26 20Q34 22 32 32Q42 34 38 44z', solids: [[2, 32, 36, 12], [9, 18, 22, 14], [15, 0, 10, 18]], win: [], marks: '' }
   ];
   // two loose piles in the shadows, dropped in this order: [block, x, turn]
-  const PILE = [[0, 12, 0], [4, 170, 0], [2, 30, 90], [8, 18, 0], [9, 164, 90], [7, 500, 0], [5, 652, 0], [1, 490, 0], [6, 512, 0], [3, 522, 90], [10, 526, 0]];
+  const PILE = [[9, 4, 0], [3, 8, 0], [6, 142, 0], [1, 24, 0], [8, 134, 0], [2, 26, 90], [5, 500, 0], [7, 642, 0], [0, 510, 0], [4, 634, 0], [10, 574, 0]];
   // one way to build it, in the light
-  const SAMPLE = [[1, 540, 0], [2, 230, 0], [3, 430, 0], [4, 270, 0], [6, 302, 0], [5, 398, 0], [0, 278, 0], [7, 284, 0], [8, 284, 0], [9, 340, 0], [10, 304, 0]];
+  const SAMPLE = [[7, 560, 0], [0, 216, 0], [3, 312, 0], [6, 432, 0], [1, 328, 0], [2, 432, 0], [5, 298, 0], [8, 432, 0], [9, 299, 0], [4, 332, 0], [10, 344, 0]];
 
   // turning: a quarter turn clockwise each time; the turned shape keeps its top-left at 0 0
   const dims = (b, r) => (r % 180 ? [b.h, b.w] : [b.w, b.h]);
@@ -63,27 +67,27 @@
     const id = `bk-s${i}`;
     const slices = Array.from({ length: N }, (_, k) => {
       const t = 1 - k / N, shade = Math.round(92 + 34 * (1 - t));
-      return `<use class="bk-slice" href="#${id}" x="${(D[0] * t).toFixed(1)}" y="${(D[1] * t).toFixed(1)}" fill="rgb(${shade + 52},${shade + 14},${Math.round(shade * .55)})"/>`;
+      return `<use class="bk-slice" href="#${id}" x="${(D[0] * t).toFixed(1)}" y="${(D[1] * t).toFixed(1)}" fill="rgb(${shade + 34},${shade - 2},${Math.round(shade * .62)})"/>`;
     }).join('');
-    const wins = b.win.map(([cid, x, y, r]) => `<g class="bk-win" data-win="${cid}" style="--c:${COL[cid]}">
-        <circle cx="${x}" cy="${y}" r="${r + 1}" fill="#1A0F06"/><circle cx="${x}" cy="${y}" r="${r + 1}" class="bk-glow" fill="url(#bk-wg)"/><circle cx="${x}" cy="${y}" r="${r + 1}" class="bk-acr"/>
-        <path d="M${x - r * .62} ${y - r * .2}a${r * .66} ${r * .66} 0 0 1 ${r * .5} ${-r * .48}" class="bk-glint"/>
-        <path class="bk-frame" d="M${x - r} ${y}h${2 * r}M${x} ${y - r}v${2 * r}" stroke="${CREAM}" stroke-width="1.8"/><circle class="bk-frame" cx="${x}" cy="${y}" r="${r + .5}" fill="none" stroke="${CREAM}" stroke-width="2.6"/></g>`).join('');
+    const wins = b.win.map(([cid, x, y, p]) => `<g class="bk-win" data-win="${cid}" style="--c:${COL[cid]}">
+        <path d="${p}" fill="#1A0F06" stroke="#1A0F06" stroke-width="2"/><path d="${p}" class="bk-glow" fill="url(#bk-wg)"/><path d="${p}" class="bk-acr"/>
+        <path class="bk-frame" d="${p}" fill="none" stroke="${CREAM}" stroke-width="3" stroke-linejoin="round"/></g>`).join('');
     return `<g class="bk" data-i="${i}" tabindex="0" role="button" style="--i:${i}">
       <defs><path id="${id}" d="${withHoles(b.d, b.win)}" fill-rule="evenodd"/><clipPath id="bk-c${i}"><path d="${withHoles(b.d, b.win)}" clip-rule="evenodd"/></clipPath></defs>
       ${slices}<g transform="translate(${D[0] / 2} ${D[1] / 2})"><g class="bk-turn">${wins}</g></g>
-      <use href="#${id}" fill="url(#bk-grain${b.v ? 'v' : ''})"/>
+      <pattern id="bk-p${i}" patternUnits="userSpaceOnUse" width="190" height="190" patternTransform="translate(${(i * 37) % 190} ${(i * 71) % 190})"><image href="img/sand.jpg?v=1" width="190" height="190"/></pattern>
+      <use href="#${id}" fill="url(#bk-p${i})"/>
       <use href="#${id}" fill="#4A2A0C" opacity="${[.04, .1, .12, .02, 0, .08, .06, 0, .09, .05, .03][i]}"/>
       <use href="#${id}" fill="none" stroke="rgba(70,40,10,.55)" stroke-width="1"/>
+      <path class="bk-marks" d="${b.marks}" fill="none" stroke="#4A2A0C" stroke-opacity=".7" stroke-width="1.6"/>
       <g class="bk-club"><g clip-path="url(#bk-c${i})"><g filter="url(#bk-paint)">${PAINT[b.paint]}</g><rect x="-10" y="-10" width="${b.w + 20}" height="${b.h + 20}" fill="url(#bk-kraft)" opacity=".4" style="mix-blend-mode:multiply"/></g>
         ${b.door ? DOOR : ''}<path d="${withHoles(b.d, b.win)}" fill="none" stroke="#6E4B26" stroke-width="1.6" stroke-linejoin="round"/></g></g>`;
   };
 
   const sceneSVG = () => `
-    <svg class="bh-svg" viewBox="0 ${TOP} ${WORLD} ${420 - TOP}" role="group" aria-label="Building area: wooden blocks on a floor, with a pool of light in the middle">
+    <svg class="bh-svg" viewBox="0 ${TOP} ${WORLD} ${420 - TOP}" role="group" aria-label="Building area: blocks cast in layered sand, on a floor, with a pool of light in the middle">
       <defs>
-        <pattern id="bk-grain" patternUnits="userSpaceOnUse" width="340" height="340" patternTransform="translate(17 9)"><image href="img/maple.jpg?v=2" width="340" height="340"/></pattern>
-        <pattern id="bk-grainv" patternUnits="userSpaceOnUse" width="340" height="340" patternTransform="rotate(90) translate(40 0)"><image href="img/maple.jpg?v=2" width="340" height="340"/></pattern>
+        <pattern id="bk-grain" patternUnits="userSpaceOnUse" width="340" height="340" patternTransform="translate(17 9)"><image href="img/sand.jpg?v=1" width="340" height="340"/></pattern>
         <pattern id="bk-kraft" patternUnits="userSpaceOnUse" width="192" height="192"><image href="img/cardboard.jpg?v=1" width="192" height="192"/></pattern>
         <filter id="bk-paint" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.4 0.03" numOctaves="2" seed="2" result="b"/><feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.45 1.25" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
         <filter id="bk-brush" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.1" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter>
@@ -123,7 +127,7 @@
   };
 
   S.blockHouse = function (host) {
-    const store = S.store('blocks', { pos: null });
+    const store = S.store('sandblocks', { pos: null });
     host.innerHTML = `
       <p class="bh-hint">Drag the blocks into the light, any way you like, and double-tap a block to turn it. Get all six coloured windows into the light.</p>
       <div class="bh-stage">${sceneSVG()}<p class="bh-caption" aria-hidden="true"></p></div>
@@ -136,6 +140,7 @@
       <p class="bh-keys">With a keyboard: Tab to a block, Enter to pick it up, arrow keys to move it, R to turn it, Enter to set it down.</p>`;
     const svg = S.$(host, '.bh-svg'), layer = S.$(host, '.bk-layer'), ghost = S.$(host, '.bk-ghost'), chips = S.$(host, '.bh-chips');
     const els = S.$$(host, '.bk'), turns = els.map((g) => S.$(g, '.bk-turn')), paths = els.map((g) => S.$(g, 'defs path'));
+    const marks = els.map((g) => S.$(g, '.bk-marks'));
     const clubs = els.map((g) => S.$(g, '.bk-club')), over = S.$(host, '.bk-over'), caption = S.$(host, '.bh-caption'), hint = S.$(host, '.bh-hint');
     const btn = (k) => S.$(host, `[data-bh="${k}"]`), keys = S.$(host, '.bh-keys');
     const still = () => S.reducedMotion();
@@ -187,7 +192,7 @@
     const tf = (s) => `translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px)`;
     const put = (i) => {
       const m = mat(BLOCKS[i], st[i].r), w = wedged.get(i);
-      paths[i].setAttribute('transform', m); turns[i].setAttribute('transform', m); clubs[i].setAttribute('transform', m);
+      paths[i].setAttribute('transform', m); turns[i].setAttribute('transform', m); clubs[i].setAttribute('transform', m); marks[i].setAttribute('transform', m);
       els[i].style.transform = w ? `translate(${w.px}px, ${w.py}px) rotate(${w.a.toFixed(1)}deg) translate(${(st[i].x - w.px).toFixed(1)}px, ${(st[i].y - w.py).toFixed(1)}px)` : tf(st[i]);
     };
     const unwedge = () => { const was = [...wedged.keys()]; wedged.clear(); was.forEach(put); };
@@ -442,7 +447,7 @@
       await settle();
     };
 
-    S.$(host, '[data-bh="sample"]').addEventListener('click', () => { backToBlocks(); byHand = false; go(SAMPLE, false); });
+    S.$(host, '[data-bh="sample"]').addEventListener('click', () => { backToBlocks(); armed = true; byHand = false; go(SAMPLE, false); });
     S.$(host, '[data-bh="knock"]').addEventListener('click', () => { backToBlocks(); S.announce('Knocked down. The blocks are back in their piles.'); go(PILE, true); });
 
     // your last build, or the two piles

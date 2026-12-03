@@ -50,7 +50,7 @@
     bucket('bucket shape'), bucket('second bucket shape'),
     { name: 'dune', paint: 'dune', w: 72, h: 24, d: 'M0 24Q34 21 46 0H72V24z', solids: [[0, 20, 72, 4], [32, 10, 40, 10], [46, 0, 26, 10]], win: [], marks: '' },
     { name: 'slab', paint: 'slab', w: 96, h: 24, d: 'M0 0H96V24H0z', solids: [[0, 0, 96, 24]], win: [], marks: '' },
-    { name: 'drip-castle spire', paint: 'spire', w: 48, h: 48, d: 'M2 48Q-3 37 10 35Q7 24 16 22Q14 10 24 0Q34 10 32 22Q41 24 38 35Q51 37 46 48z', solids: [[2, 35, 44, 13], [10, 20, 28, 15], [18, 0, 12, 20]], win: [], marks: '' },
+    { name: 'drip-castle spire', paint: 'spire', w: 48, h: 48, d: 'M2 48Q-3 37 10 35Q7 24 16 22Q14 10 24 0Q34 10 32 22Q41 24 38 35Q51 37 46 48z', solids: [[0, 35, 48, 13], [10, 20, 28, 15], [18, 0, 12, 20]], win: [], marks: '' },
     brick('brick'), brick('second brick')
   ];
   // two loose piles in the shadows, dropped in this order: [block, x, turn]
@@ -151,6 +151,8 @@
     const st = BLOCKS.map(() => ({ x: 0, y: -999, r: 0 }));
     let held = -1, busy = false, again = false, lastLit = '', club = false, clubTimer = 0, armed = true;
     let byHand = store.data.byHand !== false; // false while the sample build stands untouched
+    const grabs = BLOCKS.map(() => 0); // how often each block has been taken: an old fall never moves a block taken since
+    let stopGo = null;
     const wedged = new Map(); // blocks off balance but held in place by a neighbour: how far they lean
 
     /* ---------- geometry ---------- */
@@ -160,10 +162,10 @@
     const xo = (a, b) => Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0]);
     const overlaps = (a, b) => xo(a, b) > .5 && Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]) > .5;
     // lift a block until it no longer sits inside anything
-    const lift = (i, s) => {
+    const lift = (i, s, obs = others(i)) => {
       for (let k = 0; k < 30; k++) {
         const mine = rects(i, s), hit = [];
-        others(i).forEach((o) => mine.forEach((m) => { if (overlaps(m, o)) hit.push(o[1] - (m[1] - s.y) - m[3]); }));
+        obs.forEach((o) => mine.forEach((m) => { if (overlaps(m, o)) hit.push(o[1] - (m[1] - s.y) - m[3]); }));
         if (!hit.length) { s.y = Math.min(s.y, GROUND - dims(BLOCKS[i], s.r)[1]); return s; }
         s.y = Math.min(...hit);
       }
@@ -230,7 +232,7 @@
       if (dist > 1) await play(els[i], [{ transform: from }, { transform: tf(st[i]) }], 110 + 22 * Math.sqrt(dist), 'cubic-bezier(.55,0,1,.45)');
     };
     const tip = async (i, t) => {
-      const s = st[i], [w, h] = size(i), dir = t.tip, px = t.px, by = t.bottom, oldX = s.x, oldY = s.y;
+      const s = st[i], grab = grabs[i], [w, h] = size(i), dir = t.tip, px = t.px, by = t.bottom, oldX = s.x, oldY = s.y;
       // tipped a quarter turn, it would lie across the edge it went over
       const r2 = (s.r + (dir > 0 ? 90 : 270)) % 360, [nw, nh] = dims(BLOCKS[i], r2);
       const ty = dir > 0 ? by - (px - oldX) : by - (oldX + w - px);
@@ -238,7 +240,10 @@
       const free = (c) => !rects(i, c).some((m) => others(i).some((o) => overlaps(m, o)));
       const turned = { r: r2, x: dir > 0 ? px : px - nw, y: ty }, slid = { r: s.r, x: oldX + (dir > 0 ? px - oldX : px - (oldX + w)), y: oldY };
       clampX(i, turned); clampX(i, slid);
-      if (!free(ty + nh <= GROUND + .5 ? turned : slid)) {
+      const canTurn = ty + nh <= GROUND + .5 && free(turned);
+      if (!canTurn && !free(slid)) {
+        const back = { r: s.r, x: px - w / 2, y: oldY };
+        if (free(clampX(i, back))) { const from = tf(s); s.x = back.x; put(i); await play(els[i], [{ transform: from }, { transform: tf(s) }], 160, 'ease-out'); return; }
         // pinned by a neighbour: it leans there, its far end tipped down to whatever is below
         const far = dir > 0 ? [px, 0, oldX + w - px, 1] : [oldX, 0, px - oldX, 1], L = far[2];
         let drop = GROUND - by;
@@ -246,13 +251,15 @@
         wedged.set(i, { a: dir * Math.min(70, Math.atan2(Math.max(0, drop), Math.max(L, 1)) * 180 / Math.PI), px, py: by });
         put(i); return;
       }
-      if (ty + nh <= GROUND + .5) {
+      if (canTurn) {
         await play(els[i], [{ transform: pose(0, 0, 0) }, { transform: pose(90 * dir, 0, 0) }], 300, 'cubic-bezier(.5,0,.9,.6)');
+        if (grabs[i] !== grab) return;
         s.r = r2; s.x = dir > 0 ? px : px - nw; s.y = ty;
       } else {
         // too long to turn over before it meets the floor: it tilts and slides off the edge instead
         const dx = dir > 0 ? px - oldX : px - (oldX + w);
         await play(els[i], [{ transform: pose(0, 0, 0) }, { transform: pose(18 * dir, dx * .5, 0) }, { transform: pose(0, dx, 0) }], 260, 'ease-in');
+        if (grabs[i] !== grab) return;
         s.x = oldX + dx;
       }
       clampX(i, s); lift(i, s); put(i);
@@ -279,7 +286,7 @@
       svg.classList.toggle('all-lit', lit.size === 6);
       clearTimeout(clubTimer);
       if (lit.size < 6) armed = true; // after "Back to the blocks", it waits until a window leaves the light and comes back
-      if (lit.size === 6 && announce && armed && !club && held < 0) clubTimer = setTimeout(() => { if (!busy && held < 0) becomeClub(true); }, still() ? 0 : 900);
+      if (lit.size === 6 && announce && armed && !club && held < 0) clubTimer = setTimeout(() => { if (!busy && held < 0 && !drag) becomeClub(true); }, still() ? 0 : 900);
       const key = [...lit].sort().join(' ');
       chips.innerHTML = Object.keys(COL).map((id, n) => `<li><span class="bh-chip${lit.has(id) ? ' on' : ''}" style="--c:${COL[id]}" aria-label="Window ${n + 1} is in the ${lit.has(id) ? 'light' : 'shadow'}"><i aria-hidden="true"></i>${n + 1}</span></li>`).join('');
       if (announce && key !== lastLit) {
@@ -302,19 +309,35 @@
     const label = (i) => els[i].setAttribute('aria-label', `${BLOCKS[i].name[0].toUpperCase()}${BLOCKS[i].name.slice(1)}, ${where(i)}.`);
 
     const save = () => { store.data.pos = st.map((s) => [Math.round(s.x * 10) / 10, Math.round(s.y * 10) / 10, s.r]); store.data.byHand = byHand; store.save(); };
+    // no block may sit inside another (a build that was interrupted can leave that): from the floor up, each makes way
+    const untangle = () => {
+      const placed = [];
+      st.map((s, i) => [s.y + size(i)[1], i]).filter(([, i]) => i !== held).sort((a, b) => b[0] - a[0]).forEach(([, i]) => {
+        const y = st[i].y;
+        lift(i, st[i], placed);
+        if (st[i].y !== y) put(i);
+        placed.push(...rects(i));
+      });
+    };
     // let everything that is not held up fall, and everything off balance tip, lowest first
     const settle = async () => {
       if (busy) { again = true; return; }
       busy = true;
+      const tips = new Map();
       do {
-        again = false;
-        for (let guard = 0; guard < 60; guard++) {
+        again = false; untangle();
+        for (let guard = 0; guard < 120; guard++) {
           const cand = st.map((s, i) => [s.y + size(i)[1], i]).filter(([, i]) => i !== held).sort((a, b) => b[0] - a[0]);
           let moved = false;
           for (const [, i] of cand) {
             const t = support(i);
-            if (t.ok || (t.tip && wedged.has(i))) continue;
-            if (t.fall) await fallTo(i, landing(i, st[i])); else await tip(i, t);
+            if (t.ok || (t.tip && (wedged.has(i) || (tips.get(i) || 0) > 3))) continue;
+            if (t.tip) tips.set(i, (tips.get(i) || 0) + 1);
+            if (t.fall) {
+              const y = landing(i, st[i]);
+              if (y - st[i].y < .05) continue; // nowhere further to fall
+              await fallTo(i, y);
+            } else await tip(i, t);
             moved = true; break;
           }
           if (!moved) break;
@@ -333,7 +356,11 @@
       ghost.setAttribute('d', BLOCKS[i].d);
       ghost.setAttribute('transform', `translate(${s.x.toFixed(1)} ${s.y.toFixed(1)}) ${mat(BLOCKS[i], s.r)}`);
     };
-    const pick = (i) => { unwedge(); byHand = true; held = i; els[i].setAttribute('aria-pressed', 'true'); order(); light(false); settle(); };
+    const pick = (i) => {
+      if (stopGo) stopGo();
+      if (held >= 0 && held !== i) els[held].removeAttribute('aria-pressed');
+      grabs[i]++; if (els[i].getAnimations) els[i].getAnimations().forEach((a) => a.cancel());
+      unwedge(); byHand = true; held = i; els[i].setAttribute('aria-pressed', 'true'); order(); light(false); settle(); };
     const drop = async (i) => {
       st[i].x = snap(i, st[i]); lift(i, st[i]);
       held = -1; els[i].removeAttribute('aria-pressed'); showGhost(-1);
@@ -341,7 +368,8 @@
       await settle();
     };
     const turn = (i) => {
-      byHand = true;
+      if (stopGo) stopGo();
+      grabs[i]++; unwedge(); byHand = true;
       const s = st[i], [w, h] = size(i), cx = s.x + w / 2, bottom = s.y + h;
       s.r = (s.r + 90) % 360;
       const [nw, nh] = size(i);
@@ -351,30 +379,36 @@
     };
     const toSVG = (e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
     let drag = null, lastTap = { i: -1, t: 0 };
+    // the drag is followed from the scene, not the block: picking a block up re-stacks the drawing, and a browser
+    // lets go of the pointer of anything that is re-stacked, which used to leave the block hanging
+    svg.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const i = drag.i, p = toSVG(e), dx = p.x - drag.p0.x, dy = p.y - drag.p0.y;
+      if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+      if (!drag.moved) {
+        drag.moved = true;
+        if (club) { backToBlocks(); armed = true; } // pulling a piece of the clubhouse makes it blocks again
+        pick(i); drag.s0 = { x: st[i].x, y: st[i].y };
+      }
+      st[i].x = drag.s0.x + dx; st[i].y = Math.max(TOP - 20, Math.min(GROUND - size(i)[1], drag.s0.y + dy));
+      clampX(i, st[i]); put(i); showGhost(i);
+    });
+    const end = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const was = drag, i = was.i; drag = null;
+      if (was.moved) { drop(i); return; }
+      const now = Date.now();
+      if (club) return;
+      if (lastTap.i === i && now - lastTap.t < 380) { lastTap = { i: -1, t: 0 }; turn(i); } else lastTap = { i, t: now };
+    };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((t) => svg.addEventListener(t, end));
     els.forEach((g, i) => {
       g.addEventListener('pointerdown', (e) => {
-        if (e.button) return;
+        if (e.button || drag) return; // one finger at a time
         e.preventDefault();
-        try { g.setPointerCapture(e.pointerId); } catch (err) { /* synthetic pointer */ }
-        drag = { i, p0: toSVG(e), s0: { x: st[i].x, y: st[i].y }, moved: false };
+        try { svg.setPointerCapture(e.pointerId); } catch (err) { /* synthetic pointer */ }
+        drag = { i, id: e.pointerId, p0: toSVG(e), s0: { x: st[i].x, y: st[i].y }, moved: false };
       });
-      g.addEventListener('pointermove', (e) => {
-        if (!drag || drag.i !== i) return;
-        const p = toSVG(e), dx = p.x - drag.p0.x, dy = p.y - drag.p0.y;
-        if (!drag.moved && Math.hypot(dx, dy) < 4) return;
-        if (!drag.moved) { drag.moved = true; pick(i); }
-        st[i].x = drag.s0.x + dx; st[i].y = Math.max(TOP - 20, Math.min(GROUND - size(i)[1], drag.s0.y + dy));
-        clampX(i, st[i]); put(i); showGhost(i);
-      });
-      const end = () => {
-        if (!drag || drag.i !== i) return;
-        const was = drag; drag = null;
-        if (was.moved) { drop(i); return; }
-        const now = Date.now();
-        if (lastTap.i === i && now - lastTap.t < 380) { lastTap = { i: -1, t: 0 }; turn(i); } else lastTap = { i, t: now };
-      };
-      g.addEventListener('pointerup', end);
-      g.addEventListener('pointercancel', end);
       // keyboard building
       let before = null;
       g.addEventListener('keydown', (e) => {
@@ -451,12 +485,19 @@
       return next;
     };
     // move every block to a new layout one after another, as a friend building (or a knock) would
+    let goes = 0;
     const go = async (plan, tumble) => {
-      if (busy) return;
+      if (stopGo) stopGo();
+      const turnNo = ++goes;
+      while (busy) await new Promise((r) => setTimeout(r, 40));
+      if (turnNo !== goes) return;
       drag = null; held = -1; unwedge(); els.forEach((g) => g.removeAttribute('aria-pressed')); showGhost(-1);
       const target = layout(plan);
       busy = true;
+      let cut = false;
+      const stopped = new Promise((r) => { stopGo = () => { cut = true; stopGo = null; busy = false; r(); }; });
       const moves = plan.map(([i], n) => new Promise((res) => setTimeout(() => {
+        if (cut) { res(); return; } // someone took over
         const from = tf(st[i]);
         st[i] = target[i]; put(i);
         if (!tumble) layer.appendChild(els[i]);
@@ -464,8 +505,9 @@
         const mid = tumble ? `translate(${(st[i].x + (n % 2 ? 30 : -30)).toFixed(0)}px, ${(st[i].y - 60).toFixed(0)}px)` : `translate(${st[i].x.toFixed(1)}px, ${TOP - 30}px)`;
         play(els[i], [{ transform: `${from} rotate(0deg)` }, { transform: `${mid} rotate(${spin / 2}deg)`, offset: .55 }, { transform: `${tf(st[i])} rotate(${spin}deg)` }], tumble ? 700 : 620, 'ease-in-out').then(res);
       }, still() ? 0 : n * (tumble ? 40 : 330))));
-      await Promise.all(moves);
-      busy = false;
+      await Promise.race([Promise.all(moves), stopped]);
+      if (cut) return;
+      stopGo = null; busy = false;
       await settle();
     };
 

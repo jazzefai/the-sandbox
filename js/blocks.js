@@ -153,7 +153,6 @@
     let byHand = store.data.byHand !== false; // false while the sample build stands untouched
     const grabs = BLOCKS.map(() => 0); // how often each block has been taken: an old fall never moves a block taken since
     let stopGo = null;
-    const wedged = new Map(); // blocks off balance but held in place by a neighbour: how far they lean
 
     /* ---------- geometry ---------- */
     const size = (i) => dims(BLOCKS[i], st[i].r);
@@ -215,11 +214,10 @@
     /* ---------- drawing and motion ---------- */
     const tf = (s) => `translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px)`;
     const put = (i) => {
-      const m = mat(BLOCKS[i], st[i].r), w = wedged.get(i);
+      const m = mat(BLOCKS[i], st[i].r);
       paths[i].setAttribute('transform', m); turns[i].setAttribute('transform', m); clubs[i].setAttribute('transform', m); marks[i].setAttribute('transform', m);
-      els[i].style.transform = w ? `translate(${w.px}px, ${w.py}px) rotate(${w.a.toFixed(1)}deg) translate(${(st[i].x - w.px).toFixed(1)}px, ${(st[i].y - w.py).toFixed(1)}px)` : tf(st[i]);
+      els[i].style.transform = tf(st[i]);
     };
-    const unwedge = () => { const was = [...wedged.keys()]; wedged.clear(); was.forEach(put); };
     const play = (el, frames, ms, easing) => {
       if (still() || !el.animate) return Promise.resolve();
       // the logic runs on a timer, not on the animation: a paused or hidden page can never leave a block hanging
@@ -230,6 +228,21 @@
       const from = tf(st[i]), dist = y - st[i].y;
       st[i].y = y; put(i);
       if (dist > 1) await play(els[i], [{ transform: from }, { transform: tf(st[i]) }], 110 + 22 * Math.sqrt(dist), 'cubic-bezier(.55,0,1,.45)');
+    };
+    const rest = async (i) => {
+      const s = st[i], from = tf(s);
+      const stands = (x, y) => {
+        const c = clampX(i, { r: s.r, x, y });
+        lift(i, c); c.y = landing(i, c);
+        st[i] = c; const ok = c.y >= TOP && support(i).ok; st[i] = s;
+        return ok ? c : null;
+      };
+      let to = null;
+      for (let d = 0; d <= 160 && !to; d += 2) to = [stands(s.x - d, s.y), stands(s.x + d, s.y)].find((c) => c && c.y >= s.y - .5) || null; // beside or below, close by
+      for (let d = 0; d <= WORLD && !to; d += 4) to = stands(s.x - d, TOP - 200) || stands(s.x + d, TOP - 200); // or on top of whatever is there
+      if (!to) return;
+      s.x = to.x; s.y = to.y; put(i);
+      await play(els[i], [{ transform: from }, { transform: tf(s) }], 240, 'ease-in-out');
     };
     const tip = async (i, t) => {
       const s = st[i], grab = grabs[i], [w, h] = size(i), dir = t.tip, px = t.px, by = t.bottom, oldX = s.x, oldY = s.y;
@@ -244,12 +257,7 @@
       if (!canTurn && !free(slid)) {
         const back = { r: s.r, x: px - w / 2, y: oldY };
         if (free(clampX(i, back))) { const from = tf(s); s.x = back.x; put(i); await play(els[i], [{ transform: from }, { transform: tf(s) }], 160, 'ease-out'); return; }
-        // pinned by a neighbour: it leans there, its far end tipped down to whatever is below
-        const far = dir > 0 ? [px, 0, oldX + w - px, 1] : [oldX, 0, px - oldX, 1], L = far[2];
-        let drop = GROUND - by;
-        others(i).forEach((o) => { if (xo(o, far) > .5 && o[1] >= by - .6) drop = Math.min(drop, o[1] - by); });
-        wedged.set(i, { a: dir * Math.min(70, Math.atan2(Math.max(0, drop), Math.max(L, 1)) * 180 / Math.PI), px, py: by });
-        put(i); return;
+        await rest(i); return;
       }
       if (canTurn) {
         await play(els[i], [{ transform: pose(0, 0, 0) }, { transform: pose(90 * dir, 0, 0) }], 300, 'cubic-bezier(.5,0,.9,.6)');
@@ -265,10 +273,17 @@
       clampX(i, s); lift(i, s); put(i);
       await fallTo(i, landing(i, s));
     };
-    // paint lower blocks first, so whatever sits on or beside them covers their sides
+    // every block's side runs right and up, so a block to the right of another, or above it, is drawn after it
     const order = () => {
       const f = document.activeElement;
-      st.map((s, i) => [s.y + size(i)[1], s.x, i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).forEach(([, , i]) => { if (i !== held) layer.appendChild(els[i]); });
+      const R = st.map((s, i) => rects(i)), left = st.map((s, i) => i).filter((i) => i !== held).sort((a, b) => (st[b].y + size(b)[1]) - (st[a].y + size(a)[1]) || st[a].x - st[b].x);
+      const under = (a, b) => R[a].some((p) => R[b].some((q) => // does the side of a run behind b?
+        (q[0] >= p[0] + p[2] - .6 && q[0] < p[0] + p[2] + D[0] && q[1] < p[1] + p[3] && q[1] + q[3] > p[1] + D[1])
+        || (q[1] + q[3] <= p[1] + .6 && q[1] + q[3] > p[1] + D[1] && q[0] < p[0] + p[2] + D[0] && q[0] + q[2] > p[0])));
+      while (left.length) {
+        const k = Math.max(0, left.findIndex((b) => !left.some((a) => a !== b && under(a, b) && !under(b, a))));
+        layer.appendChild(els[left.splice(k, 1)[0]]);
+      }
       if (held >= 0) layer.appendChild(els[held]);
       if (f && els.includes(f) && document.activeElement !== f) f.focus();
     };
@@ -331,7 +346,9 @@
           let moved = false;
           for (const [, i] of cand) {
             const t = support(i);
-            if (t.ok || (t.tip && (wedged.has(i) || (tips.get(i) || 0) > 3))) continue;
+            const high = !t.fall && st[i].y < TOP - .5, n = tips.get(i) || 0;
+            if ((t.ok && !high) || (!t.fall && n > 6)) continue;
+            if (high || (t.tip && n > 2)) { tips.set(i, n + 1); await rest(i); moved = true; break; }
             if (t.tip) tips.set(i, (tips.get(i) || 0) + 1);
             if (t.fall) {
               const y = landing(i, st[i]);
@@ -360,7 +377,7 @@
       if (stopGo) stopGo();
       if (held >= 0 && held !== i) els[held].removeAttribute('aria-pressed');
       grabs[i]++; if (els[i].getAnimations) els[i].getAnimations().forEach((a) => a.cancel());
-      unwedge(); byHand = true; held = i; els[i].setAttribute('aria-pressed', 'true'); order(); light(false); settle(); };
+      byHand = true; held = i; els[i].setAttribute('aria-pressed', 'true'); order(); light(false); settle(); };
     const drop = async (i) => {
       st[i].x = snap(i, st[i]); lift(i, st[i]);
       held = -1; els[i].removeAttribute('aria-pressed'); showGhost(-1);
@@ -369,7 +386,7 @@
     };
     const turn = (i) => {
       if (stopGo) stopGo();
-      grabs[i]++; unwedge(); byHand = true;
+      grabs[i]++; byHand = true;
       const s = st[i], [w, h] = size(i), cx = s.x + w / 2, bottom = s.y + h;
       s.r = (s.r + 90) % 360;
       const [nw, nh] = size(i);
@@ -491,7 +508,7 @@
       const turnNo = ++goes;
       while (busy) await new Promise((r) => setTimeout(r, 40));
       if (turnNo !== goes) return;
-      drag = null; held = -1; unwedge(); els.forEach((g) => g.removeAttribute('aria-pressed')); showGhost(-1);
+      drag = null; held = -1; els.forEach((g) => g.removeAttribute('aria-pressed')); showGhost(-1);
       const target = layout(plan);
       busy = true;
       let cut = false;

@@ -14,13 +14,13 @@
   const INTERPRET = 'Interpret this image without assuming you know its creator\'s intention. What emotion, situation, or idea might it communicate? Give me three distinct interpretations, ranked by how strongly the visible details support them. Identify the visual evidence for each. Distinguish what you observe from what you infer.';
 
   S.views['02'] = function render(root) {
-    const store = S.store('c02', { feeling: 3, custom: '', visual: '', intended: '', other: '', ai: '', step: 1 });
+    const store = S.store('c02', { feeling: 3, custom: '', visual: '', intended: '', shown: '', other: '', ai: '', step: 1 });
     const st = store.data;
     const desc = () => st.visual.trim().replace(/[.\s]+$/, '');
     const imagePrompt = (d) => `Create a conceptual editorial photograph depicting ${d}. Use visual storytelling, intentional composition and atmospheric lighting. No words, lettering, captions or text.`;
     const feelingText = () => (st.feeling === OWN ? st.custom.trim() : FEELINGS[st.feeling]);
     const findings = () => [
-      ['What I intended', st.intended], ['What another person saw', st.other], ['What AI saw', st.ai]
+      ['What I intended', st.intended], ['What I showed, and why', st.shown], ['What another person saw', st.other], ['What AI saw', st.ai]
     ].filter((p) => p[1].trim()).map((p) => `${p[0]}:\n${p[1].trim()}`).join('\n\n');
 
     const body = `
@@ -52,6 +52,11 @@
         })}
         <p class="pull">Notice that AI was not told what the image means. It was only told what it should look like.</p>
         <p class="lede">While the image is generating, predict what another person might see in it.</p>
+        <div class="solo">
+          <p class="solo-h">Make it yours</p>
+          <p>The image you show doesn't have to be the one AI made. Add to it — draw on it, crop it, combine it with something else — or set it aside and make your own version without AI: a sketch, a photo on your phone, a quick collage.</p>
+          <p>Show whichever version you think is most worth testing.</p>
+        </div>
       `)}
       ${S.nextTpl(3, "Continue to Step 3 · See through someone else's eyes")}
       ${S.stepTpl(3, "See through someone else's eyes", `
@@ -84,8 +89,9 @@
       `)}
       ${S.nextTpl(5, 'Continue to Step 5 · Capture your discovery')}
       ${S.stepTpl(5, 'Capture your discovery', `
-        <p class="hint">All three are optional. Write as much or as little as you like.</p>
+        <p class="hint">All four are optional. Write as much or as little as you like.</p>
         <div class="field"><label for="c02-intended">What I intended</label><textarea id="c02-intended" rows="3" maxlength="2000" data-f="intended">${S.esc(st.intended)}</textarea></div>
+        <div class="field"><label for="c02-shown">What I showed, and why</label><textarea id="c02-shown" rows="3" maxlength="2000" data-f="shown">${S.esc(st.shown)}</textarea></div>
         <div class="field"><label for="c02-other">What another person saw</label><textarea id="c02-other" rows="3" maxlength="2000" data-f="other">${S.esc(st.other)}</textarea></div>
         <div class="field"><label for="c02-ai">What AI saw</label><textarea id="c02-ai" rows="3" maxlength="2000" data-f="ai">${S.esc(st.ai)}</textarea></div>
         ${S.promptTpl('c02-findings', { label: 'Copy my findings' })}

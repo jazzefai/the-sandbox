@@ -92,6 +92,8 @@ js/exchange.js             Discovery Exchange: prepare an invitation, show it fu
 js/facilitator.js          facilitator notes: the day start to finish, evaluation criteria, sharing plan, readiness checklist
 js/kit.js                  table-top kit: printable tent cards with a QR code for each challenge
 js/app.js                  hash router and top bar
+tests/blocks.sh            Clubhouse blocks test, run in headless Chrome (see "What was tested")
+tests/stress.py            builds the page for its random stress test
 ```
 
 **Routes**
@@ -210,6 +212,8 @@ The Sandbox does **not** check, simulate or assume any of these. Verify each wit
   - the full-screen view traps focus and Escape returns focus
   - no overflow at 375px with a long Canva link
 - **New tabs:** every outside link opens a new tab with the screen-reader label, and every link within the Sandbox stays in the same tab. Two tabs on the same challenge stay in sync. The index renders at 1280px and 375px with no overflow.
+
+- **Clubhouse blocks** (`#/exchange/clubhouse`): run `tests/blocks.sh` from this folder (needs Google Chrome and python3, about a minute, and it never touches anyone's saved answers). It checks four scenarios (a knock-down, building, taking apart and building again, blocks set down slightly off so they line up, and an interrupted build), then 60 random bursts of drags, taps, builds and knock-downs per seed. It fails if a block is left held, stuck mid-move, overlapping, floating or mostly hidden, or if there's a script error. Pass seeds to try others: `tests/blocks.sh 9 31337`. Touch on a real phone isn't covered.
 
 **Cache:** script and stylesheet links carry a `?v=N` version. Bump it in `index.html` after any edit, so browsers that already loaded the site fetch the new files.
 

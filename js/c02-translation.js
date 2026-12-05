@@ -55,7 +55,6 @@
         <div class="solo">
           <p class="solo-h">Make it yours</p>
           <p>The image you show doesn't have to be the one AI made. Add to it — draw on it, crop it, combine it with something else — or set it aside and make your own version without AI: a sketch, a photo on your phone, a quick collage.</p>
-          <p>Show whichever version you think is most worth testing.</p>
         </div>
       `)}
       ${S.nextTpl(3, "Continue to Step 3 · See through someone else's eyes")}

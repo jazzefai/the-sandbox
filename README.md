@@ -46,6 +46,10 @@ The brand typeface is **Circular** (Lineto), used for everything: headings, labe
 
 If your organization holds a Lineto **web** license, check its terms before putting Circular web fonts on this public site.
 
+## "You are here" strip
+
+Once someone scrolls into the steps, a small strip at the bottom left shows "Step N of M", the step's title, and one line on what to do in it (`S.NOW` in `js/core.js`). Clicking it goes back to that step. It hides near the top of the page and once the footer is in view, and never prints. Added to help anyone who loses their place, especially after switching to another tab; it was suggested with ADHD in mind.
+
 ## Notebook moments
 
 Wherever participants choose or write, the controls sit on a sheet of notebook paper, inspired by disc-bound desk notebooks: warm white dot-grid paper, metal discs along the left edge, and a soft shadow, so the page reads like a notebook lying on whatever background the invitation has.

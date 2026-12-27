@@ -234,12 +234,64 @@
       ${body}
     </section>`;
   };
+  /* "You are here" strip: which step someone has reached, and the one thing to do in it.
+     Stays in view while they scroll, so coming back from another tab takes a glance. */
+  S.NOW = {
+    '01': ['Name something ordinary, then copy the prompt into Claude.', 'Keep asking Claude to change it. Take as long as you like.',
+      'Make five quick choices, then paste the prompt into Claude.', 'Paste the prompt, then make five changes of your own.',
+      'Compare what you did with what Claude predicted.'],
+    '02': ['Describe your feeling as a photograph, without naming it.', 'Make the image, and predict what someone else will see in it.',
+      'Show the image to someone without saying what it means.', 'Change one thing and see whether the meaning changes.',
+      'Jot down what you intended and what others saw, if you like.'],
+    '03': ['Read both briefings, then make your decision.', 'Name a question you care about, then copy the prompt into Copilot.',
+      'Pick your position, then ask Copilot to argue against it.', 'Look for the techniques yourself, then compare with Copilot.',
+      'Show two people opposite briefings and compare what they decide.'],
+    '04': ['Choose a door.', 'Set a trap and hand the device to someone. Optional.',
+      'Pick what fascinates you about people, and what you suspect.', 'Build it in Lovable, predict, then invite someone to play.'],
+    '05': ['Read about the mysterious shop.', 'Give an ordinary object an impossible ability.', 'Imagine what people are really doing with it.'],
+    '06': ['Read about the peculiar world.', 'Choose one familiar rule and suspend it.', 'Imagine who needed that rule, then redesign.']
+  };
+  function bindStrip(root, st) {
+    const art = S.$(root, '[data-challenge]');
+    const now = art && S.NOW[art.dataset.challenge];
+    if (!now) return () => {};
+    root.insertAdjacentHTML('beforeend', `<nav class="here" aria-label="Where you are" hidden>
+      <button type="button" class="here-btn"><span class="here-step"></span><span class="here-title"></span><span class="here-now"></span></button></nav>`);
+    const bar = S.$(root, '.here');
+    const btn = S.$(bar, '.here-btn');
+    const total = S.$$(art, '[data-step]').length;
+    /* Shown once the steps reach the top of the screen; hidden again when the page footer comes into view. */
+    const body = S.$(art, '.ch-body'), foot = S.$(art, '.ch-foot');
+    const onScroll = () => {
+      if (!bar.isConnected) { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); return; }
+      const hide = body.getBoundingClientRect().top > 0 || foot.getBoundingClientRect().top < window.innerHeight;
+      if (bar.hidden !== hide) bar.hidden = hide;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+    btn.addEventListener('click', () => {
+      const h = S.$(art, `#step-${Math.min(st.step, total)}-h`);
+      if (h) { h.focus({ preventScroll: true }); h.closest('[data-step]').scrollIntoView({ behavior: S.reducedMotion() ? 'auto' : 'smooth', block: 'start' }); }
+    });
+    return () => {
+      const n = Math.min(st.step, total);
+      const h = S.$(art, `#step-${n}-h`);
+      const title = h ? h.textContent : '';
+      S.$(bar, '.here-step').textContent = `Step ${n} of ${total}`;
+      S.$(bar, '.here-title').textContent = title;
+      S.$(bar, '.here-now').textContent = now[n - 1] || '';
+      btn.setAttribute('aria-label', `Step ${n} of ${total}: ${title}. ${now[n - 1] || ''} Go to this step.`);
+    };
+  }
   S.nextTpl = function (n, label) {
     return `<p class="next-wrap" data-next-wrap="${n}"><button type="button" class="btn btn-next" data-next="${n}">${label} <span aria-hidden="true">→</span></button></p>`;
   };
   /* Bind data-next buttons. visible(n) lets a challenge gate a continue button. */
   S.bindSteps = function (root, st, save, visible) {
+    const strip = bindStrip(root, st);
     function update() {
+      strip();
       S.$$(root, '[data-step]').forEach((sec) => { sec.hidden = Number(sec.dataset.step) > st.step; });
       S.$$(root, '[data-next-wrap]').forEach((w) => {
         const n = Number(w.dataset.nextWrap);
@@ -264,7 +316,7 @@
     const idx = S.CHALLENGES.indexOf(c);
     const others = S.CHALLENGES.filter((x) => x.id !== id);
     return `
-    <article class="challenge" aria-labelledby="ch-title">
+    <article class="challenge" data-challenge="${id}" aria-labelledby="ch-title">
       <header class="ch-head">
         <p class="ch-meta"><span class="ch-num">${c.id}</span><span class="ch-medium">${S.esc(c.medium)} · ${S.esc(c.verb)}</span></p>
         <h1 id="ch-title" tabindex="-1"><span class="ch-title">${S.esc(c.title)}</span>

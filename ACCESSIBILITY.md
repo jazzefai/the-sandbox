@@ -36,9 +36,47 @@ All seven were fixed and rechecked on 27 December 2026.
 | 6 | Window chips named only by `aria-label` on a plain `span`; lit vs shadow shown mainly by brightness | 4.1.2, 1.4.1 | Visually hidden text ("Window 1 is in the shadow"); a ring for shadow and a filled dot for light | Text present in the page; screenshot |
 | 7 | At 320 px with wider text spacing, "Exchange" in the top menu ran off the screen | 1.4.10, 1.4.12 | Below 352 px the menu tightens and wraps to a second line | No overflow at 320 px, with or without spacing; one line at 375 px |
 
+## Assistive technology compatibility (checked 27 December 2026)
+
+**How it was checked:** Chrome's full accessibility tree, which is what screen readers receive, read through the DevTools protocol for 7 pages. Focus behaviour was scripted in the browser. No screen reader was run.
+
+**Works (verified):**
+- All controls in the tree have a name (21–27 per page). Radios report checked, toggles report pressed, and faded buttons report as disabled.
+- Landmarks: banner, main, the "Sandbox" menu, a labelled region per step, "Other challenges", and "Leaves the Sandbox: Claude" for outside links.
+- Changing page moves focus to the page heading and updates the title.
+- Both overlays (04's player view and the Exchange's full screen) are labelled modal dialogs. They take focus when they open, close on Escape, and return focus to the button that opened them. Focus trapping was read in the code, because simulated Tab presses don't move focus.
+- A faded button says why when activated ("Write something first."), both through `aria-describedby` and a spoken message.
+- Status messages (copied, windows lit, step changes) use a polite live region.
+
+**Issues (not fixed yet):**
+
+| # | Issue | Effect | Suggested fix |
+|---|---|---|---|
+| A1 | Pause buttons (01, 02, 04) change their wording **and** report pressed | A screen reader says "Play the motion, toggle button, pressed", which is confusing | Keep the changing wording and drop `aria-pressed` |
+| A2 | Each prompt box is a focusable `pre` with `aria-label="Prompt text"`, which the tree ignores | The box is reached by Tab but announced without a name | `role="group"` with the same label |
+| A3 | If saved answers change in another tab, the page redraws itself | Focus and a screen reader's reading position are lost (only with two tabs open) | Put focus back on the same control after redrawing |
+
+## Flexible pacing (checked 27 December 2026)
+
+**Works (verified in code and pages):**
+- No time limits anywhere on the site (2.2.1). The only timed changes follow something the person did and can be undone: the clubhouse appears 0.9 s after the sixth window lights ("Back to the blocks" undoes it), and 04's door opens after 0.9 s. With reduced motion both are instant.
+- Looping motion can be paused (2.2.2), and reduced motion stops it.
+- Steps open only when the person presses Continue, never on a timer. Answers and the current step are saved, so people can leave and pick up where they stopped. The strip shows where.
+- The pages say "Take as long as you like", "in any order", and "Leave whenever you like — nothing here is ever marked finished or unfinished."
+- The facilitator plan says "nobody needs to finish everything", gives a 15-minute heads-up before sharing, shares work "finished or not", and says "Nobody has to speak".
+
+**Pressure points (not changed):**
+
+| # | Where | Risk | Suggested change |
+|---|---|---|---|
+| P1 | Facilitator notes: "Take turns · about 3 minutes each" | Too short for someone using AAC, a screen reader, or who needs longer to speak | Add: times are guides, not limits; a partner can read the title aloud; showing it on paper counts |
+| P2 | Facilitator notes: "Close · press Clear everything saved here" on shared devices | Someone still working loses their answers | Add: clear only after the person has finished or said they're done |
+| P3 | "Copied" message clears after 4 s | Someone reading slowly or zoomed in may miss it (screen readers hear it) | Keep it until the next action |
+| P4 | Answers live in one browser only | People can't continue on another device | **Deliberately not changed.** Syncing would need accounts or a server, which would mean data collection (IEEE 7005). Copying the prompts out already works |
+
 ## What couldn't be tested
 
-- **Screen readers** (VoiceOver, NVDA, JAWS): names were checked in code, but nobody listened.
+- **Screen readers** (VoiceOver, NVDA, JAWS): the accessibility tree was checked, but nobody listened. Real Tab presses inside the overlays were not tested.
 - **Real phones, switch access, voice control, screen magnifiers.**
 - **Contrast over photos and textures:** About 100 text items sit on images or gradients the script can't measure. Two spot screenshots (03, 06) looked fine.
 - **Windows High Contrast:** there is a `forced-colors` rule, but it wasn't tested.

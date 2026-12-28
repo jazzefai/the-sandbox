@@ -1,9 +1,14 @@
 /* Discovery Exchange — optional. Prepare an invitation into your discovery, then show it
-   in person: full screen, with a QR code when there's something to open. Nothing is sent
-   anywhere; it stays in this browser. */
+   in person: full screen, with a QR code when there's something to open. It stays in this
+   browser unless the person posts it to the Teams channel themselves: the button opens
+   Microsoft's own "Share to Teams" window, where they choose the channel and press Share. */
 (function (S) {
   'use strict';
   const KINDS = ['An experiment', 'A surprising observation', 'An original invention', "A question I'm still investigating", 'A playable prototype', 'A visual creation', 'A reimagined system', "Something that didn't work"];
+  /* The Sandbox's Teams channel. Paste the channel's link here (in Teams: … next to the channel →
+     Get link to channel) to add "See everyone's discoveries". Posting works without it. */
+  const TEAMS_CHANNEL = '';
+  const SITE = 'https://jazzefai.github.io/the-sandbox/#/exchange';
   const shortLink = (l) => l.replace(/^https?:\/\//, '').replace(/\/$/, '');
   function qrFor(link) {
     try { return `<div class="ex-qr">${S.qrSvg(link, 'QR code that opens ' + link)}</div>`; }
@@ -68,6 +73,8 @@
               <button type="button" class="btn btn-primary" data-show aria-describedby="ex-show-msg">Show full screen</button>
             </p>
             <p class="prompt-hint" id="ex-show-msg" data-showmsg></p>
+            <p class="ex-actions"><button type="button" class="btn" data-teams aria-describedby="ex-teams-note">Post to our Teams channel</button></p>
+            <p class="hint" id="ex-teams-note">Opens Teams so you can choose the channel. Your name will show with your post.${TEAMS_CHANNEL ? ` <a href="${S.esc(TEAMS_CHANNEL)}">See everyone's discoveries</a>` : ''}</p>
             <p><button type="button" class="btn btn-quiet" data-printcard>Print it</button>
                <button type="button" class="btn btn-quiet" data-clear>Start over</button></p>
             <section class="ex-shared" aria-labelledby="ex-shared-h">
@@ -119,6 +126,7 @@
         `<p class="ex-empty">${started() ? 'Start anywhere on the left. Every field is optional.' : 'Yours will appear here. Start anywhere on the left; every field is optional.'}</p>`;
       const ready = hasContent() && linkOK();
       $('[data-show]').setAttribute('aria-disabled', ready ? 'false' : 'true');
+      $('[data-teams]').setAttribute('aria-disabled', ready ? 'false' : 'true');
       $('[data-showmsg]').textContent = !hasContent() ? 'Write something first.' : !linkOK() ? 'Fix the link (it should start with https://) or clear it.' : '';
     }
 
@@ -156,6 +164,24 @@
     $('[data-show]').addEventListener('click', () => {
       if ($('[data-show]').getAttribute('aria-disabled') === 'true') { S.announce($('[data-showmsg]').textContent); return; }
       showFull();
+    });
+    /* The post: title, what kind, where it came from and the invitation, like the full-screen view.
+       The note stays off it: the form promises it's a note for yourself. Teams shows the link as a
+       preview. Kept short so the address stays well inside URL limits. */
+    function teamsText() {
+      const cut = (t, n) => (t.length > n ? t.slice(0, n - 1) + '…' : t);
+      return [
+        'Discovery: ' + (st.title.trim() || 'Untitled discovery'),
+        [st.kind !== null ? KINDS[st.kind] : '', st.from ? 'from ' + st.from : ''].filter(Boolean).join(' · '),
+        cut(st.invite.trim(), 800),
+      ].filter(Boolean).join('\n\n');
+    }
+    $('[data-teams]').addEventListener('click', () => {
+      if ($('[data-teams]').getAttribute('aria-disabled') === 'true') { S.announce($('[data-showmsg]').textContent); return; }
+      const url = 'https://teams.microsoft.com/share?href=' + encodeURIComponent(link() || SITE) +
+        '&msgText=' + encodeURIComponent(teamsText()) + '&preview=true';
+      const w = window.open(url, 'teams-share', 'width=700,height=640');
+      if (w) w.opener = null; else location.href = url;
     });
     $('[data-form]').addEventListener('submit', (e) => e.preventDefault());
     S.$$(root, 'input[name="kind"]').forEach((r) => r.addEventListener('change', () => { st.kind = Number(r.value); save(); update(); }));

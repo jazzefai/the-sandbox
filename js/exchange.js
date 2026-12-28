@@ -9,6 +9,11 @@
      Get link to channel) to add "See everyone's discoveries". Posting works without it. */
   const TEAMS_CHANNEL = '';
   const SITE = 'https://jazzefai.github.io/the-sandbox/#/exchange';
+  /* On iPhones with the Claude app, a scanned claude.ai link opens the app's home screen instead
+     of the artifact. The app's own link rules (claude.ai/.well-known/apple-app-site-association)
+     skip any link ending in #no_universal_links, so claude.ai links without a # get that ending.
+     The artifact loads the same with it. Android has no such opt-out. */
+  const openable = (l) => (/^https?:\/\/(www\.)?claude\.ai\//i.test(l) && !l.includes('#') ? l + '#no_universal_links' : l);
   const shortLink = (l) => l.replace(/^https?:\/\//, '').replace(/\/$/, '');
   function qrFor(link) {
     try { return `<div class="ex-qr">${S.qrSvg(link, 'QR code that opens ' + link)}</div>`; }
@@ -106,10 +111,10 @@
     function linkBlock(big) {
       return `
         <div class="ex-linkblock ${big ? 'is-big' : ''}">
-          ${qrFor(link())}
+          ${qrFor(openable(link()))}
           <div>
             <p class="ex-scan">Scan to open on your phone, or follow the link:</p>
-            <p class="ex-link"><a href="${S.esc(link())}">${S.esc(shortLink(link()))}</a></p>
+            <p class="ex-link"><a href="${S.esc(openable(link()))}">${S.esc(shortLink(link()))}</a></p>
           </div>
         </div>`;
     }
@@ -178,7 +183,7 @@
     }
     $('[data-teams]').addEventListener('click', () => {
       if ($('[data-teams]').getAttribute('aria-disabled') === 'true') { S.announce($('[data-showmsg]').textContent); return; }
-      const url = 'https://teams.microsoft.com/share?href=' + encodeURIComponent(link() || SITE) +
+      const url = 'https://teams.microsoft.com/share?href=' + encodeURIComponent(openable(link()) || SITE) +
         '&msgText=' + encodeURIComponent(teamsText()) + '&preview=true';
       const w = window.open(url, 'teams-share', 'width=700,height=640');
       if (w) w.opener = null; else location.href = url;

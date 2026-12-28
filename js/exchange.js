@@ -38,9 +38,10 @@
         </header>
         <p class="ex-lead"><strong>What did you discover that others might not have?</strong> Creations, experiments, unexpected discoveries, failures and questions from the Sandbox and Open Build all count.</p>
         <ol class="ex-steps" aria-label="How sharing works">
-          <li><span class="ex-step-n" aria-hidden="true">01</span><span><strong>Prepare it here.</strong> A title, a question for the people you show, and a link if you made something they can open. It stays on this device.</span></li>
+          <li><span class="ex-step-n" aria-hidden="true">01</span><span><strong>Prepare it here.</strong> A title, a question for the people you show, and a link if you made something they can open. It stays on this device until you post it.</span></li>
           <li><span class="ex-step-n" aria-hidden="true">02</span><span><strong>Show it full screen.</strong> Your title, your question, and a QR code big enough to scan from across a table.</span></li>
           <li><span class="ex-step-n" aria-hidden="true">03</span><span><strong>Find two people.</strong> Let them try it before you explain anything. Then swap.</span></li>
+          <li><span class="ex-step-n" aria-hidden="true">04</span><span><strong>Post it to Teams.</strong> So everyone can try it, not just the people at your table.</span></li>
         </ol>
         <div class="ch-body exchange-grid">
           <form class="ex-form notebook" novalidate data-form>
@@ -75,11 +76,11 @@
             <p class="hint">Preview</p>
             <div class="ex-card" data-card aria-live="polite"></div>
             <p class="ex-actions">
-              <button type="button" class="btn btn-primary" data-show aria-describedby="ex-show-msg">Show full screen</button>
+              <button type="button" class="btn btn-primary" data-teams aria-describedby="ex-teams-note ex-show-msg">Post to Teams</button>
+              <button type="button" class="btn" data-show aria-describedby="ex-show-msg">Show full screen</button>
             </p>
+            <p class="hint" id="ex-teams-note">Your name shows with your post.${TEAMS_CHANNEL ? ` <a href="${S.esc(TEAMS_CHANNEL)}">See everyone's discoveries</a>` : ''}</p>
             <p class="prompt-hint" id="ex-show-msg" data-showmsg></p>
-            <p class="ex-actions"><button type="button" class="btn" data-teams aria-describedby="ex-teams-note">Post to our Teams channel</button></p>
-            <p class="hint" id="ex-teams-note">Opens Teams so you can choose the channel. Your name will show with your post.${TEAMS_CHANNEL ? ` <a href="${S.esc(TEAMS_CHANNEL)}">See everyone's discoveries</a>` : ''}</p>
             <p><button type="button" class="btn btn-quiet" data-printcard>Print it</button>
                <button type="button" class="btn btn-quiet" data-clear>Start over</button></p>
             <section class="ex-shared" aria-labelledby="ex-shared-h">

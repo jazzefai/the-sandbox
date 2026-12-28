@@ -24,15 +24,17 @@ Reviewed 27 December 2026 against **WCAG 2.2 AA** and the topics in the U.S. Dep
 
 ## Barriers found
 
-| # | Issue | WCAG | Status | Evidence |
+All seven were fixed and rechecked on 27 December 2026.
+
+| # | Issue | WCAG | Fix | How it was checked |
 |---|---|---|---|---|
-| 1 | The "you are here" strip could hide a focused control completely (04) and partly cover others in 01–04 | 2.4.11 Focus Not Obscured | **Fixed locally, not pushed** | Scripted focus test: 1 fully hidden before, 0 after adding `scroll-padding-bottom`. 4 tall answer cards are still clipped at the edge, which AA allows |
-| 2 | Blocks can only be moved by dragging with a pointer. Keyboard works, but someone using touch or a head pointer has no tap-to-pick-up option | 2.5.7 Dragging Movements | Fail (code) | `js/blocks.js`: `pointerdown` starts a drag; nothing else moves a block |
-| 3 | Looping motion with no on-page pause: 02's photo drift (24 s, endless), 04's marquee bulbs and on-air light | 2.2.2 Pause, Stop, Hide | Likely fail | `css/styles.css` lines 675, 1085, 1169. Only the system reduced-motion setting stops them |
-| 4 | Small grey labels on the home cards ("Claude · Investigate intelligence") | 1.4.3 Contrast | Fail, 4.04:1 | Computed: Soft Stone at 80% opacity, 12.5 px |
-| 5 | Clubhouse window chips: grey numbers on dark | 1.4.3 Contrast | Fail, 3.0:1 | Computed: `#5E5C57`, 11.8 px |
-| 6 | Those chips carry their meaning in `aria-label` on a plain `span`, which screen readers often ignore | 4.1.2 | Likely | ARIA doesn't allow names on generic elements. Lit vs shadow is also shown mainly by brightness |
-| 7 | With increased text spacing at 320 px, "Exchange" in the top menu runs off the screen | 1.4.12 Text Spacing | Minor | Screenshot and measurement |
+| 1 | The "you are here" strip could completely hide a focused control (04) and partly cover others in 01–04 | 2.4.11 Focus Not Obscured | `scroll-padding-bottom` keeps focus scrolling above the strip | Scripted focus test: 1 fully hidden before, 0 after. A few tall answer cards are still clipped at the edge, which AA allows |
+| 2 | Blocks could only be moved by dragging with a pointer | 2.5.7 Dragging Movements | Tap a block to choose it, then tap where it should go; tap it again to let go. Choosing doesn't lift it, so nothing else moves | Simulated touch taps: chosen without moving anything, placed at the tapped spot, let go, double-tap still turns. Block tests and all three stress seeds pass |
+| 3 | 02's photo drift and arrow, and 04's marquee bulbs and on-air light, loop with no on-page pause | 2.2.2 Pause, Stop, Hide | "Pause the motion" button on 02 and 04, like 01's. The choice is kept on this device only; with reduced motion on there is nothing to pause, so no button | Animations go from running to paused; the setting carries from 02 to 04 |
+| 4 | Small grey labels on the home cards | 1.4.3 Contrast | Full Soft Stone, no transparency | 4.04:1 → 5.8:1 |
+| 5 | Clubhouse window numbers | 1.4.3 Contrast | Soft Stone instead of `#5E5C57` | 3.0:1 → 5.8:1 |
+| 6 | Window chips named only by `aria-label` on a plain `span`; lit vs shadow shown mainly by brightness | 4.1.2, 1.4.1 | Visually hidden text ("Window 1 is in the shadow"); a ring for shadow and a filled dot for light | Text present in the page; screenshot |
+| 7 | At 320 px with wider text spacing, "Exchange" in the top menu ran off the screen | 1.4.10, 1.4.12 | Below 352 px the menu tightens and wraps to a second line | No overflow at 320 px, with or without spacing; one line at 375 px |
 
 ## What couldn't be tested
 

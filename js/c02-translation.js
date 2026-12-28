@@ -110,6 +110,7 @@
     // A departures-board tile in the corner; the page below is the trip.
     head.insertAdjacentHTML('afterbegin', '<p class="stage-bill" aria-hidden="true"><span>SB 02</span><span>Now boarding</span></p>');
     head.insertAdjacentHTML('beforeend', '<p class="stage-cue" aria-hidden="true">Board</p>');
+    S.motionPause(head);
     const save = () => store.save();
     const updateSteps = S.bindSteps(root, st, save);
     const refreshImage = S.bindPrompt(root, 'c02-prompt', {

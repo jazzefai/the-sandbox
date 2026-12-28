@@ -196,6 +196,7 @@ Propose three radically different, surprising interactive mechanisms for investi
     // Studio sign: ON AIR lights while the full-screen player view is running.
     root.insertAdjacentHTML('beforeend', '<p class="on-air" aria-hidden="true">On air</p>');
     const updateSteps = S.bindSteps(root, st, save, (n) => n !== 2 || st.opened);
+    S.motionPause(S.$(root, '.stage-inline'));
 
     /* ----- Step 1: the choice experiment ----- */
     const doors1 = S.$(root, '[data-doors1]');

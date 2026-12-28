@@ -284,6 +284,22 @@
       btn.setAttribute('aria-label', `Step ${n} of ${total}: ${title}. ${now[n - 1] || ''} Go to this step.`);
     };
   }
+  /* Pause for looping decoration (WCAG 2.2.2). The choice is kept on this device only. With reduced motion on,
+     nothing loops, so there is no button. */
+  S.motionPause = function (host) {
+    if (!host || S.reducedMotion()) return;
+    const pref = S.store('prefs', { motionPaused: false });
+    host.insertAdjacentHTML('beforeend', '<p class="motion-bar"><button type="button" class="motion-btn" aria-pressed="false"></button></p>');
+    const b = S.$$(host, '.motion-btn').pop();
+    const apply = () => {
+      const off = !!pref.data.motionPaused;
+      document.body.classList.toggle('motion-paused', off);
+      b.setAttribute('aria-pressed', String(off));
+      b.innerHTML = off ? '<span aria-hidden="true">▶</span> Play the motion' : '<span aria-hidden="true">❚❚</span> Pause the motion';
+    };
+    b.addEventListener('click', () => { pref.data.motionPaused = !pref.data.motionPaused; pref.save(); apply(); });
+    apply();
+  };
   S.nextTpl = function (n, label) {
     return `<p class="next-wrap" data-next-wrap="${n}"><button type="button" class="btn btn-next" data-next="${n}">${label} <span aria-hidden="true">→</span></button></p>`;
   };

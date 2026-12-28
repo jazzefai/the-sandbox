@@ -133,7 +133,7 @@
   S.blockHouse = function (host) {
     const store = S.store('sandblocks', { pos: null });
     host.innerHTML = `
-      <p class="bh-hint">Drag the blocks into the light, any way you like, and double-tap a block to turn it. Get all six coloured windows into the light.</p>
+      <p class="bh-hint">Drag the blocks into the light, any way you like, or tap one and then tap where it should go. Double-tap a block to turn it. Get all six coloured windows into the light.</p>
       <div class="bh-stage">${sceneSVG()}<p class="bh-caption" aria-hidden="true"></p></div>
       <div class="bh-controls">
         <button type="button" class="bh-btn" data-bh="sample">Show me one way</button>
@@ -303,7 +303,7 @@
       if (lit.size < 6) armed = true; // after "Back to the blocks", it waits until a window leaves the light and comes back
       if (lit.size === 6 && announce && armed && !club && held < 0) clubTimer = setTimeout(() => { if (!busy && held < 0 && !drag) becomeClub(true); }, still() ? 0 : 900);
       const key = [...lit].sort().join(' ');
-      chips.innerHTML = Object.keys(COL).map((id, n) => `<li><span class="bh-chip${lit.has(id) ? ' on' : ''}" style="--c:${COL[id]}" aria-label="Window ${n + 1} is in the ${lit.has(id) ? 'light' : 'shadow'}"><i aria-hidden="true"></i>${n + 1}</span></li>`).join('');
+      chips.innerHTML = Object.keys(COL).map((id, n) => `<li><span class="bh-chip${lit.has(id) ? ' on' : ''}" style="--c:${COL[id]}"><i aria-hidden="true"></i><span aria-hidden="true">${n + 1}</span><span class="sr-only">Window ${n + 1} is in the ${lit.has(id) ? 'light' : 'shadow'}</span></span></li>`).join('');
       if (announce && key !== lastLit) {
         const was = lastLit.split(' '), added = [...lit].filter((c) => !was.includes(c));
         if (lit.size === 6) S.announce('All six windows are in the light.');
@@ -404,20 +404,48 @@
       if (!drag.moved && Math.hypot(dx, dy) < 4) return;
       if (!drag.moved) {
         drag.moved = true;
+        choose(-1);
         if (club) { backToBlocks(); armed = true; } // pulling a piece of the clubhouse makes it blocks again
         pick(i); drag.s0 = { x: st[i].x, y: st[i].y };
       }
       st[i].x = drag.s0.x + dx; st[i].y = Math.max(TOP - 20, Math.min(GROUND - size(i)[1], drag.s0.y + dy));
       clampX(i, st[i]); put(i); showGhost(i);
     });
+    /* Without dragging (WCAG 2.5.7): tap a block to choose it, tap where it should go, or tap it again to let go of
+       it. Choosing doesn't lift it, so nothing around it moves until it goes somewhere. A quick double tap turns it. */
+    let sel = -1, spot = null; // the chosen block; a tap on the open scene
+    const choose = (i) => {
+      if (sel >= 0 && sel !== held) els[sel].removeAttribute('aria-pressed');
+      sel = i;
+      if (i >= 0) els[i].setAttribute('aria-pressed', 'true');
+    };
     const end = (e) => {
+      if (spot && e.pointerId === spot.id) {
+        const p = toSVG(e), was = spot; spot = null;
+        if (e.type !== 'pointerup' || sel < 0 || held >= 0 || Math.hypot(p.x - was.p0.x, p.y - was.p0.y) > 6) return;
+        const i = sel; choose(-1);
+        pick(i);
+        const [w, h] = size(i);
+        st[i].x = p.x - w / 2; st[i].y = Math.max(TOP - 20, Math.min(GROUND - h, p.y - h / 2));
+        clampX(i, st[i]); put(i);
+        drop(i).then(() => S.announce(`Set down: ${els[i].getAttribute('aria-label')}`));
+        return;
+      }
       if (!drag || e.pointerId !== drag.id) return;
       const was = drag, i = was.i; drag = null;
       if (was.moved) { drop(i); return; }
       const now = Date.now();
-      if (club) return;
-      if (lastTap.i === i && now - lastTap.t < 380) { lastTap = { i: -1, t: 0 }; turn(i); } else lastTap = { i, t: now };
+      if (club || e.type !== 'pointerup') return;
+      if (lastTap.i === i && now - lastTap.t < 380) { lastTap = { i: -1, t: 0 }; choose(-1); turn(i); return; }
+      lastTap = { i, t: now };
+      if (sel === i) { choose(-1); S.announce(`Let go of the ${BLOCKS[i].name}.`); return; }
+      choose(i);
+      S.announce(`Chose the ${BLOCKS[i].name}. Tap where it should go, or tap it again to let go.`);
     };
+    svg.addEventListener('pointerdown', (e) => {
+      if (e.button || drag || sel < 0 || held >= 0 || club || e.target.closest('.bk')) return;
+      spot = { id: e.pointerId, p0: toSVG(e) };
+    });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((t) => svg.addEventListener(t, end));
     els.forEach((g, i) => {
       g.addEventListener('pointerdown', (e) => {
@@ -433,7 +461,7 @@
         if (k === 'Enter' || k === ' ') {
           e.preventDefault();
           if (held === i) drop(i).then(() => S.announce(`Set down: ${els[i].getAttribute('aria-label')}`));
-          else if (held < 0) { before = Object.assign({}, st[i]); pick(i); showGhost(i); S.announce(`Picked up the ${BLOCKS[i].name}. Arrow keys move it, R turns it, Enter sets it down.`); }
+          else if (held < 0) { choose(-1); before = Object.assign({}, st[i]); pick(i); showGhost(i); S.announce(`Picked up the ${BLOCKS[i].name}. Arrow keys move it, R turns it, Enter sets it down.`); }
           return;
         }
         if (k === 'r' || k === 'R') { e.preventDefault(); turn(i); return; }
@@ -508,7 +536,7 @@
       const turnNo = ++goes;
       while (busy) await new Promise((r) => setTimeout(r, 40));
       if (turnNo !== goes) return;
-      drag = null; held = -1; els.forEach((g) => g.removeAttribute('aria-pressed')); showGhost(-1);
+      drag = null; held = -1; sel = -1; els.forEach((g) => g.removeAttribute('aria-pressed')); showGhost(-1);
       const target = layout(plan);
       busy = true;
       let cut = false;
